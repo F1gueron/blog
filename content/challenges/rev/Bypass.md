@@ -2,12 +2,12 @@
 title: "Bypass"
 date: 2025-02-12T10:58:00
 draft: false
-owner: "figueron"
+owner: "rev_figueron"
 permissions: "-rwxr-xr-x"
 filesize: "24KB"
 icon: "terminal"
 type: "file"
-tags: [rev] [easy]
+tags: ["easy","rev"]
 ---
 
 This is a .exe file that when we run it prompts for a terminal and asks for a username and password. First of all, we run strings on the binary.

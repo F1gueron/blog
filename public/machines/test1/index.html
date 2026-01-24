@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Test File 1 for machines | figueron</title>
     
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     
@@ -128,34 +128,22 @@
 
 
         
-<section class="flex-1 flex flex-col gap-4 overflow-hidden">
-    <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
-        <span class="text-primary">figueron@ctf-blog:</span>
-        <span class="text-white">~/machines/$</span>        
-				<span class="text-white ml-2">cat test1</span>
-    </div>
+<div class="flex flex-col gap-6">
 
-    <div class="flex-1 bg-surface border border-border-subtle rounded terminal-glow overflow-y-auto custom-scrollbar p-8">
-        <div class="max-w-3xl mx-auto">
-            <div class="mb-8 border-b border-border-subtle pb-4">
-                <h1 class="text-2xl text-primary font-bold mb-2">Test File 1 for machines</h1>
-                <div class="flex gap-4 text-xs text-text-muted font-mono">
-                    <span>DATE: 2024-01-01</span>
-                    <span>AUTHOR: admin</span>
-                    <span>SIZE: 12KB</span>
-                </div>
-            </div>
-            
-            <article class="prose prose-invert prose-p:text-text-muted prose-headings:text-white prose-a:text-primary font-mono text-sm">
-                
-            </article>
-            
-            <div class="mt-12 pt-4 border-t border-border-subtle">
-                <a href="/" class="text-xs text-primary hover:text-white transition-colors">&lt; cd .. (Return to logs)</a>
-            </div>
+    <header class="border-b border-border-subtle pb-6 mb-6">
+        <h1 class="text-3xl font-bold text-white mb-2 font-mono">Test File 1 for machines</h1>
+        <div class="flex gap-4 text-xs text-text-dim font-mono">
+            <span>2024-01-01</span>
+            <span>Author: admin</span>
+            <span>Size: 4KB</span>
         </div>
-    </div>
-</section>
+    </header>
+
+    <article class="prose prose-invert prose-green max-w-none">
+        
+    </article>
+
+</div>
 
 
         <aside class="w-72 flex flex-col gap-4 shrink-0 hidden lg:flex">
@@ -166,26 +154,47 @@
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">9</span>
+                    <span class="text-white">11</span>
                 </div>
             </div>
             
             <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
                 <span class="text-[10px] text-text-muted font-bold">LATEST_BREACH</span>
-                <p class="text-xs text-white leading-relaxed line-clamp-2">buffer_overflow_analysis.log</p>
-                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/pwn/heap/buffer_overflow_analysis/">READ_LOG &gt;</a>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">Cloudy Core</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/rev/cloudycore/">READ_LOG &gt;</a>
             </div>
             
         </div>
     </div>
 
+	
+    <div class="border border-border-subtle rounded bg-surface p-4">
+        <div class="mb-3 border-b border-border-subtle pb-2 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white">./contents_tree</h3>
+            <span class="text-[10px] text-primary animate-pulse">RDY</span>
+        </div>
+        
+        <nav id="TableOfContents" class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar">
+            <nav id="TableOfContents"></nav>
+        </nav>
+    </div>
+    
+
+
     <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
         <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">
             Target_Tags
-        </h3>
-        
+        </h3>	
         
         <div class="flex flex-wrap gap-2 font-mono">
+            
+            <a href="/tags/easy" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#easy</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
             
             <a href="/tags/heap" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
@@ -195,9 +204,29 @@
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
+            <a href="/tags/medium" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#medium</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/rev" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#rev</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
         </div>
         
     </div>
+
+
+
+
 
 </aside>
 
@@ -206,7 +235,6 @@
     <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
     <div class="flex gap-4">
         <span>UPTIME: </span>
-        <span>OS: </span>
     </div>
     <div class="flex items-center gap-1">
         <span class="size-2 bg-primary rounded-full animate-pulse"></span>

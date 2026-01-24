@@ -2,12 +2,12 @@
 title: "Starshard-Reassembly"
 date: 2025-12-21T10:58:00
 draft: false
-owner: "figueron"
+owner: "rev_figueron"
 permissions: "-rwxr-xr-x"
 filesize: "24KB"
 icon: "terminal"
 type: "file"
-tags: [rev] [easy]
+tags: ["rev","easy"] 
 ---
 
 

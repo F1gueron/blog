@@ -17,7 +17,7 @@
     --bg-secondary: #242424;
     --bg-tertiary: #2e2e2e;
     --text-primary: #e8e8e8;
-    --text-secondary: #b8b8b8;
+
     --text-tertiary: #888888;
     --border-color: #3a3a3a;
     --accent: #4a9eff;
@@ -351,4 +351,36 @@ body {
         gap: 1rem;
         text-align: center;
     }
+}
+
+
+/* ESTILOS PARA LA BARRA LATERAL (ToC) */
+#TableOfContents li {
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+#TableOfContents a {
+    color: #9ca3af; /* Gris similar a text-text-muted */
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: block; /* Para que el área clickeable ocupe toda la línea */
+}
+
+/* Estilo HOVER (Cuando pasas el ratón) */
+#TableOfContents a:hover {
+    color: #00ff00 !important; /* <--- TU VERDE PRIMARY */
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5); /* Opcional: un pequeño brillo glow */
+    cursor: pointer;
+}
+
+/* Opcional: Si quieres que la línea vertical de la izquierda también se ilumine */
+#TableOfContents ul {
+    border-left: 1px solid #333;
+}
+
+/* Niveles anidados (H3) - Los indentamos un poco */
+#TableOfContents ul ul {
+    margin-top: 4px;
+    padding-left: 12px;
 }

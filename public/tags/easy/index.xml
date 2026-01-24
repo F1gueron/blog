@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Easy on figueron</title>
+    <link>http://localhost:1313/tags/easy/</link>
+    <description>Recent content in Easy on figueron</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 21 Dec 2025 10:58:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/easy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Starshard-Reassembly</title>
+      <link>http://localhost:1313/challenges/rev/starshardreassembly/</link>
+      <pubDate>Sun, 21 Dec 2025 10:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/starshardreassembly/</guid>
+      <description>Starshard Reassembly Writeup Table of Contents Introduction&#xA;First Steps&#xA;Solution&#xA;1. Introduction Starshard Reassembly is an easy challenge from HTB University CTF 2025: Tinsel Trouble.&#xA;2. First steps We start by analyzing the provided file. A quick check reveals it is a Mach-O binary (macOS executable).&#xA;When I attempted to run the binary locally, I encountered an architecture mismatch error: zsh: exec format error: ./memory_minder&#xA;Since we don&amp;rsquo;t have access to the source code, the next step is static analysis.</description>
+    </item>
+    <item>
+      <title>Bypass</title>
+      <link>http://localhost:1313/challenges/rev/bypass/</link>
+      <pubDate>Wed, 12 Feb 2025 10:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/bypass/</guid>
+      <description>This is a .exe file that when we run it prompts for a terminal and asks for a username and password. First of all, we run strings on the binary.&#xA;Here, we can see the version of the file and after wasting some time debugging it with ida, I searched and found a tool called dnSpy which can be used to debug .NET binaries.&#xA;After learning how to use it, we find some functions.</description>
+    </item>
+  </channel>
+</rss>

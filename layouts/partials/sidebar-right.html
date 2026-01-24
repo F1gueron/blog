@@ -19,11 +19,26 @@
         </div>
     </div>
 
+	{{ if and .IsPage .TableOfContents }}
+    <div class="border border-border-subtle rounded bg-surface p-4">
+        <div class="mb-3 border-b border-border-subtle pb-2 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white">./contents_tree</h3>
+            <span class="text-[10px] text-primary animate-pulse">RDY</span>
+        </div>
+        
+        <nav id="TableOfContents" 
+						 class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar 
+										[&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
+						{{ .TableOfContents }}
+				</nav>
+    </div>
+    {{ end }}
+
+
     <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
         <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">
             Target_Tags
-        </h3>
-        
+        </h3>	
         {{ if .Site.Taxonomies.tags }}
         <div class="flex flex-wrap gap-2 font-mono">
             {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
@@ -40,5 +55,9 @@
             <p class="text-[10px] text-text-muted font-mono">&gt; No tags detected in sector.</p>
         {{ end }}
     </div>
+
+
+
+
 
 </aside>

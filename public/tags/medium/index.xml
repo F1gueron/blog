@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Medium on figueron</title>
+    <link>http://localhost:1313/tags/medium/</link>
+    <description>Recent content in Medium on figueron</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 21 Dec 2025 12:58:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/medium/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cloudy Core</title>
+      <link>http://localhost:1313/challenges/rev/cloudycore/</link>
+      <pubDate>Sun, 21 Dec 2025 12:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/cloudycore/</guid>
+      <description>CloudyCore Writeup Table of Contents Introduction First Steps Step 1: Visual Inspection with Netron Step 2: Extracting the Tensors Step 3: Analyzing the Output Step 4: The Logic (XOR) Step 5: Decompression Introduction CloudyCore is a medium challenge from HTB University CTF 2025: Tinsel Trouble.&#xA;First steps We start by analyzing the provided file. A quick check reveals it is a tflite file with some data inside it.&#xA;A TensorFlow Lite (.</description>
+    </item>
+  </channel>
+</rss>

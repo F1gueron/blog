@@ -2,12 +2,12 @@
 title: "Cloudy Core"
 date: 2025-12-21T12:58:00
 draft: false
-owner: "figueron"
+owner: "rev_figueron"
 permissions: "-rwxr-xr-x"
 filesize: "24KB"
 icon: "terminal"
 type: "file"
-tags: [rev] [medium]
+tags: ["rev", "medium"]
 ---
 
 
@@ -31,7 +31,7 @@ CloudyCore is a medium challenge from **HTB University CTF 2025: Tinsel Trouble*
 We start by analyzing the provided file. A quick check reveals it is a `tflite` file with some data inside it.
 
 <p align="left">
-    <img src="assets/img/challengesImgs/CloudyCore/Pasted image 20251221235609.png" width="700"
+    <img src="/assets/img/challengesImgs/CloudyCore/Pasted image 20251221235609.png" width="700"
     alt="Execution">
 </p>
 
@@ -43,7 +43,7 @@ It's basically a **binary for a neural network.** It stores the trained model (t
 Since `.tflite` is a binary format, we can't just read it with a text editor. The standard first step for any ML challenge is to visualize the graph. I used [Netron](https://netron.app/).
 
 <p align="left">
-    <img src="assets/img/challengesImgs/CloudyCore/2025-12-21_23h50_17.png" width="700"
+    <img src="/assets/img/challengesImgs/CloudyCore/2025-12-21_23h50_17.png" width="700"
     alt="Execution">
 </p>
 
@@ -89,10 +89,9 @@ if __name__ == "__main__":
     solve()
 ```
 
-> You need to create a venv and install dependencies
-{: .prompt-warning }
+> **WARNING:** You need to create a venv and install dependencies.
 
-```
+```bash
 python3 -m venv venv
 source venv/bin/activate
 pip install tensorflow numpy
@@ -101,12 +100,13 @@ pip install tensorflow numpy
 ## **Step 3: Analyzing the Output**
 
 <p align="left">
-    <img src="assets/img/challengesImgs/CloudyCore/Pasted image 20251222002428.png" width="700"
+    <img src="/assets/img/challengesImgs/CloudyCore/Pasted image 20251222002428.png" width="700"
     alt="Execution">
 </p>
 Reviewing the script's output we can see 4 posible matches, but by checking the values from the file uploaded on netron before, we can focus on
 1. The `[9, 1]` tensor (`arith.constant`) contained a long, high-entropy string of bytes.
 2. The `[1, 4]` tensor (`functional...MatMul`) contained a pattern of bytes.
+
 ## **Step 4: The Logic (XOR)**
 
 Why do we care about these bytes? The challenge description gave us the final hint:
@@ -117,7 +117,7 @@ To this point, we havent done any XOR, so a valid approach now is to use it on t
 
 Because of the weights, we are gonna use "9 to 1" every byte on `arith.constant` and "1 to 4" which means, for every byte, we skip 4 bytes on `functional_2_1/meta_holder_1/MatMul` 
 
-```
+```python
 cipher_hex = "13af8a291a990fef5a1b3488e7444f0959bd76134500570b5d7dd0246b5e5b29e3000000"
 ciphertext = bytes.fromhex(cipher_hex)
 
@@ -136,7 +136,7 @@ print(f"flag: {flag}")
 ## **Step 5: Decompression**
 
 <p align="left">
-    <img src="assets/img/challengesImgs/CloudyCore/Pasted image 20251222004543.png" width="700"
+    <img src="/assets/img/challengesImgs/CloudyCore/Pasted image 20251222004543.png" width="700"
     alt="Execution">
 </p>
 The output wasn't the flag yet. I got a raw byte string: `b'x\x9c\xf3...'`.
@@ -147,7 +147,7 @@ At first this looks like garbage, but after coming back to the bytes, we can see
 <br> 
 This sequence stands for the `zlib compression` so now we have to decompress the file so we can get the flag.
 
-```
+```python3
 import zlib
 
 cipher_hex = "13af8a291a990fef5a1b3488e7444f0959bd76134500570b5d7dd0246b5e5b29e3000000"
@@ -168,7 +168,7 @@ print(f"flag: {flag_1.decode()}")
 ```
 
 <p align="left">
-    <img src="assets/img/challengesImgs/CloudyCore/Pasted image 20251222004143.png" width="700"
+    <img src="/assets/img/challengesImgs/CloudyCore/Pasted image 20251222004143.png" width="700"
     alt="Execution">
 </p>
 

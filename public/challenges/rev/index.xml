@@ -6,14 +6,28 @@
     <description>Recent content in Heap Logs on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 20 Mar 2024 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 21 Dec 2025 12:58:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/challenges/rev/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>strings</title>
-      <link>http://localhost:1313/challenges/rev/strings/</link>
-      <pubDate>Wed, 20 Mar 2024 14:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/challenges/rev/strings/</guid>
-      <description>Analysis Report Reversing</description>
+      <title>Cloudy Core</title>
+      <link>http://localhost:1313/challenges/rev/cloudycore/</link>
+      <pubDate>Sun, 21 Dec 2025 12:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/cloudycore/</guid>
+      <description>CloudyCore Writeup Table of Contents Introduction First Steps Step 1: Visual Inspection with Netron Step 2: Extracting the Tensors Step 3: Analyzing the Output Step 4: The Logic (XOR) Step 5: Decompression Introduction CloudyCore is a medium challenge from HTB University CTF 2025: Tinsel Trouble.&#xA;First steps We start by analyzing the provided file. A quick check reveals it is a tflite file with some data inside it.&#xA;A TensorFlow Lite (.</description>
+    </item>
+    <item>
+      <title>Starshard-Reassembly</title>
+      <link>http://localhost:1313/challenges/rev/starshardreassembly/</link>
+      <pubDate>Sun, 21 Dec 2025 10:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/starshardreassembly/</guid>
+      <description>Starshard Reassembly Writeup Table of Contents Introduction&#xA;First Steps&#xA;Solution&#xA;1. Introduction Starshard Reassembly is an easy challenge from HTB University CTF 2025: Tinsel Trouble.&#xA;2. First steps We start by analyzing the provided file. A quick check reveals it is a Mach-O binary (macOS executable).&#xA;When I attempted to run the binary locally, I encountered an architecture mismatch error: zsh: exec format error: ./memory_minder&#xA;Since we don&amp;rsquo;t have access to the source code, the next step is static analysis.</description>
+    </item>
+    <item>
+      <title>Bypass</title>
+      <link>http://localhost:1313/challenges/rev/bypass/</link>
+      <pubDate>Wed, 12 Feb 2025 10:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/bypass/</guid>
+      <description>This is a .exe file that when we run it prompts for a terminal and asks for a username and password. First of all, we run strings on the binary.&#xA;Here, we can see the version of the file and after wasting some time debugging it with ida, I searched and found a tool called dnSpy which can be used to debug .NET binaries.&#xA;After learning how to use it, we find some functions.</description>
     </item>
   </channel>
 </rss>
