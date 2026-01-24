@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Bizness | figueron</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#22c55e",
+                        "primary-dim": "#15803d",
+                        "background-dark": "#000000",
+                        "surface": "#050505",
+                        "surface-highlight": "#0a0a0a",
+                        "border-subtle": "#262626",
+                        "text-muted": "#a3a3a3",
+                        "text-dim": "#525252",
+                    },
+                    fontFamily: { "display": ["Space Grotesk", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .scanline { width: 100%; height: 1px; z-index: 10; background: rgba(255, 255, 255, 0.02); position: absolute; pointer-events: none; }
+        .terminal-glow { box-shadow: 0 0 15px rgba(255, 255, 255, 0.03); }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark min-h-screen flex flex-col font-display selection:bg-white/20 selection:text-white">
+
+    <header class="border-b border-solid border-border-subtle bg-background-dark px-6 py-3 sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a href="/" class="flex items-center gap-3 text-white group">
+                <div class="size-6 flex items-center justify-center text-primary group-hover:animate-pulse">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <h2 class="text-lg font-bold leading-tight tracking-tight uppercase">figueron:~/</h2>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6">
+
+                <a href="/whoami/" class="hover:text-primary transition-colors text-text-muted">/whoami</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                   href="/challenges/">/challenges</a>
+
+                <a class="text-sm font-medium transition-colors text-white border-b-2 border-white" 
+                   href="/machines/">/machines</a>
+
+            </nav>
+        </div>
+    </div>
+</header>
+
+
+    <main class="flex-1 flex max-w-[1440px] mx-auto w-full p-6 gap-6 h-[calc(100vh-68px)]">
+        <aside class="w-64 flex flex-col gap-4 shrink-0 hidden md:flex">
+    
+    <div class="bg-surface border border-border-subtle p-4 rounded terminal-glow flex-1 overflow-y-auto custom-scrollbar">
+        
+        <div class="flex flex-col mb-6">
+            <h1 class="text-white text-xs font-bold tracking-[0.2em] uppercase">Directory_Tree</h1>
+            <p class="text-text-dim text-[10px] font-mono">
+                 /mnt/machines 
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+
+            
+
+                <a href="/machines/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors">
+                    <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">lan</span>
+                    <p class="text-white text-sm font-medium">/targets</p>
+                </a>
+
+                <div class="ml-4 flex flex-col gap-1 mt-2">
+                    <a href="/machines/linux/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs text-text-muted group-hover:text-primary">terminal</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-white">/linux</span>
+                    </a>
+                    <a href="/machines/windows/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs text-text-muted group-hover:text-primary">window</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-white">/windows</span>
+                    </a>
+                </div>
+
+            
+
+        </div>
+    </div>
+
+</aside>
+
+        
+<div class="flex flex-col gap-6">
+
+    <header class="border-b border-border-subtle pb-6 mb-6">
+        <h1 class="text-3xl font-bold text-white mb-2 font-mono">Bizness</h1>
+        <div class="flex gap-4 text-xs text-text-dim font-mono">
+            <span>2024-01-11</span>
+            <span>Author: rev_figueron</span>
+            <span>Size: 24KB</span>
+        </div>
+    </header>
+
+    <article class="prose prose-invert prose-green max-w-none">
+        <p>
+    <a href="https://app.hackthebox.com/machines/582">
+        <img src="/assets/img/writeupImgs/bizzness/Bizness.png" width="500"
+        alt="Descripción">
+    </a>
+</p>
+<h1 id="bizness-writeup">Bizness writeup</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-recon">Service Enumeration</a></li>
+<li><a href="#2-tcp-80">Service analysis on TCP/80</a></li>
+<li><a href="#3-cve-2023-51467">CVE-2023-51467</a></li>
+<li><a href="#4-user-to-root">Privilege Escalation</a></li>
+</ol>
+<h2 id="1-recon">1. Recon</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>└─$ nmap -sC -sV -oA nmap/initial 10.10.11.252
+</span></span><span style="display:flex;"><span>Nmap scan report <span style="color:#66d9ef">for</span> 10.10.11.252
+</span></span><span style="display:flex;"><span>Host is up <span style="color:#f92672">(</span>0.12s latency<span style="color:#f92672">)</span>.
+</span></span><span style="display:flex;"><span>Not shown: <span style="color:#ae81ff">997</span> closed tcp ports <span style="color:#f92672">(</span>conn-refused<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>PORT    STATE SERVICE  VERSION
+</span></span><span style="display:flex;"><span>22/tcp  open  ssh      OpenSSH 8.4p1 Debian 5+deb11u3 <span style="color:#f92672">(</span>protocol 2.0<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>| ssh-hostkey: 
+</span></span><span style="display:flex;"><span>|   <span style="color:#ae81ff">3072</span> 3e:21:d5:dc:2e:61:eb:8f:a6:3b:24:2a:b7:1c:05:d3 <span style="color:#f92672">(</span>RSA<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>|   <span style="color:#ae81ff">256</span> 39:11:42:3f:0c:25:00:08:d7:2f:1b:51:e0:43:9d:85 <span style="color:#f92672">(</span>ECDSA<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>|_  <span style="color:#ae81ff">256</span> b0:6f:a0:0a:9e:df:b1:7a:49:78:86:b2:35:40:ec:95 <span style="color:#f92672">(</span>ED25519<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>80/tcp  open  http     nginx 1.18.0
+</span></span><span style="display:flex;"><span>|_http-server-header: nginx/1.18.0
+</span></span><span style="display:flex;"><span>|_http-title: Did not follow redirect to https://bizness.htb/
+</span></span><span style="display:flex;"><span>443/tcp open  ssl/http nginx 1.18.0
+</span></span><span style="display:flex;"><span>| tls-nextprotoneg: 
+</span></span><span style="display:flex;"><span>|_  http/1.1
+</span></span><span style="display:flex;"><span>| tls-alpn: 
+</span></span><span style="display:flex;"><span>|_  http/1.1
+</span></span><span style="display:flex;"><span>|_http-title: Did not follow redirect to https://bizness.htb/
+</span></span><span style="display:flex;"><span>| ssl-cert: Subject: organizationName<span style="color:#f92672">=</span>Internet Widgits Pty Ltd/stateOrProvinceName<span style="color:#f92672">=</span>Some-State/countryName<span style="color:#f92672">=</span>UK
+</span></span><span style="display:flex;"><span>| Not valid before: 2023-12-14T20:03:40
+</span></span><span style="display:flex;"><span>|_Not valid after:  2328-11-10T20:03:40
+</span></span><span style="display:flex;"><span>|_ssl-date: TLS randomness does not represent time
+</span></span><span style="display:flex;"><span>|_http-server-header: nginx/1.18.0
+</span></span><span style="display:flex;"><span>Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Nmap done at Thu Feb  8 10:10:57 2024 -- 1 IP address (1 host up) scanned in 29.47 seconds</span>
+</span></span></code></pre></div><h2 id="2-tcp-80">2. TCP-80</h2>
+<p>There is an active service on port 80 and, as you can see from the nmap output, it redirects us to <em><a href="https://bizness.htb">https://bizness.htb</a></em>, so before connecting, we add it in <code>/etc/hosts</code>.</p>
+<p>
+  <img src="/assets/img/writeupImgs/bizzness/home (1).png" 
+  alt="Descripción"/>
+</p>
+<p>Not seeing anything interesting I started <a href="https://github.com/maurosoria/dirsearch">dirsearch</a>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>└─$ dirsearch -u https://bizness.htb --exclude-status 403,404,500,502,400,401
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/accounting    -&gt; REDIRECTS TO: https://bizness.htb/accounting/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/catalog    -&gt; REDIRECTS TO: https://bizness.htb/catalog/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/common    -&gt; REDIRECTS TO: https://bizness.htb/common/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/content    -&gt; REDIRECTS TO: https://bizness.htb/content/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/content/    -&gt; REDIRECTS TO: https://bizness.htb/content/control/main
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/content/debug.log    -&gt; REDIRECTS TO: https://bizness.htb/content/control/main
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">200</span>    34KB  https://bizness.htb/control
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">200</span>    34KB  https://bizness.htb/control/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">200</span>    11KB  https://bizness.htb/control/login
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/error    -&gt; REDIRECTS TO: https://bizness.htb/error/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/example    -&gt; REDIRECTS TO: https://bizness.htb/example/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/images    -&gt; REDIRECTS TO: https://bizness.htb/images/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/index.jsp    -&gt; REDIRECTS TO: https://bizness.htb/control/main
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">200</span>    21B   https://bizness.htb/solr/admin/
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">200</span>    21B   https://bizness.htb/solr/admin/file/?file<span style="color:#f92672">=</span>solrconfig.xml
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/solr/    -&gt; REDIRECTS TO: https://bizness.htb/solr/control/checkLogin/
+</span></span></code></pre></div><p>Trying to connect to the first result obtained I am redirected to the <a href="https://en.wikipedia.org/wiki/Apache_OFBiz">OFBiz</a> login page.</p>
+<p>
+  <img src="/assets/img/writeupImgs/bizzness/OFBiz.png" 
+  alt="Descripción"/>
+</p>
+<h2 id="3-cve-2023-51467">3. CVE-2023-51467</h2>
+<p>Having the system version</p>
+<p>
+  <img src="/assets/img/writeupImgs/bizzness/version.png" 
+  alt="Descripción"/>
+</p>
+<p>I started looking for vulnerabilities and I found <a href="https://www.letsdefend.io/blog/exploitation-analysis-of-apache-ofbiz-zero-day-vulnerabilities-cve-2023-49070-cve-2023-51467#:~:text=CVE%2D2023%2D51467%20is%20a,without%20requiring%20any%20prior%20authentication.">CVE-2023-51467</a>, thanks to which it is possible to bypass authentication and execute commands. So I found an <a href="https://github.com/jakabakos/Apache-OFBiz-Authentication-Bypass">exploit</a> for that CVE and performed a reverse shell.</p>
+<p>
+  <img src="/assets/img/writeupImgs/bizzness/shell (1).png" 
+  alt="Descripción"/>
+</p>
+<p>We can have a better shell with the following command:</p>
+<ul>
+<li>python3 -c &lsquo;import pty; pty.spawn(&quot;/bin/bash&quot;)&rsquo;</li>
+<li>CTRL + Z</li>
+<li>stty raw -echo; fg</li>
+<li>export TERM=xterm</li>
+</ul>
+<p>In <em>/home/ofbiz</em> there is the user flag.</p>
+<h2 id="4-user-to-root">4. User to ROOT</h2>
+<p>I tried using <a href="https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS">linpeas</a> without success, so, after some exploration, I found an interesting file in <em>/opt/ofbiz/framework/resources/templates/</em> called <em>AdminUserLoginData.xml</em>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;!--
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Licensed to the Apache Software Foundation (ASF) under one
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">or more contributor license agreements.  See the NOTICE file
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">distributed with this work for additional information
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">regarding copyright ownership.  The ASF licenses this file
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">to you under the Apache License, Version 2.0 (the
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">&#34;License&#34;); you may not use this file except in compliance
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">with the License.  You may obtain a copy of the License at
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">http://www.apache.org/licenses/LICENSE-2.0
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Unless required by applicable law or agreed to in writing,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">software distributed under the License is distributed on an
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">&#34;AS IS&#34; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">KIND, either express or implied.  See the License for the
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">specific language governing permissions and limitations
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">under the License.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">--&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;entity-engine-xml&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;UserLogin</span> <span style="color:#a6e22e">userLoginId=</span><span style="color:#e6db74">&#34;@userLoginId@&#34;</span> <span style="color:#a6e22e">currentPassword=</span><span style="color:#e6db74">&#34;{SHA}47ca69ebb4bdc9ae0adec130880165d2cc05db1a&#34;</span> <span style="color:#a6e22e">requirePasswordChange=</span><span style="color:#e6db74">&#34;Y&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;UserLoginSecurityGroup</span> <span style="color:#a6e22e">groupId=</span><span style="color:#e6db74">&#34;SUPER&#34;</span> <span style="color:#a6e22e">userLoginId=</span><span style="color:#e6db74">&#34;@userLoginId@&#34;</span> <span style="color:#a6e22e">fromDate=</span><span style="color:#e6db74">&#34;2001-01-01 12:00:00.0&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span></code></pre></div><p>So we have the current password but it is of no use. Then I ran a grep on each file to see if there were any passwords that were usable.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ofbiz@bizness:/opt/ofbiz$ find . -type f -exec strings <span style="color:#f92672">{}</span> <span style="color:#ae81ff">\;</span> | grep <span style="color:#e6db74">&#34;currentPassword&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>...SNIPPET...<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>                &lt;eeval-UserLogin createdStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:40:23.643&#34;</span> createdTxStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:40:23.445&#34;</span> currentPassword<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$SHA$d$uP0_QaVBpDWFeo8<span style="color:#e6db74">-dRzDqRwXQ2I&#34;</span> enabled<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Y&#34;</span> hasLoggedOut<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;N&#34;</span> lastUpdatedStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:44:54.272&#34;</span> lastUpdatedTxStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:44:54.213&#34;</span> requirePasswordChange<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;N&#34;</span> userLoginId<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;admin&#34;</span>/&gt;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>...SNIPPET...<span style="color:#f92672">]</span>
+</span></span></code></pre></div><p>In the output I found a salted hash referring to the admin (which after looking it up I saw was in <em>/opt/ofbiz/runtime/data/derby/ofbiz/seg0/c54d0.dat</em>).</p>
+<p>While looking for a way to crack the hash I found a <a href="https://github.com/duck-sec/Apache-OFBiz-SHA1-Cracker">tool</a> that performs this operation on hashes coming from OFBiz.</p>
+<p>
+  <img src="/assets/img/writeupImgs/bizzness/crack_hash.png" 
+  alt="Descripción"/>
+</p>
+<p>We use the password found to become superuser.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ofbiz@bizness:/opt/ofbiz$ su 
+</span></span><span style="display:flex;"><span>su 
+</span></span><span style="display:flex;"><span>Password: monkeybizness
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>root@bizness:/opt/ofbiz# whoami
+</span></span><span style="display:flex;"><span>whoami
+</span></span><span style="display:flex;"><span>root
+</span></span></code></pre></div><p>In <em>/root</em> there is the root flag.</p>
+
+    </article>
+
+</div>
+
+
+        <aside class="w-72 flex flex-col gap-4 shrink-0 hidden lg:flex">
+    
+    <div class="bg-surface border border-border-subtle p-5 rounded terminal-glow">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">System_Status</h3>
+        <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between text-[10px]">
+                    <span class="text-text-muted">POSTS_PUBLISHED</span>
+                    <span class="text-white">19</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
+                <span class="text-[10px] text-text-muted font-bold">LATEST_BREACH</span>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">Cloudy Core</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/rev/cloudycore/">READ_LOG &gt;</a>
+            </div>
+            
+        </div>
+    </div>
+
+	
+    <div class="border border-border-subtle rounded bg-surface p-4">
+        <div class="mb-3 border-b border-border-subtle pb-2 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white">./contents_tree</h3>
+            <span class="text-[10px] text-primary animate-pulse">RDY</span>
+        </div>
+        
+        <nav id="TableOfContents" 
+						 class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar 
+										[&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
+						<nav id="TableOfContents">
+  <ul>
+    <li><a href="#table-of-contents">Table of Contents</a></li>
+    <li><a href="#1-recon">1. Recon</a></li>
+    <li><a href="#2-tcp-80">2. TCP-80</a></li>
+    <li><a href="#3-cve-2023-51467">3. CVE-2023-51467</a></li>
+    <li><a href="#4-user-to-root">4. User to ROOT</a></li>
+  </ul>
+</nav>
+				</nav>
+    </div>
+    
+
+
+    <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">
+            Target_Tags
+        </h3>	
+        
+        <div class="flex flex-wrap gap-2 font-mono">
+            
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/easy" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#easy</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
+            
+            <a href="/tags/medium" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#medium</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/rev" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#rev</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
+            
+        </div>
+        
+    </div>
+
+
+
+
+
+</aside>
+
+    </main>
+
+    <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
+    <div class="flex gap-4">
+        <span>UPTIME: </span>
+    </div>
+    <div class="flex items-center gap-1">
+        <span class="size-2 bg-primary rounded-full animate-pulse"></span>
+        <span>SYSTEM_NOMINAL</span>
+    </div>
+</footer>
+
+
+    <div class="scanline top-0 left-0"></div>
+    </body>
+</html>

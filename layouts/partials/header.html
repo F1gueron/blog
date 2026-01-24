@@ -9,12 +9,8 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6">
-                
-                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/posts/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
-                   href="/posts/">/posts</a>
 
-                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/ctf/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
-                   href="/ctf/">/ctf</a>
+                <a href="/whoami/" class="hover:text-primary transition-colors {{ if eq .RelPermalink "/whoami/" }}text-primary{{ else }}text-text-muted{{ end }}">/whoami</a>
 
                 <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/challenges/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
                    href="/challenges/">/challenges</a>
@@ -23,13 +19,6 @@
                    href="/machines/">/machines</a>
 
             </nav>
-        </div>
-
-        <div class="flex items-center gap-6">
-            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
-                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
-                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
-            </div>
         </div>
     </div>
 </header>

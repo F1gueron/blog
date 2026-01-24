@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Permx | figueron</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#22c55e",
+                        "primary-dim": "#15803d",
+                        "background-dark": "#000000",
+                        "surface": "#050505",
+                        "surface-highlight": "#0a0a0a",
+                        "border-subtle": "#262626",
+                        "text-muted": "#a3a3a3",
+                        "text-dim": "#525252",
+                    },
+                    fontFamily: { "display": ["Space Grotesk", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .scanline { width: 100%; height: 1px; z-index: 10; background: rgba(255, 255, 255, 0.02); position: absolute; pointer-events: none; }
+        .terminal-glow { box-shadow: 0 0 15px rgba(255, 255, 255, 0.03); }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark min-h-screen flex flex-col font-display selection:bg-white/20 selection:text-white">
+
+    <header class="border-b border-solid border-border-subtle bg-background-dark px-6 py-3 sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a href="/" class="flex items-center gap-3 text-white group">
+                <div class="size-6 flex items-center justify-center text-primary group-hover:animate-pulse">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <h2 class="text-lg font-bold leading-tight tracking-tight uppercase">figueron:~/</h2>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6">
+                
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                   href="/posts/">/posts</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                   href="/ctf/">/ctf</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                   href="/challenges/">/challenges</a>
+
+                <a class="text-sm font-medium transition-colors text-white border-b-2 border-white" 
+                   href="/machines/">/machines</a>
+
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
+                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+    <main class="flex-1 flex max-w-[1440px] mx-auto w-full p-6 gap-6 h-[calc(100vh-68px)]">
+        <aside class="w-64 flex flex-col gap-4 shrink-0 hidden md:flex">
+    
+    <div class="bg-surface border border-border-subtle p-4 rounded terminal-glow flex-1 overflow-y-auto custom-scrollbar">
+        
+        <div class="flex flex-col mb-6">
+            <h1 class="text-white text-xs font-bold tracking-[0.2em] uppercase">Directory_Tree</h1>
+            <p class="text-text-dim text-[10px] font-mono">
+                 /mnt/machines 
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+
+            
+
+                <a href="/machines/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors">
+                    <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">lan</span>
+                    <p class="text-white text-sm font-medium">/targets</p>
+                </a>
+
+                <div class="ml-4 flex flex-col gap-1 mt-2">
+                    
+                    <a href="/machines/linux/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs text-primary group-hover:text-primary">terminal</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-white group-hover:text-white">/linux</span>
+                    </a>
+
+                    <a href="/machines/windows/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs text-text-muted group-hover:text-primary">window</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-white">/windows</span>
+                    </a>
+
+                </div>
+
+            
+
+        </div>
+    </div>
+
+</aside>
+
+
+        
+<div class="flex flex-col gap-6">
+
+    <header class="border-b border-border-subtle pb-6 mb-6">
+        <h1 class="text-3xl font-bold text-white mb-2 font-mono">Permx</h1>
+        <div class="flex gap-4 text-xs text-text-dim font-mono">
+            <span>2024-07-15</span>
+            <span>Author: rev_figueron</span>
+            <span>Size: 24KB</span>
+        </div>
+    </header>
+
+    <article class="prose prose-invert prose-green max-w-none">
+        <p>
+    <a href="https://app.hackthebox.eu/machines/613">
+        <img src="https://labs.hackthebox.com/storage/avatars/3ec233f1bf70b096a66f8a452e7cd52f.png" width="500"
+        alt="Descripción">
+    </a>
+</p>
+<h1 id="permx-writeup">Permx Writeup</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-service-enumeration">Service Enumeration</a></li>
+<li><a href="#2-web-recon">Web Recon</a></li>
+<li><a href="#3-lateral-movement">Lateral Movements</a></li>
+<li><a href="#4-privilege-escalation">Privilege Escalation</a></li>
+</ol>
+<h2 id="1-service-enumeration">1. Service Enumeration</h2>
+<p>As usual, we start with an Nmap scan to identify open ports and services.</p>
+<p>We can see that there are two open ports: 22 and 80.</p>
+<p>After looking a bit at the web at port 80 and not finding anything interesting, we decide to check for subdomains.</p>
+<p align="center">
+    <img src="/assets/img/writeupImgs/permx/1_kPG-vqHHPPmhStyVeLo1Vw.webp" width="700"
+    alt="Descripción">
+</p>
+<h2 id="2-web-recon">2. Web Recon</h2>
+<p>At lms.permx.htb we find a login page hosted by Chamilo LMS.</p>
+<p align="center">
+    <img src="/assets/img/writeupImgs/permx/1_yUn0aOHIpWYmtTerQAki6g.webp" width="700"
+    alt="Descripción">
+</p>
+<p>We can try to find some default credentials to login, but this didn&rsquo;t work for me. After some time, I found <a href="https://github.com/Ziad-Sakr/Chamilo-CVE-2023-4220-Exploit">CVE-2023-4220</a> which is a RFI with code execution that allows us to bypass the login page.</p>
+<p align="center">
+    <img src="/assets/img/writeupImgs/permx/1_zRzdX7LTDjc0PcZGsz4YYA.webp" width="700"
+    alt="Descripción">
+</p>
+<p>Here we can see other reverse shells probably of other users that have exploited the vulnerability, so this is a good sign.</p>
+<h2 id="3-lateral-movement">3. Lateral Movement</h2>
+<p>After getting a shell, we land as the user <code>www-data</code> and we can see that there is a user called <code>mtz</code> in the machine.
+While looking for credentials or other type of information to get to the user <code>mtz</code>, we find a configuration file for the database that contains the password for the user <code>chamilo</code>.</p>
+<p align = "center">
+    <img src="/assets/img/writeupImgs/permx/1_bEHcj5KwTeCeB-bNdyESRg.webp" width="700"
+    alt="Descripción">
+</p>
+<p>After diging a bit in the database, we find nothing, so we can try to use that password to login as the user <code>mtz</code> in the machine, and it works.</p>
+<h2 id="4-privilege-escalation">4. Privilege Escalation</h2>
+<p>When landing as <code>mtz</code>, after reading user.txt, we can see that <code>mtz</code> can run <code>sudo -l</code> without password.</p>
+<p align = "center">
+    <img src="/assets/img/writeupImgs/permx/1_PR6uc4gbwr6SLn3ri1CYXA.webp" width="700"
+    alt="Descripción">
+</p>
+<p>Now, we just need a way of using acl.sh to escalate privileges. First, lets see what acl.sh does.</p>
+<p align = "center">
+    <img src="/assets/img/writeupImgs/permx/1_EyUq65dwdHvkCJuWI5NrbA.webp" width="700"
+    alt="Descripción">
+</p>
+<p>This script is used to change permission of a file, so we can use it to change the permission of /etc/sudoers to give us sudo permissions.</p>
+<p>We can achive this by creating a file and giving it a symbolic link to /etc/sudoers.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s /etc/sudoers figueron
+</span></span><span style="display:flex;"><span>sudo /opt/acl.sh mtz rw /home/mtz/figueron
+</span></span></code></pre></div><p>Now we can edit /etc/sudoers and add the following line to give us sudo permissions.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mtz ALL<span style="color:#f92672">=(</span>ALL<span style="color:#f92672">)</span> NOPASSWD: ALL
+</span></span></code></pre></div><p align = "center">
+    <img src="/assets/img/writeupImgs/permx/1_heQymUPi-BqxBwC5ddIXvg.webp" width="700"
+    alt="Descripción">
+</p>
+<p>Done!!</p>
+
+    </article>
+
+</div>
+
+
+        <aside class="w-72 flex flex-col gap-4 shrink-0 hidden lg:flex">
+    
+    <div class="bg-surface border border-border-subtle p-5 rounded terminal-glow">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">System_Status</h3>
+        <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between text-[10px]">
+                    <span class="text-text-muted">POSTS_PUBLISHED</span>
+                    <span class="text-white">23</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
+                <span class="text-[10px] text-text-muted font-bold">LATEST_BREACH</span>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">Cloudy Core</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/rev/cloudycore/">READ_LOG &gt;</a>
+            </div>
+            
+        </div>
+    </div>
+
+	
+    <div class="border border-border-subtle rounded bg-surface p-4">
+        <div class="mb-3 border-b border-border-subtle pb-2 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white">./contents_tree</h3>
+            <span class="text-[10px] text-primary animate-pulse">RDY</span>
+        </div>
+        
+        <nav id="TableOfContents" 
+						 class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar 
+										[&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
+						<nav id="TableOfContents">
+  <ul>
+    <li><a href="#table-of-contents">Table of Contents</a></li>
+    <li><a href="#1-service-enumeration">1. Service Enumeration</a></li>
+    <li><a href="#2-web-recon">2. Web Recon</a></li>
+    <li><a href="#3-lateral-movement">3. Lateral Movement</a></li>
+    <li><a href="#4-privilege-escalation">4. Privilege Escalation</a></li>
+  </ul>
+</nav>
+				</nav>
+    </div>
+    
+
+
+    <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">
+            Target_Tags
+        </h3>	
+        
+        <div class="flex flex-wrap gap-2 font-mono">
+            
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/easy" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#easy</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
+            
+            <a href="/tags/heap" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#heap</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/medium" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#medium</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/rev" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#rev</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
+            
+        </div>
+        
+    </div>
+
+
+
+
+
+</aside>
+
+    </main>
+
+    <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
+    <div class="flex gap-4">
+        <span>UPTIME: </span>
+    </div>
+    <div class="flex items-center gap-1">
+        <span class="size-2 bg-primary rounded-full animate-pulse"></span>
+        <span>SYSTEM_NOMINAL</span>
+    </div>
+</footer>
+
+
+    <div class="scanline top-0 left-0"></div>
+    </body>
+</html>

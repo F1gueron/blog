@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
-	<meta name="generator" content="Hugo 0.131.0"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta name="generator" content="Hugo 0.154.5"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>figueron | figueron</title>
@@ -64,12 +64,8 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6">
-                
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/posts/">/posts</a>
 
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/ctf/">/ctf</a>
+                <a href="/whoami/" class="hover:text-primary transition-colors text-text-muted">/whoami</a>
 
                 <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
                    href="/challenges/">/challenges</a>
@@ -78,13 +74,6 @@
                    href="/machines/">/machines</a>
 
             </nav>
-        </div>
-
-        <div class="flex items-center gap-6">
-            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
-                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
-                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
-            </div>
         </div>
     </div>
 </header>
@@ -105,22 +94,22 @@
         <div class="flex flex-col gap-1">
 
             
-                 <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
-                    <span class="material-symbols-outlined text-primary text-sm">home</span>
-                    <p class="text-white text-sm font-medium">/root</p>
-                </div>
+                
+                
+                    <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
+                        <span class="material-symbols-outlined text-primary text-sm">home</span>
+                        <p class="text-white text-sm font-medium">/root</p>
+                    </div>
+                
                 
                 <div class="ml-4 flex flex-col gap-1 mt-1">
+                
                     
-                    <a href="/posts/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">folder</span>
-                        <p class="text-text-muted group-hover:text-white text-sm">/posts</p>
-                    </a>
-
-                    <a href="/ctf/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">flag</span>
-                        <p class="text-text-muted group-hover:text-white text-sm">/ctf</p>
-                    </a>
+                        <a href="/whoami/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                            <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">person</span>
+                            <p class="text-text-muted group-hover:text-white text-sm">/whoami</p>
+                        </a>
+                    
 
                     <a href="/challenges/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
                         <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">extension</span>
@@ -140,15 +129,35 @@
 
 </aside>
 
-
         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <section class="flex-1 flex flex-col gap-4 overflow-hidden">
+    
     <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
-        <span class="text-primary">figueron@ctf-blog:</span>
+        <span class="text-primary">root@ctf-blog:</span>
         <span class="text-white">~$</span>
         <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
+        
         <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
-            <span>Total: 0 items</span>
+            <span>Targets Found: 18</span>
         </div>
     </div>
 
@@ -157,24 +166,744 @@
             <table class="w-full text-left border-collapse min-w-[800px]">
                 <thead>
                     <tr class="bg-surface-highlight border-b border-border-subtle">
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Owner</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Last Modified</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32 text-right">Actions</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Perms</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Type</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Category</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Date</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Target Name</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider text-right w-32">Access</th>
                     </tr>
                 </thead>
+                
                 <tbody class="divide-y divide-border-subtle">
                     
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-orange-400">CHAL</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               rev
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2025-12-21
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    bug_report
+                                </span>
+                                <a href="http://localhost:1313/challenges/rev/cloudycore/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Cloudy Core
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/challenges/rev/cloudycore/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
                     
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-orange-400">CHAL</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               rev
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2025-12-21
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    bug_report
+                                </span>
+                                <a href="http://localhost:1313/challenges/rev/starshardreassembly/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Starshard-Reassembly
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/challenges/rev/starshardreassembly/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
                     
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2025-06-08
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/dog/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Dog
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/dog/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2025-06-04
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/planning/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Planning
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/planning/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2025-02-18
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/underpass/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    UnderPass
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/underpass/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-orange-400">CHAL</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               rev
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2025-02-12
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    bug_report
+                                </span>
+                                <a href="http://localhost:1313/challenges/rev/bypass/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Bypass
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/challenges/rev/bypass/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-09-11
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/sightless/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Sightless
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/sightless/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-09-11
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/shocker/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Shocker
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/shocker/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-08-12
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/sea/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Sea
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/sea/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-07-23
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/greenhorn/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    GreenHorn
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/greenhorn/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-07-15
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/permx/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Permx
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/permx/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-06-26
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/boardlight/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    BoardLight
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/boardlight/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-04-13
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/headless/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    HeadLess
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/headless/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-01-14
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/mirai/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Mirai
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/mirai/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-01-12
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/blocky/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Blocky
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/blocky/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-01-11
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/bizness/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Bizness
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/bizness/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2023-12-26
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/antique/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Antique
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/antique/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            
+                                <span class="text-blue-400">BOX</span>
+                            
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               machines
+                           </span>
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2023-12-26
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    lan
+                                </span>
+                                <a href="http://localhost:1313/machines/analytics/" class="text-white font-medium hover:text-primary transition-colors hover:underline">
+                                    Analytics
+                                </a>
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="http://localhost:1313/machines/analytics/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
                     
                 </tbody>
             </table>
         </div>
+        
         <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
-            <span>Mode: Read-Only</span>
+            <span class="text-green-500 animate-pulse">● DATABASE_CONNECTED</span>
+            <span>MODE: AGGREGATE_VIEW</span>
         </div>
     </div>
 </section>
@@ -188,7 +917,7 @@
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">11</span>
+                    <span class="text-white">19</span>
                 </div>
             </div>
             
@@ -211,20 +940,68 @@
         
         <div class="flex flex-wrap gap-2 font-mono">
             
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/easy" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#easy</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[2]</span>
-            </a>
-            
-            <a href="/tags/heap" 
-               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
-                
-                <span>#heap</span>
-                
-                <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
             <a href="/tags/medium" 
@@ -235,12 +1012,28 @@
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/rev" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#rev</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
             </a>
             
         </div>

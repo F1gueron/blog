@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>whoami | figueron</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#22c55e",
+                        "primary-dim": "#15803d",
+                        "background-dark": "#000000",
+                        "surface": "#050505",
+                        "surface-highlight": "#0a0a0a",
+                        "border-subtle": "#262626",
+                        "text-muted": "#a3a3a3",
+                        "text-dim": "#525252",
+                    },
+                    fontFamily: { "display": ["Space Grotesk", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .scanline { width: 100%; height: 1px; z-index: 10; background: rgba(255, 255, 255, 0.02); position: absolute; pointer-events: none; }
+        .terminal-glow { box-shadow: 0 0 15px rgba(255, 255, 255, 0.03); }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark min-h-screen flex flex-col font-display selection:bg-white/20 selection:text-white">
+
+    <header class="border-b border-solid border-border-subtle bg-background-dark px-6 py-3 sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a href="/" class="flex items-center gap-3 text-white group">
+                <div class="size-6 flex items-center justify-center text-primary group-hover:animate-pulse">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <h2 class="text-lg font-bold leading-tight tracking-tight uppercase">figueron:~/</h2>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6">
+
+                <a href="/whoami/" class="hover:text-primary transition-colors text-primary">/whoami</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                   href="/challenges/">/challenges</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                   href="/machines/">/machines</a>
+
+            </nav>
+        </div>
+    </div>
+</header>
+
+
+    <main class="flex-1 flex max-w-[1440px] mx-auto w-full p-6 gap-6 h-[calc(100vh-68px)]">
+        <aside class="w-64 flex flex-col gap-4 shrink-0 hidden md:flex">
+    
+    <div class="bg-surface border border-border-subtle p-4 rounded terminal-glow flex-1 overflow-y-auto custom-scrollbar">
+        
+        <div class="flex flex-col mb-6">
+            <h1 class="text-white text-xs font-bold tracking-[0.2em] uppercase">Directory_Tree</h1>
+            <p class="text-text-dim text-[10px] font-mono">
+                 /root 
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+
+            
+                
+                
+                    <a href="/" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-white/5 border-l-2 border-transparent transition-colors group">
+                        <span class="material-symbols-outlined text-text-muted group-hover:text-primary text-sm">home</span>
+                        <p class="text-text-muted group-hover:text-white text-sm font-medium">/root</p>
+                    </a>
+                
+                
+                <div class="ml-4 flex flex-col gap-1 mt-1">
+                
+                    
+                        <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-primary cursor-default">
+                            <span class="material-symbols-outlined text-primary text-sm">person</span>
+                            <p class="text-primary text-sm font-bold tracking-wider">/whoami</p>
+                        </div>
+                    
+
+                    <a href="/challenges/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">extension</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">/challenges</p>
+                    </a>
+
+                    <a href="/machines/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">computer</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">/machines</p>
+                    </a>
+
+                </div>
+            
+
+        </div>
+    </div>
+
+</aside>
+
+        
+<div class="flex flex-col gap-6">
+
+    <header class="border-b border-border-subtle pb-6 mb-6">
+        <h1 class="text-3xl font-bold text-white mb-2 font-mono">whoami</h1>
+        <div class="flex gap-4 text-xs text-text-dim font-mono">
+            <span>2003-06-03</span>
+            <span>Author: root</span>
+            <span>Size: 4KB</span>
+        </div>
+    </header>
+
+    <article class="prose prose-invert prose-green max-w-none">
+        <div class="flex flex-col gap-6 font-mono">
+<div class="text-sm">
+<span class="text-primary">figueron@ctf-blog:~$</span> <span class="text-white typing-effect">whoami</span>
+</div>
+<div class="bg-surface border border-border-subtle rounded p-6 flex flex-col md:flex-row gap-8 items-center md:items-start">
+<div class="relative group">
+<div class="w-32 h-32 rounded bg-white border-2 border-primary overflow-hidden relative group-hover:grayscale-0 transition-all duration-500">
+<img src="/assets/img/web-app-manifest-512x512.png" alt="Avatar" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 !m-0 !p-0">
+</div>
+<div class="absolute -bottom-3 -right-3 text-[10px] bg-primary text-black px-2 py-0.5 font-bold z-10">
+USER_ID: 0x1337
+</div>
+</div>
+<div class="flex-1 w-full">
+<h1 class="text-2xl font-bold text-white mb-1">Figueron</h1>
+<p class="text-text-muted text-sm mb-4">Pentester @ NTT Data | Cybersecurity Student @ URJC</p>
+<div class="space-y-2 text-sm">
+<div class="flex gap-2">
+<span class="text-primary w-24 shrink-0">thesis:</span>
+<span class="text-white">"Privacy Analysis in Free Mobile Apps"</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary w-24 shrink-0">focus:</span>
+<span class="text-text-dim">[</span>
+<span class="text-orange-400">"Binary Exp"</span>,
+<span class="text-yellow-400">"System Exp"</span>,
+<span class="text-blue-400">"Pwn"</span>
+<span class="text-text-dim">]</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary w-24 shrink-0">cert_goals:</span>
+<span class="text-text-dim">[</span>
+<span class="text-white">"OSCP"</span>,
+<span class="text-white">"OSED"</span>,
+<span class="text-white">"BSCP"</span>,
+<span class="text-white">"CRTO"</span>
+<span class="text-text-dim">]</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary w-24 shrink-0">status:</span>
+<span class="text-green-500 animate-pulse">Grinding pwn.college (Blue Belt)</span>
+</div>
+</div>
+<div class="mt-6 flex gap-4 border-t border-border-subtle pt-4">
+<a href="https://github.com/f1gueron" target="_blank" class="text-text-muted hover:text-white transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">code</span> Github
+</a>
+<a href="https://www.linkedin.com/in/jorge-figueras-m%C3%A1rquez-139387260/" target="_blank" class="text-text-muted hover:text-blue-400 transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">work</span> LinkedIn
+</a>
+<a href="mailto:jfigueramarquez@gmail.com" class="text-text-muted hover:text-primary transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">mail</span> Contact
+</a>
+</div>
+</div>
+</div>
+<div class="prose prose-invert prose-green max-w-none">
+<h3 class="text-primary text-sm font-bold uppercase tracking-widest border-b border-border-subtle pb-2 mb-4">./bio.txt</h3>
+<p>Hello everyone!!</p>
+<p>I’m a last-year Cybersecurity student at <strong>URJC</strong>, currently finishing my Bachelor’s Thesis on <em>Privacy Analysis in Free Mobile Applications</em> and working as a <strong>Pentester at NTT Data</strong>. I started this blog to document my achievements, stay motivated, and share some CTF challenges and solvers.</p>
+<p>Even though I’m currently grinding to get the <strong>blue belt on pwn.college</strong>, I can’t post write-ups for their challenges due to their rules, but feel free to contact me if you need some tips or to see what I’ve been up to. My main focus right now is learning everything about <strong>binary and system exploitation</strong>.</p>
+<p>My future goals right now are
+<span class="bg-gray-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">OSCP</span>,
+<span class="bg-gray-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">OSED</span>,
+<span class="bg-gray-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">BSCP</span>, and
+<span class="bg-gray-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">CRTO</span>
+but this may change&hellip;</p>
+</div>
+</div>
+    </article>
+
+</div>
+
+
+        <aside class="w-72 flex flex-col gap-4 shrink-0 hidden lg:flex">
+    
+    <div class="bg-surface border border-border-subtle p-5 rounded terminal-glow">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">System_Status</h3>
+        <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between text-[10px]">
+                    <span class="text-text-muted">POSTS_PUBLISHED</span>
+                    <span class="text-white">19</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
+                <span class="text-[10px] text-text-muted font-bold">LATEST_BREACH</span>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">Cloudy Core</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/rev/cloudycore/">READ_LOG &gt;</a>
+            </div>
+            
+        </div>
+    </div>
+
+	
+    <div class="border border-border-subtle rounded bg-surface p-4">
+        <div class="mb-3 border-b border-border-subtle pb-2 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white">./contents_tree</h3>
+            <span class="text-[10px] text-primary animate-pulse">RDY</span>
+        </div>
+        
+        <nav id="TableOfContents" 
+						 class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar 
+										[&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
+						<nav id="TableOfContents"></nav>
+				</nav>
+    </div>
+    
+
+
+    <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">
+            Target_Tags
+        </h3>	
+        
+        <div class="flex flex-wrap gap-2 font-mono">
+            
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/easy" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#easy</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
+            
+            <a href="/tags/medium" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#medium</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/rev" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#rev</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
+            </a>
+            
+        </div>
+        
+    </div>
+
+
+
+
+
+</aside>
+
+    </main>
+
+    <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
+    <div class="flex gap-4">
+        <span>UPTIME: </span>
+    </div>
+    <div class="flex items-center gap-1">
+        <span class="size-2 bg-primary rounded-full animate-pulse"></span>
+        <span>SYSTEM_NOMINAL</span>
+    </div>
+</footer>
+
+
+    <div class="scanline top-0 left-0"></div>
+    </body>
+</html>

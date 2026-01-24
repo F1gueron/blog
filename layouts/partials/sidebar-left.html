@@ -27,7 +27,7 @@
                     </a>
                 </div>
 
-						{{ else if eq .Section "challenges" }}
+            {{ else if eq .Section "challenges" }}
                 
                 <a href="/challenges/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors cursor-pointer">
                     <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">extension</span>
@@ -81,38 +81,50 @@
                 </div>
 
             {{ else if eq .Section "machines" }}
-                <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
-                    <span class="material-symbols-outlined text-primary text-sm">computer</span>
+
+                <a href="/machines/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors">
+                    <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">lan</span>
                     <p class="text-white text-sm font-medium">/targets</p>
-                </div>
-                <div class="ml-4 flex flex-col gap-1 mt-1">
-                    <a href="/machines/linux/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm">terminal</span>
-                        <p class="text-text-muted hover:text-white text-sm">/linux</p>
+                </a>
+
+                <div class="ml-4 flex flex-col gap-1 mt-2">
+                    <a href="/machines/linux/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs {{ if in .RelPermalink "/linux/" }}text-primary{{ else }}text-text-muted{{ end }} group-hover:text-primary">terminal</span>
+                        <span class="text-xs font-bold uppercase tracking-wider {{ if in .RelPermalink "/linux/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">/linux</span>
                     </a>
-                    <a href="/machines/windows/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm">window</span>
-                        <p class="text-text-muted hover:text-white text-sm">/windows</p>
+                    <a href="/machines/windows/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs {{ if in .RelPermalink "/windows/" }}text-primary{{ else }}text-text-muted{{ end }} group-hover:text-primary">window</span>
+                        <span class="text-xs font-bold uppercase tracking-wider {{ if in .RelPermalink "/windows/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">/windows</span>
                     </a>
                 </div>
 
             {{ else }}
-                 <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
-                    <span class="material-symbols-outlined text-primary text-sm">home</span>
-                    <p class="text-white text-sm font-medium">/root</p>
-                </div>
+                
+                {{ if eq .RelPermalink "/" }}
+                    <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
+                        <span class="material-symbols-outlined text-primary text-sm">home</span>
+                        <p class="text-white text-sm font-medium">/root</p>
+                    </div>
+                {{ else }}
+                    <a href="/" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-white/5 border-l-2 border-transparent transition-colors group">
+                        <span class="material-symbols-outlined text-text-muted group-hover:text-primary text-sm">home</span>
+                        <p class="text-text-muted group-hover:text-white text-sm font-medium">/root</p>
+                    </a>
+                {{ end }}
                 
                 <div class="ml-4 flex flex-col gap-1 mt-1">
-                    
-                    <a href="/posts/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">folder</span>
-                        <p class="text-text-muted group-hover:text-white text-sm">/posts</p>
-                    </a>
-
-                    <a href="/ctf/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">flag</span>
-                        <p class="text-text-muted group-hover:text-white text-sm">/ctf</p>
-                    </a>
+                
+                    {{ if eq .RelPermalink "/whoami/" }}
+                        <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-primary cursor-default">
+                            <span class="material-symbols-outlined text-primary text-sm">person</span>
+                            <p class="text-primary text-sm font-bold tracking-wider">/whoami</p>
+                        </div>
+                    {{ else }}
+                        <a href="/whoami/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                            <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">person</span>
+                            <p class="text-text-muted group-hover:text-white text-sm">/whoami</p>
+                        </a>
+                    {{ end }}
 
                     <a href="/challenges/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
                         <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">extension</span>

@@ -1,11 +1,32 @@
 {{ define "main" }}
+
+{{/* ====================================================================== */}}
+{{/* LÓGICA: RECOLECTOR DE ARTEFACTOS (CHALLENGES + MACHINES) */}}
+{{/* ====================================================================== */}}
+
+{{/* 1. Cogemos todos los archivos dentro de 'challenges' (pwn, rev, etc.) */}}
+{{ $challenges := where .Site.RegularPages "Section" "challenges" }}
+
+{{/* 2. Cogemos todos los archivos dentro de 'machines' (linux, windows) */}}
+{{ $machines := where .Site.RegularPages "Section" "machines" }}
+
+{{/* 3. Los unimos en una sola variable ($items) */}}
+{{ $items := union $challenges $machines }}
+
+{{/* 4. (Opcional) Nos aseguramos de ordenarlos por fecha descendente (lo nuevo arriba) */}}
+{{ $items := $items.ByDate.Reverse }}
+
+{{/* ====================================================================== */}}
+
 <section class="flex-1 flex flex-col gap-4 overflow-hidden">
+    
     <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
-        <span class="text-primary">{{ .Site.Params.author }}@ctf-blog:</span>
+        <span class="text-primary">root@ctf-blog:</span>
         <span class="text-white">~$</span>
         <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
+        
         <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
-            <span>Total: {{ len (where .Site.RegularPages "Section" "pwn") }} items</span>
+            <span>Targets Found: {{ len $items }}</span>
         </div>
     </div>
 
@@ -14,59 +35,75 @@
             <table class="w-full text-left border-collapse min-w-[800px]">
                 <thead>
                     <tr class="bg-surface-highlight border-b border-border-subtle">
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Owner</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Last Modified</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32 text-right">Actions</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Perms</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Type</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Category</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Date</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Target Name</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider text-right w-32">Access</th>
                     </tr>
                 </thead>
+                
                 <tbody class="divide-y divide-border-subtle">
-                    
-                    {{/* BUCLE: Recorre todos los posts de la sección 'pwn' */}}
-                    {{ range where .Site.RegularPages "Section" "pwn" }}
+                    {{ range $items }}
                     <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
                             {{ with .Params.permissions }}{{ . }}{{ else }}-rw-r--r--{{ end }}
                         </td>
                         
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ with .Params.owner }}{{ . }}{{ else }}root{{ end }}
+                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
+                            {{ if eq .Section "machines" }}
+                                <span class="text-blue-400">BOX</span>
+                            {{ else }}
+                                <span class="text-orange-400">CHAL</span>
+                            {{ end }}
+                        </td>
+
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
+                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
+                               {{ .File.Dir | path.Base }}
+                           </span>
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ with .Params.filesize }}{{ . }}{{ else }}4.0K{{ end }}
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ .Date.Format "2006-01-02 15:04" }}
+                            {{ .Date.Format "2006-01-02" }}
                         </td>
                         
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-primary text-sm">
-                                    {{ if .Params.icon }}{{ .Params.icon }}{{ else }}description{{ end }}
+                                <span class="material-symbols-outlined text-text-muted text-sm">
+                                    {{ if eq .Section "machines" }}lan{{ else }}bug_report{{ end }}
                                 </span>
-                                <a href="{{ .Permalink }}" class="text-white font-medium hover:underline">
+                                <a href="{{ .Permalink }}" class="text-white font-medium hover:text-primary transition-colors hover:underline">
                                     {{ .Title }}
                                 </a>
                             </div>
                         </td>
                         
-                         <td class="px-6 py-4 text-right">
-														<a href="{{ .Permalink }}" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
-																./open
-														</a>
-												</td>
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="{{ .Permalink }}" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                ./open
+                            </a>
+                        </td>
+                    </tr>
+                    {{ else }}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-text-muted font-mono">
+                            <div class="flex flex-col items-center gap-2">
+                                <span class="material-symbols-outlined text-4xl opacity-20">search_off</span>
+                                <span>No writeups found in database.</span>
+                            </div>
+                        </td>
                     </tr>
                     {{ end }}
-                    
                 </tbody>
             </table>
         </div>
+        
         <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
-            <span>Mode: Read-Only</span>
+            <span class="text-green-500 animate-pulse">● DATABASE_CONNECTED</span>
+            <span>MODE: AGGREGATE_VIEW</span>
         </div>
     </div>
 </section>

@@ -63,12 +63,8 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6">
-                
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/posts/">/posts</a>
 
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/ctf/">/ctf</a>
+                <a href="/whoami/" class="hover:text-primary transition-colors text-text-muted">/whoami</a>
 
                 <a class="text-sm font-medium transition-colors text-white border-b-2 border-white" 
                    href="/challenges/">/challenges</a>
@@ -77,13 +73,6 @@
                    href="/machines/">/machines</a>
 
             </nav>
-        </div>
-
-        <div class="flex items-center gap-6">
-            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
-                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
-                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
-            </div>
         </div>
     </div>
 </header>
@@ -151,7 +140,6 @@
 
 </aside>
 
-
         
 <div class="flex flex-col gap-6">
 
@@ -183,29 +171,29 @@
 <h2 id="2-first-steps">2. First steps</h2>
 <p>We start by analyzing the provided file. A quick check reveals it is a <strong>Mach-O</strong> binary (macOS executable).</p>
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/image.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/image.png" width="700"
     alt="Strings">
 </p>
 <p>When I attempted to run the binary locally, I encountered an architecture mismatch error: <code>zsh: exec format error: ./memory_minder</code></p>
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221210005.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221210005.png" width="700"
     alt="Execution">
 </p>
 <p>Since we don&rsquo;t have access to the source code, the next step is <strong>static analysis</strong>. I opened the binary in <strong>Binary Ninja</strong> to inspect the disassembly.</p>
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221210446.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221210446.png" width="700"
     alt="Binary Ninja Results">
 </p>
 <p>Upon loading the binary, the first thing we notice is the <code>_go:buildid</code> symbol. This confirms we are dealing with a <strong>Go binary</strong>.
 <br>
 The binary has lots of different symbols, but after a quick check, it appears a pattern of names with the structure <code>main.R0</code> to <code>main.R27</code> with an implementation of Match and Expected for each one.</p>
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221211756.png" width="300"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221211756.png" width="300"
     alt="Main.RX symbols">
 </p>
 <p>After reviewing both <strong><code>Expected</code></strong> and <strong><code>Match</code></strong> symbols, we can see <strong><code>Match</code></strong> compares a value and <strong><code>Expected</code></strong> returns another value.</p>
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221211559.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221211559.png" width="700"
     alt="Comparing Match and Expected">
 </p>
 <p>I analyzed the first few structs to understand the logic. Interestingly, there was a discrepancy between the <code>Match</code> and <code>Expected</code> functions:</p>
@@ -222,7 +210,7 @@ The binary has lots of different symbols, but after a quick check, it appears a 
 <p>To retrieve the full flag, we just need to iterate through <code>R0</code> to <code>R27</code> and extract the return value of their respective <code>Expected</code> functions.</p>
 <p>By collecting these values in order, we get the complete string:</p>
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221211721.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221211721.png" width="700"
     alt="Flag decoded">
 </p>
 <p><strong>Flag:</strong> <code>HTB{M3M0RY_R3W1D_SNOWGL0B3}</code></p>
@@ -240,7 +228,7 @@ The binary has lots of different symbols, but after a quick check, it appears a 
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">11</span>
+                    <span class="text-white">19</span>
                 </div>
             </div>
             
@@ -260,8 +248,10 @@ The binary has lots of different symbols, but after a quick check, it appears a 
             <span class="text-[10px] text-primary animate-pulse">RDY</span>
         </div>
         
-        <nav id="TableOfContents" class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar">
-            <nav id="TableOfContents">
+        <nav id="TableOfContents" 
+						 class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar 
+										[&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
+						<nav id="TableOfContents">
   <ul>
     <li><a href="#table-of-contents">Table of Contents</a></li>
     <li><a href="#1-introduction">1. Introduction</a></li>
@@ -269,7 +259,7 @@ The binary has lots of different symbols, but after a quick check, it appears a 
     <li><a href="#3-solution">3. Solution</a></li>
   </ul>
 </nav>
-        </nav>
+				</nav>
     </div>
     
 
@@ -281,20 +271,68 @@ The binary has lots of different symbols, but after a quick check, it appears a 
         
         <div class="flex flex-wrap gap-2 font-mono">
             
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/easy" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#easy</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[2]</span>
-            </a>
-            
-            <a href="/tags/heap" 
-               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
-                
-                <span>#heap</span>
-                
-                <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
             <a href="/tags/medium" 
@@ -305,12 +343,28 @@ The binary has lots of different symbols, but after a quick check, it appears a 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/rev" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#rev</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
             </a>
             
         </div>

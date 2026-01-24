@@ -63,12 +63,8 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6">
-                
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/posts/">/posts</a>
 
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/ctf/">/ctf</a>
+                <a href="/whoami/" class="hover:text-primary transition-colors text-text-muted">/whoami</a>
 
                 <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
                    href="/challenges/">/challenges</a>
@@ -77,13 +73,6 @@
                    href="/machines/">/machines</a>
 
             </nav>
-        </div>
-
-        <div class="flex items-center gap-6">
-            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
-                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
-                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
-            </div>
         </div>
     </div>
 </header>
@@ -104,18 +93,20 @@
         <div class="flex flex-col gap-1">
 
             
-                <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
-                    <span class="material-symbols-outlined text-primary text-sm">computer</span>
+
+                <a href="/machines/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors">
+                    <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">lan</span>
                     <p class="text-white text-sm font-medium">/targets</p>
-                </div>
-                <div class="ml-4 flex flex-col gap-1 mt-1">
-                    <a href="/machines/linux/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm">terminal</span>
-                        <p class="text-text-muted hover:text-white text-sm">/linux</p>
+                </a>
+
+                <div class="ml-4 flex flex-col gap-1 mt-2">
+                    <a href="/machines/linux/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs text-text-muted group-hover:text-primary">terminal</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-white">/linux</span>
                     </a>
-                    <a href="/machines/windows/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-text-muted text-sm">window</span>
-                        <p class="text-text-muted hover:text-white text-sm">/windows</p>
+                    <a href="/machines/windows/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs text-text-muted group-hover:text-primary">window</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-white">/windows</span>
                     </a>
                 </div>
 
@@ -126,7 +117,6 @@
 
 </aside>
 
-
         
 
 <section class="flex-1 flex flex-col gap-4 overflow-hidden">
@@ -136,10 +126,21 @@
     
     
     
+    
+    
+    
 
     
+    
+    
+    
+    
+
+    
+    
         
-        
+
+    
     
     
     
@@ -150,7 +151,7 @@
         <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
         
         <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
-            <span>Total: 3 items</span>
+            <span>Total: 15 items</span>
         </div>
     </div>
 
@@ -160,7 +161,7 @@
                 <thead>
                     <tr class="bg-surface-highlight border-b border-border-subtle">
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Category</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">OS / Cat</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Modified</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
@@ -170,39 +171,38 @@
                 
                 <tbody class="divide-y divide-border-subtle">
                     
-                    
                     <tr class="hover:bg-white/[0.02] group transition-colors">
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            -rw-r--r--
+                            -rwxr-xr-x
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
                             
-                                admin
+                                <span class="text-primary">machines</span>
                             
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            4KB
+                            24KB
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            2024-01-03 00:00
+                            2025-06-08 09:00
                         </td>
                         
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
                                 
                                     <span class="material-symbols-outlined text-text-muted text-sm">description</span>
-                                    <a href="http://localhost:1313/machines/test3/" class="text-white font-medium hover:underline">Test File 3 for machines</a>
+                                    <a href="http://localhost:1313/machines/dog/" class="text-white font-medium hover:underline">Dog</a>
                                 
                             </div>
                         </td>
                         
                         <td class="px-6 py-4 text-right whitespace-nowrap">
                             
-                                <a href="http://localhost:1313/machines/test3/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                <a href="http://localhost:1313/machines/dog/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
                                     ./open
                                 </a>
                             
@@ -212,35 +212,35 @@
                     <tr class="hover:bg-white/[0.02] group transition-colors">
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            -rw-r--r--
+                            -rwxr-xr-x
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
                             
-                                admin
+                                <span class="text-primary">machines</span>
                             
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            4KB
+                            24KB
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            2024-01-02 00:00
+                            2025-06-04 09:00
                         </td>
                         
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
                                 
                                     <span class="material-symbols-outlined text-text-muted text-sm">description</span>
-                                    <a href="http://localhost:1313/machines/test2/" class="text-white font-medium hover:underline">Test File 2 for machines</a>
+                                    <a href="http://localhost:1313/machines/planning/" class="text-white font-medium hover:underline">Planning</a>
                                 
                             </div>
                         </td>
                         
                         <td class="px-6 py-4 text-right whitespace-nowrap">
                             
-                                <a href="http://localhost:1313/machines/test2/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                <a href="http://localhost:1313/machines/planning/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
                                     ./open
                                 </a>
                             
@@ -250,48 +250,503 @@
                     <tr class="hover:bg-white/[0.02] group transition-colors">
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            -rw-r--r--
+                            -rwxr-xr-x
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
                             
-                                admin
+                                <span class="text-primary">machines</span>
                             
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            4KB
+                            24KB
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            2024-01-01 00:00
+                            2025-02-18 09:00
                         </td>
                         
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
                                 
                                     <span class="material-symbols-outlined text-text-muted text-sm">description</span>
-                                    <a href="http://localhost:1313/machines/test1/" class="text-white font-medium hover:underline">Test File 1 for machines</a>
+                                    <a href="http://localhost:1313/machines/underpass/" class="text-white font-medium hover:underline">UnderPass</a>
                                 
                             </div>
                         </td>
                         
                         <td class="px-6 py-4 text-right whitespace-nowrap">
                             
-                                <a href="http://localhost:1313/machines/test1/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                <a href="http://localhost:1313/machines/underpass/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
                                     ./open
                                 </a>
                             
                         </td>
                     </tr>
                     
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-09-11 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/shocker/" class="text-white font-medium hover:underline">Shocker</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/shocker/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-09-11 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/sightless/" class="text-white font-medium hover:underline">Sightless</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/sightless/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-08-12 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/sea/" class="text-white font-medium hover:underline">Sea</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/sea/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-07-23 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/greenhorn/" class="text-white font-medium hover:underline">GreenHorn</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/greenhorn/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-07-15 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/permx/" class="text-white font-medium hover:underline">Permx</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/permx/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-06-26 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/boardlight/" class="text-white font-medium hover:underline">BoardLight</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/boardlight/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-04-13 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/headless/" class="text-white font-medium hover:underline">HeadLess</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/headless/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-01-14 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/mirai/" class="text-white font-medium hover:underline">Mirai</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/mirai/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-01-12 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/blocky/" class="text-white font-medium hover:underline">Blocky</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/blocky/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2024-01-11 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/bizness/" class="text-white font-medium hover:underline">Bizness</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/bizness/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2023-12-26 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/analytics/" class="text-white font-medium hover:underline">Analytics</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/analytics/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            -rwxr-xr-x
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            
+                                <span class="text-primary">machines</span>
+                            
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            24KB
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            2023-12-26 18:58
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="http://localhost:1313/machines/antique/" class="text-white font-medium hover:underline">Antique</a>
+                                
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            
+                                <a href="http://localhost:1313/machines/antique/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            
+                        </td>
+                    </tr>
                     
                 </tbody>
             </table>
         </div>
         
         <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
-            <span class="text-white">Mode: Read-Only</span>
+            <span class="text-white">Mode: Recursive-Scan</span>
         </div>
     </div>
 </section>
@@ -305,7 +760,7 @@
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">11</span>
+                    <span class="text-white">19</span>
                 </div>
             </div>
             
@@ -328,20 +783,68 @@
         
         <div class="flex flex-wrap gap-2 font-mono">
             
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/easy" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#easy</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[2]</span>
-            </a>
-            
-            <a href="/tags/heap" 
-               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
-                
-                <span>#heap</span>
-                
-                <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
             <a href="/tags/medium" 
@@ -352,12 +855,28 @@
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/rev" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#rev</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
             </a>
             
         </div>

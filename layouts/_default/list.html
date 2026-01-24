@@ -3,27 +3,50 @@
 <section class="flex-1 flex flex-col gap-4 overflow-hidden">
     
     {{/* ================================================== */}}
-    {{/* LÓGICA DE FILTRADO (EL CEREBRO DE LA LISTA) */}}
+    {{/* CONFIGURACIÓN: RUTAS Y MODOS */}}
+    {{/* ================================================== */}}
+    
+    {{ $currentPath := .RelPermalink }}
+    
+    {{/* Quitamos posts y ctf de la lista de escaneo */}}
+    {{ $isScannerMode := or 
+        (eq $currentPath "/challenges/") 
+        (eq $currentPath "/challenges/pwn/") 
+        (eq $currentPath "/machines/") 
+        (eq $currentPath "/machines/linux/")
+        (eq $currentPath "/machines/windows/")
+    }}
+
+    {{/* ================================================== */}}
+    {{/* LÓGICA DE OBTENCIÓN DE ARCHIVOS ($items) */}}
     {{/* ================================================== */}}
     
     {{ $items := slice }}
 
-    {{ if eq .RelPermalink "/challenges/" }}
-        {{/* CASO 1: Raíz /challenges/ -> MUESTRA TODO (Pwn + Rev + Todo) */}}
-        {{ $items = where .Site.RegularPages "Section" "challenges" }}
-
-    {{ else if eq .RelPermalink "/challenges/pwn/" }}
-        {{/* CASO 2: Raíz /challenges/pwn/ -> MUESTRA SOLO PWN (Recursivo) */}}
-        {{/* Obtenemos todos los challenges y filtramos solo los que tienen '/pwn/' en su URL */}}
-        {{ $all_challenges := where .Site.RegularPages "Section" "challenges" }}
-        {{ range $all_challenges }}
-            {{ if in .RelPermalink "/pwn/" }}
-                {{ $items = $items | append . }}
-            {{ end }}
+    {{/* CASO 1: Subcarpeta PWN */}}
+    {{ if eq $currentPath "/challenges/pwn/" }}
+        {{ range (where .Site.RegularPages "Section" "challenges") }}
+            {{ if in .RelPermalink "/pwn/" }}{{ $items = $items | append . }}{{ end }}
         {{ end }}
 
+    {{/* CASO 2: Subcarpeta LINUX (Machines) */}}
+    {{ else if eq $currentPath "/machines/linux/" }}
+        {{ range (where .Site.RegularPages "Section" "machines") }}
+            {{ if in .RelPermalink "/linux/" }}{{ $items = $items | append . }}{{ end }}
+        {{ end }}
+
+    {{/* CASO 3: Subcarpeta WINDOWS (Machines) */}}
+    {{ else if eq $currentPath "/machines/windows/" }}
+        {{ range (where .Site.RegularPages "Section" "machines") }}
+            {{ if in .RelPermalink "/windows/" }}{{ $items = $items | append . }}{{ end }}
+        {{ end }}
+
+    {{/* CASO 4: MODO ESCÁNER GENERAL (Raíz de machines, challenges, etc.) */}}
+    {{ else if $isScannerMode }}
+        {{ $items = where .Site.RegularPages "Section" .Section }}
+
+    {{/* CASO 5: MODO NORMAL (Carpetas) */}}
     {{ else }}
-        {{/* CASO 3: Resto del sitio -> COMPORTAMIENTO NORMAL (Carpetas + Archivos locales) */}}
         {{ $items = union .Sections .RegularPages }}
     {{ end }}
     
@@ -45,7 +68,7 @@
                 <thead>
                     <tr class="bg-surface-highlight border-b border-border-subtle">
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Category</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">OS / Cat</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Modified</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
@@ -54,7 +77,6 @@
                 </thead>
                 
                 <tbody class="divide-y divide-border-subtle">
-                    
                     {{ range $items }}
                     <tr class="hover:bg-white/[0.02] group transition-colors">
                         
@@ -63,7 +85,7 @@
                         </td>
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ if or (eq $.RelPermalink "/challenges/") (eq $.RelPermalink "/challenges/pwn/") }}
+                            {{ if $isScannerMode }}
                                 <span class="text-primary">{{ .File.Dir | path.Base }}</span>
                             {{ else }}
                                 {{ with .Params.owner }}{{ . }}{{ else }}root{{ end }}
@@ -109,17 +131,16 @@
                     {{ else }}
                     <tr>
                         <td colspan="6" class="px-6 py-8 text-center text-text-muted font-mono text-xs">
-                            &gt; No items found in this sector.
+                            &gt; No systems detected in this sector.
                         </td>
                     </tr>
                     {{ end }}
-                    
                 </tbody>
             </table>
         </div>
         
         <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
-            <span class="text-white">Mode: {{ if or (eq .RelPermalink "/challenges/") (eq .RelPermalink "/challenges/pwn/") }}Recursive-Scan{{ else }}Read-Only{{ end }}</span>
+            <span class="text-white">Mode: {{ if $isScannerMode }}Recursive-Scan{{ else }}Read-Only{{ end }}</span>
         </div>
     </div>
 </section>

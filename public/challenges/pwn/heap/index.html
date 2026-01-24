@@ -63,12 +63,8 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6">
-                
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/posts/">/posts</a>
 
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
-                   href="/ctf/">/ctf</a>
+                <a href="/whoami/" class="hover:text-primary transition-colors text-text-muted">/whoami</a>
 
                 <a class="text-sm font-medium transition-colors text-white border-b-2 border-white" 
                    href="/challenges/">/challenges</a>
@@ -77,13 +73,6 @@
                    href="/machines/">/machines</a>
 
             </nav>
-        </div>
-
-        <div class="flex items-center gap-6">
-            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
-                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
-                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
-            </div>
         </div>
     </div>
 </header>
@@ -151,7 +140,6 @@
 
 </aside>
 
-
         
 
 <section class="flex-1 flex flex-col gap-4 overflow-hidden">
@@ -161,9 +149,18 @@
     
     
     
+    
+    
+    
 
     
-        
+    
+    
+    
+    
+
+    
+    
         
     
     
@@ -175,7 +172,7 @@
         <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
         
         <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
-            <span>Total: 2 items</span>
+            <span>Total: 0 items</span>
         </div>
     </div>
 
@@ -185,7 +182,7 @@
                 <thead>
                     <tr class="bg-surface-highlight border-b border-border-subtle">
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Category</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">OS / Cat</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Modified</th>
                         <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
@@ -195,83 +192,11 @@
                 
                 <tbody class="divide-y divide-border-subtle">
                     
-                    
-                    <tr class="hover:bg-white/[0.02] group transition-colors">
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            -rwxr-xr-x
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            
-                                exploit_dev
-                            
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            24KB
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            2024-03-20 14:00
-                        </td>
-                        
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                
-                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
-                                    <a href="http://localhost:1313/challenges/pwn/heap/buffer_overflow_analysis/" class="text-white font-medium hover:underline">buffer_overflow_analysis.log</a>
-                                
-                            </div>
-                        </td>
-                        
-                        <td class="px-6 py-4 text-right whitespace-nowrap">
-                            
-                                <a href="http://localhost:1313/challenges/pwn/heap/buffer_overflow_analysis/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
-                                    ./open
-                                </a>
-                            
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-text-muted font-mono text-xs">
+                            &gt; No systems detected in this sector.
                         </td>
                     </tr>
-                    
-                    <tr class="hover:bg-white/[0.02] group transition-colors">
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            -rwxr-xr-x
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            
-                                exploit_dev
-                            
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            24KB
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            2024-03-20 14:00
-                        </td>
-                        
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                
-                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
-                                    <a href="http://localhost:1313/challenges/pwn/heap/fastbin-dup/" class="text-white font-medium hover:underline">fastbin_dup.py</a>
-                                
-                            </div>
-                        </td>
-                        
-                        <td class="px-6 py-4 text-right whitespace-nowrap">
-                            
-                                <a href="http://localhost:1313/challenges/pwn/heap/fastbin-dup/" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
-                                    ./open
-                                </a>
-                            
-                        </td>
-                    </tr>
-                    
                     
                 </tbody>
             </table>
@@ -292,7 +217,7 @@
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">11</span>
+                    <span class="text-white">19</span>
                 </div>
             </div>
             
@@ -315,20 +240,68 @@
         
         <div class="flex flex-wrap gap-2 font-mono">
             
+            <a href="/tags/cve-2014-6271" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2014-6271</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-51467" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve 2023-51467</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-202242092" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2022–42092</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-32629" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-32629</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-38646" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-38646</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-2023-4220" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2023-4220</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/cve-20249264" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#cve-2024–9264</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/easy" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#easy</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[2]</span>
-            </a>
-            
-            <a href="/tags/heap" 
-               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
-                
-                <span>#heap</span>
-                
-                <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
             <a href="/tags/medium" 
@@ -339,12 +312,28 @@
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
             
+            <a href="/tags/polkit" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/rev" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#rev</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[3]</span>
+            </a>
+            
+            <a href="/tags/xss" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#xss</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[2]</span>
             </a>
             
         </div>
