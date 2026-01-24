@@ -1,0 +1,35 @@
+<header class="border-b border-solid border-border-subtle bg-background-dark px-6 py-3 sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a href="/" class="flex items-center gap-3 text-white group">
+                <div class="size-6 flex items-center justify-center text-primary group-hover:animate-pulse">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <h2 class="text-lg font-bold leading-tight tracking-tight uppercase">{{ .Site.Title }}:~/</h2>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6">
+                
+                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/posts/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
+                   href="/posts/">/posts</a>
+
+                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/ctf/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
+                   href="/ctf/">/ctf</a>
+
+                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/challenges/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
+                   href="/challenges/">/challenges</a>
+
+                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/machines/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
+                   href="/machines/">/machines</a>
+
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
+                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
+            </div>
+        </div>
+    </div>
+</header>

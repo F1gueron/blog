@@ -1,0 +1,133 @@
+<aside class="w-64 flex flex-col gap-4 shrink-0 hidden md:flex">
+    
+    <div class="bg-surface border border-border-subtle p-4 rounded terminal-glow flex-1 overflow-y-auto custom-scrollbar">
+        
+        <div class="flex flex-col mb-6">
+            <h1 class="text-white text-xs font-bold tracking-[0.2em] uppercase">Directory_Tree</h1>
+            <p class="text-text-dim text-[10px] font-mono">
+                {{ if eq .Section "" }} /root {{ else }} /mnt/{{ .Section }} {{ end }}
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+
+            {{ if eq .Section "posts" }}
+                <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
+                    <span class="material-symbols-outlined text-primary text-sm">folder_open</span>
+                    <p class="text-white text-sm font-medium">/posts</p>
+                </div>
+                <div class="ml-4 flex flex-col gap-1 mt-1">
+                    <a href="/posts/heap/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-sm {{ if in .RelPermalink "/heap/" }}text-primary{{ else }}text-text-muted{{ end }}">folder</span>
+                        <p class="text-sm {{ if in .RelPermalink "/heap/" }}text-white{{ else }}text-text-muted{{ end }}">/heap</p>
+                    </a>
+                    <a href="/posts/pwn/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-sm {{ if in .RelPermalink "/pwn/" }}text-primary{{ else }}text-text-muted{{ end }}">folder</span>
+                        <p class="text-sm {{ if in .RelPermalink "/pwn/" }}text-white{{ else }}text-text-muted{{ end }}">/pwn-basics</p>
+                    </a>
+                </div>
+
+						{{ else if eq .Section "challenges" }}
+                
+                <a href="/challenges/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">extension</span>
+                    <p class="text-white text-sm font-medium">/challenges</p>
+                </a>
+
+                <div class="ml-4 flex flex-col gap-1 mt-2">
+                    
+                    <div class="flex flex-col gap-1">
+                        <a href="/challenges/pwn/" class="flex items-center gap-2 px-2 py-1 text-text-muted hover:text-white group transition-colors">
+                            <span class="material-symbols-outlined text-xs group-hover:text-primary">folder_open</span>
+                            <span class="text-xs font-bold uppercase tracking-wider group-hover:text-primary">/pwn</span>
+                        </a>
+
+                        <div class="ml-3 pl-2 border-l border-border-subtle flex flex-col gap-1">
+                            <a href="/challenges/pwn/heap/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                                <span class="material-symbols-outlined text-[10px] {{ if in .RelPermalink "/heap/" }}text-primary{{ else }}text-text-muted{{ end }}">subdirectory_arrow_right</span>
+                                <span class="text-xs {{ if in .RelPermalink "/heap/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">heap</span>
+                            </a>
+                            <a href="/challenges/pwn/ret2win/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                                <span class="material-symbols-outlined text-[10px] {{ if in .RelPermalink "/ret2win/" }}text-primary{{ else }}text-text-muted{{ end }}">subdirectory_arrow_right</span>
+                                <span class="text-xs {{ if in .RelPermalink "/ret2win/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">ret2win</span>
+                            </a>
+                            <a href="/challenges/pwn/rop/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                                <span class="material-symbols-outlined text-[10px] {{ if in .RelPermalink "/rop/" }}text-primary{{ else }}text-text-muted{{ end }}">subdirectory_arrow_right</span>
+                                <span class="text-xs {{ if in .RelPermalink "/rop/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">rop</span>
+                            </a>
+                            <a href="/challenges/pwn/kernel/" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 group transition-colors">
+                                <span class="material-symbols-outlined text-[10px] {{ if in .RelPermalink "/kernel/" }}text-primary{{ else }}text-text-muted{{ end }}">subdirectory_arrow_right</span>
+                                <span class="text-xs {{ if in .RelPermalink "/kernel/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">kernel</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="/challenges/rev/" class="flex items-center gap-2 px-2 py-2 mt-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs {{ if in .RelPermalink "/rev/" }}text-primary{{ else }}text-text-muted{{ end }} group-hover:text-primary">settings_applications</span>
+                        <span class="text-sm {{ if in .RelPermalink "/rev/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">/rev</span>
+                    </a>
+                </div>
+
+            {{ else if eq .Section "ctf" }}
+                <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
+                    <span class="material-symbols-outlined text-primary text-sm">flag</span>
+                    <p class="text-white text-sm font-medium">/ctf_events</p>
+                </div>
+                <div class="ml-4 flex flex-col gap-1 mt-1">
+                    <a href="/ctf/test1/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">description</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">hackthebox.log</p>
+                    </a>
+                </div>
+
+            {{ else if eq .Section "machines" }}
+                <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
+                    <span class="material-symbols-outlined text-primary text-sm">computer</span>
+                    <p class="text-white text-sm font-medium">/targets</p>
+                </div>
+                <div class="ml-4 flex flex-col gap-1 mt-1">
+                    <a href="/machines/linux/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm">terminal</span>
+                        <p class="text-text-muted hover:text-white text-sm">/linux</p>
+                    </a>
+                    <a href="/machines/windows/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm">window</span>
+                        <p class="text-text-muted hover:text-white text-sm">/windows</p>
+                    </a>
+                </div>
+
+            {{ else }}
+                 <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
+                    <span class="material-symbols-outlined text-primary text-sm">home</span>
+                    <p class="text-white text-sm font-medium">/root</p>
+                </div>
+                
+                <div class="ml-4 flex flex-col gap-1 mt-1">
+                    
+                    <a href="/posts/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">folder</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">/posts</p>
+                    </a>
+
+                    <a href="/ctf/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">flag</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">/ctf</p>
+                    </a>
+
+                    <a href="/challenges/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">extension</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">/challenges</p>
+                    </a>
+
+                    <a href="/machines/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-text-muted text-sm group-hover:text-primary">computer</span>
+                        <p class="text-text-muted group-hover:text-white text-sm">/machines</p>
+                    </a>
+
+                </div>
+            {{ end }}
+
+        </div>
+    </div>
+
+</aside>

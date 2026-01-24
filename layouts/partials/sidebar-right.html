@@ -1,0 +1,44 @@
+<aside class="w-72 flex flex-col gap-4 shrink-0 hidden lg:flex">
+    
+    <div class="bg-surface border border-border-subtle p-5 rounded terminal-glow">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">System_Status</h3>
+        <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between text-[10px]">
+                    <span class="text-text-muted">POSTS_PUBLISHED</span>
+                    <span class="text-white">{{ len .Site.RegularPages }}</span>
+                </div>
+            </div>
+            {{ range first 1 .Site.RegularPages }}
+            <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
+                <span class="text-[10px] text-text-muted font-bold">LATEST_BREACH</span>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">{{ .Title }}</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="{{ .Permalink }}">READ_LOG &gt;</a>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+
+    <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">
+            Target_Tags
+        </h3>
+        
+        {{ if .Site.Taxonomies.tags }}
+        <div class="flex flex-wrap gap-2 font-mono">
+            {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
+            <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#{{ $name }}</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[{{ $taxonomy.Count }}]</span>
+            </a>
+            {{ end }}
+        </div>
+        {{ else }}
+            <p class="text-[10px] text-text-muted font-mono">&gt; No tags detected in sector.</p>
+        {{ end }}
+    </div>
+
+</aside>

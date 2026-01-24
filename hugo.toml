@@ -1,0 +1,8 @@
+baseURL = 'https://tudominio.com/'
+languageCode = 'en-us'
+title = 'figueron'
+theme = '' # No usaremos un tema externo, estamos creando uno propio
+
+[params]
+  author = "figueron"
+  os_version = ""

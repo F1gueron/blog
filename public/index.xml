@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>figueron</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on figueron</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 20 Mar 2024 14:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>buffer_overflow_analysis.log</title>
+      <link>http://localhost:1313/challenges/pwn/heap/buffer_overflow_analysis/</link>
+      <pubDate>Wed, 20 Mar 2024 14:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/pwn/heap/buffer_overflow_analysis/</guid>
+      <description>Analysis Report Se ha detectado una vulnerabilidad crítica en el buffer de memoria.&#xA;Detalles técnicos char buffer[64]; gets(buffer); // Vulnerable </description>
+    </item>
+    <item>
+      <title>fastbin_dup.py</title>
+      <link>http://localhost:1313/challenges/pwn/heap/fastbin-dup/</link>
+      <pubDate>Wed, 20 Mar 2024 14:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/pwn/heap/fastbin-dup/</guid>
+      <description>Fastbin Duplication Attack Aquí explicas el reto&amp;hellip;</description>
+    </item>
+    <item>
+      <title>strings</title>
+      <link>http://localhost:1313/challenges/rev/strings/</link>
+      <pubDate>Wed, 20 Mar 2024 14:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/rev/strings/</guid>
+      <description>Analysis Report Reversing</description>
+    </item>
+    <item>
+      <title>Test File 3 for ctf</title>
+      <link>http://localhost:1313/ctf/test3/</link>
+      <pubDate>Wed, 03 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/ctf/test3/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Test File 3 for machines</title>
+      <link>http://localhost:1313/machines/test3/</link>
+      <pubDate>Wed, 03 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/machines/test3/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Test File 2 for ctf</title>
+      <link>http://localhost:1313/ctf/test2/</link>
+      <pubDate>Tue, 02 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/ctf/test2/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Test File 2 for machines</title>
+      <link>http://localhost:1313/machines/test2/</link>
+      <pubDate>Tue, 02 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/machines/test2/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Test File 1 for ctf</title>
+      <link>http://localhost:1313/ctf/test1/</link>
+      <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/ctf/test1/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Test File 1 for machines</title>
+      <link>http://localhost:1313/machines/test1/</link>
+      <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/machines/test1/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

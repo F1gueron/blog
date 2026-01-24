@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title> | figueron</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#22c55e",
+                        "primary-dim": "#15803d",
+                        "background-dark": "#000000",
+                        "surface": "#050505",
+                        "surface-highlight": "#0a0a0a",
+                        "border-subtle": "#262626",
+                        "text-muted": "#a3a3a3",
+                        "text-dim": "#525252",
+                    },
+                    fontFamily: { "display": ["Space Grotesk", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .scanline { width: 100%; height: 1px; z-index: 10; background: rgba(255, 255, 255, 0.02); position: absolute; pointer-events: none; }
+        .terminal-glow { box-shadow: 0 0 15px rgba(255, 255, 255, 0.03); }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark min-h-screen flex flex-col font-display selection:bg-white/20 selection:text-white">
+
+    <header class="border-b border-solid border-border-subtle bg-background-dark px-6 py-3 sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a href="/" class="flex items-center gap-3 text-white">
+                <div class="size-6 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <h2 class="text-lg font-bold leading-tight tracking-tight uppercase">figueron:~/logs</h2>
+            </a>
+            <nav class="hidden md:flex items-center gap-6">
+                <a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="#">/root</a>
+                <a class="text-white text-sm font-medium border-b-2 border-white" href="/">/var/log</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="hidden lg:flex items-center bg-surface rounded px-3 py-1.5 border border-border-subtle">
+                <span class="material-symbols-outlined text-text-dim text-sm">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-text-dim w-48 py-0" placeholder="grep pattern..." type="text"/>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+    <main class="flex-1 flex max-w-[1440px] mx-auto w-full p-6 gap-6 h-[calc(100vh-68px)]">
+        <aside class="w-64 flex flex-col gap-4 shrink-0 hidden md:flex">
+    <div class="bg-surface border border-border-subtle p-4 rounded terminal-glow flex-1 overflow-y-auto custom-scrollbar">
+        <div class="flex flex-col mb-6">
+            <h1 class="text-white text-xs font-bold tracking-[0.2em] uppercase">Directory_Tree</h1>
+            <p class="text-text-dim text-[10px] font-mono">v2.0.4-stable-LTS</p>
+        </div>
+        
+        <div class="flex flex-col gap-1">
+            
+            <a href="/posts/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-sm fill-1">folder_open</span>
+                <p class="text-white text-sm font-medium">/posts</p>
+            </a>
+
+            <div class="ml-4 flex flex-col gap-1 mt-1">
+                
+                <a href="/posts/heap/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-sm text-text-muted group-hover:text-primary transition-colors">folder</span>
+                    <p class="text-text-muted group-hover:text-white text-sm">/heap</p>
+                </a>
+
+                <a href="/posts/pwn/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-sm text-primary group-hover:text-primary transition-colors">folder</span>
+                    <p class="text-white group-hover:text-white text-sm">/pwn</p>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-surface border border-border-subtle p-4 rounded">
+        <div class="flex justify-between items-center mb-2">
+            <span class="text-[10px] text-white font-bold uppercase">CPU_LOAD</span>
+            <span class="text-[10px] text-text-muted">13.37%</span>
+        </div>
+        <div class="w-full h-1 bg-neutral-900 rounded-full overflow-hidden">
+            <div class="h-full bg-primary w-[13.37%]"></div>
+        </div>
+    </div>
+</aside>
+
+
+        
+<section class="flex-1 flex flex-col gap-4 overflow-hidden">
+    <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
+        <span class="text-primary">figueron@ctf-blog:</span>
+        <span class="text-white">~/logs/pwn/buffer-overflow-basics $</span>
+        <span class="text-white ml-2">cat buffer-overflow-basics</span>
+    </div>
+
+    <div class="flex-1 bg-surface border border-border-subtle rounded terminal-glow overflow-y-auto custom-scrollbar p-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="mb-8 border-b border-border-subtle pb-4">
+                <h1 class="text-2xl text-primary font-bold mb-2"></h1>
+                <div class="flex gap-4 text-xs text-text-muted font-mono">
+                    <span>DATE: 0001-01-01</span>
+                    <span>AUTHOR: root</span>
+                    <span>SIZE: 12KB</span>
+                </div>
+            </div>
+            
+            <article class="prose prose-invert prose-p:text-text-muted prose-headings:text-white prose-a:text-primary font-mono text-sm">
+                <p>Un buffer overflow ocurre cuando un programa escribe más datos en un buffer de los que puede contener, sobrescribiendo memoria adyacente.</p>
+<h2 id="ejemplo-vulnerable">Ejemplo vulnerable</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;stdio.h&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;string.h&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">vulnerable_function</span>(<span style="color:#66d9ef">char</span> <span style="color:#f92672">*</span>input) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">char</span> buffer[<span style="color:#ae81ff">64</span>];
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">strcpy</span>(buffer, input);  <span style="color:#75715e">// Sin validación de tamaño
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Input: %s</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>, buffer);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>(<span style="color:#66d9ef">int</span> argc, <span style="color:#66d9ef">char</span> <span style="color:#f92672">**</span>argv) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (argc <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">2</span>) <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vulnerable_function</span>(argv[<span style="color:#ae81ff">1</span>]);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="compilación">Compilación</h2>
+<p>Para practicar, compilamos sin protecciones:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gcc -o vulnerable vulnerable.c -fno-stack-protector -z execstack -no-pie
+</span></span></code></pre></div><h2 id="análisis">Análisis</h2>
+<p>Verificamos las protecciones con checksec:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>checksec ./vulnerable
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># RELRO: Partial RELRO</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Stack: No canary found</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># NX: NX disabled</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># PIE: No PIE</span>
+</span></span></code></pre></div><h2 id="conclusión">Conclusión</h2>
+<p>Este es solo el comienzo del mundo de la explotación binaria.</p>
+
+            </article>
+            
+            <div class="mt-12 pt-4 border-t border-border-subtle">
+                <a href="/" class="text-xs text-primary hover:text-white transition-colors">&lt; cd .. (Return to logs)</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <aside class="w-72 flex flex-col gap-4 shrink-0 hidden lg:flex">
+    <div class="bg-surface border border-border-subtle p-5 rounded terminal-glow">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4 border-b border-border-subtle pb-2">System_Status</h3>
+        <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between text-[10px]">
+                    <span class="text-text-muted">POSTS_PUBLISHED</span>
+                    <span class="text-white">3</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
+                <span class="text-[10px] text-text-muted font-bold">LATEST_BREACH</span>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">buffer_overflow_analysis.log</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/posts/heap/heap/">READ_LOG &gt;</a>
+            </div>
+            
+        </div>
+    </div>
+    <div class="bg-surface border border-border-subtle p-5 rounded flex-1">
+        <h3 class="text-white text-xs font-bold tracking-[0.2em] uppercase mb-4">Live_Console</h3>
+        <div class="font-mono text-[10px] text-text-muted flex flex-col gap-1 overflow-hidden">
+            <p>&gt; Authenticating as figueron...</p>
+            <p class="text-primary">&gt; Access Granted.</p>
+            <p>&gt; Navigation loaded.</p>
+            <p>&gt; Ready for input.</p>
+        </div>
+    </div>
+</aside>
+
+    </main>
+
+    <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
+    <div class="flex gap-4">
+        <span>UPTIME: </span>
+        <span>OS: </span>
+    </div>
+    <div class="flex items-center gap-1">
+        <span class="size-2 bg-primary rounded-full animate-pulse"></span>
+        <span>SYSTEM_NOMINAL</span>
+    </div>
+</footer>
+
+
+    <div class="scanline top-0 left-0"></div>
+    </body>
+</html>

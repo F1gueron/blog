@@ -1,0 +1,126 @@
+{{ define "main" }}
+
+<section class="flex-1 flex flex-col gap-4 overflow-hidden">
+    
+    {{/* ================================================== */}}
+    {{/* LÓGICA DE FILTRADO (EL CEREBRO DE LA LISTA) */}}
+    {{/* ================================================== */}}
+    
+    {{ $items := slice }}
+
+    {{ if eq .RelPermalink "/challenges/" }}
+        {{/* CASO 1: Raíz /challenges/ -> MUESTRA TODO (Pwn + Rev + Todo) */}}
+        {{ $items = where .Site.RegularPages "Section" "challenges" }}
+
+    {{ else if eq .RelPermalink "/challenges/pwn/" }}
+        {{/* CASO 2: Raíz /challenges/pwn/ -> MUESTRA SOLO PWN (Recursivo) */}}
+        {{/* Obtenemos todos los challenges y filtramos solo los que tienen '/pwn/' en su URL */}}
+        {{ $all_challenges := where .Site.RegularPages "Section" "challenges" }}
+        {{ range $all_challenges }}
+            {{ if in .RelPermalink "/pwn/" }}
+                {{ $items = $items | append . }}
+            {{ end }}
+        {{ end }}
+
+    {{ else }}
+        {{/* CASO 3: Resto del sitio -> COMPORTAMIENTO NORMAL (Carpetas + Archivos locales) */}}
+        {{ $items = union .Sections .RegularPages }}
+    {{ end }}
+    
+    {{/* ================================================== */}}
+
+    <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
+        <span class="text-primary">{{ .Site.Params.author }}@ctf-blog:</span>
+        <span class="text-white">~{{ .RelPermalink }}$</span>
+        <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
+        
+        <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
+            <span>Total: {{ len $items }} items</span>
+        </div>
+    </div>
+
+    <div class="flex-1 bg-surface border border-border-subtle rounded terminal-glow overflow-hidden flex flex-col">
+        <div class="overflow-x-auto custom-scrollbar flex-1">
+            <table class="w-full text-left border-collapse min-w-[800px]">
+                <thead>
+                    <tr class="bg-surface-highlight border-b border-border-subtle">
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Category</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Modified</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
+                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider text-right w-32">Actions</th>
+                    </tr>
+                </thead>
+                
+                <tbody class="divide-y divide-border-subtle">
+                    
+                    {{ range $items }}
+                    <tr class="hover:bg-white/[0.02] group transition-colors">
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            {{ if .IsSection }}<span class="text-primary">d</span>rwxr-xr-x{{ else }}{{ with .Params.permissions }}{{ . }}{{ else }}-rw-r--r--{{ end }}{{ end }}
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            {{ if or (eq $.RelPermalink "/challenges/") (eq $.RelPermalink "/challenges/pwn/") }}
+                                <span class="text-primary">{{ .File.Dir | path.Base }}</span>
+                            {{ else }}
+                                {{ with .Params.owner }}{{ . }}{{ else }}root{{ end }}
+                            {{ end }}
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            {{ if .IsSection }}<span class="text-text-dim">DIR</span>{{ else }}{{ with .Params.filesize }}{{ . }}{{ else }}4KB{{ end }}{{ end }}
+                        </td>
+                        
+                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
+                            {{ .Date.Format "2006-01-02 15:04" }}
+                        </td>
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                {{ if .IsSection }}
+                                    <span class="material-symbols-outlined text-primary text-sm">folder</span>
+                                    <a href="{{ .Permalink }}" class="text-primary font-bold hover:underline hover:text-white transition-colors">
+                                        {{- if .Title -}}{{ .Title | lower }}{{- else -}}{{ .File.BaseFileName }}{{- end -}}
+                                    </a>
+                                {{ else }}
+                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
+                                    <a href="{{ .Permalink }}" class="text-white font-medium hover:underline">
+                                        {{- if .Title -}}{{ .Title }}{{- else -}}{{ .File.BaseFileName }}{{- end -}}
+                                    </a>
+                                {{ end }}
+                            </div>
+                        </td>
+                        
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                            {{ if .IsSection }}
+                                <a href="{{ .Permalink }}" class="whitespace-nowrap bg-primary/10 hover:bg-primary hover:text-black text-primary text-[10px] font-bold py-1 px-3 rounded border border-primary/30 transition-all">
+                                    cd ./{{ if .Title }}{{ .Title | lower }}{{ else }}dir{{ end }}
+                                </a>
+                            {{ else }}
+                                <a href="{{ .Permalink }}" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
+                                    ./open
+                                </a>
+                            {{ end }}
+                        </td>
+                    </tr>
+                    {{ else }}
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-text-muted font-mono text-xs">
+                            &gt; No items found in this sector.
+                        </td>
+                    </tr>
+                    {{ end }}
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
+            <span class="text-white">Mode: {{ if or (eq .RelPermalink "/challenges/") (eq .RelPermalink "/challenges/pwn/") }}Recursive-Scan{{ else }}Read-Only{{ end }}</span>
+        </div>
+    </div>
+</section>
+{{ end }}

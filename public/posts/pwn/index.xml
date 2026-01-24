@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pwn Logs on figueron</title>
+    <link>http://localhost:1313/posts/pwn/</link>
+    <description>Recent content in Pwn Logs on figueron</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 01 Nov 2023 09:15:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/posts/pwn/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>stack_overflow_v2.log</title>
+      <link>http://localhost:1313/posts/pwn/test/</link>
+      <pubDate>Wed, 01 Nov 2023 09:15:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/pwn/test/</guid>
+      <description># Aquí empieza el contenido del post&#xA;&#xA;Este es el contenido real del log. Al hacer clic en &#34;./open&#34; en la homepage, el usuario llegará aquí.&#xA;Puedes usar Markdown normal.</description>
+    </item>
+    <item>
+      <title></title>
+      <link>http://localhost:1313/posts/pwn/buffer-overflow-basics/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/pwn/buffer-overflow-basics/</guid>
+      <description>Un buffer overflow ocurre cuando un programa escribe más datos en un buffer de los que puede contener, sobrescribiendo memoria adyacente.&#xA;Ejemplo vulnerable #include &amp;lt;stdio.h&amp;gt; #include &amp;lt;string.h&amp;gt; void vulnerable_function(char *input) { char buffer[64]; strcpy(buffer, input); // Sin validación de tamaño printf(&amp;#34;Input: %s\n&amp;#34;, buffer); } int main(int argc, char **argv) { if (argc &amp;lt; 2) return 1; vulnerable_function(argv[1]); return 0; } Compilación Para practicar, compilamos sin protecciones:&#xA;gcc -o vulnerable vulnerable.c -fno-stack-protector -z execstack -no-pie Análisis Verificamos las protecciones con checksec:</description>
+    </item>
+  </channel>
+</rss>
