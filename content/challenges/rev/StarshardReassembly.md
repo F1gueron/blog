@@ -30,7 +30,7 @@ Starshard Reassembly is an easy challenge from **HTB University CTF 2025: Tinsel
 We start by analyzing the provided file. A quick check reveals it is a **Mach-O** binary (macOS executable).
 
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/image.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/image.png" width="700"
     alt="Strings">
 </p>
 
@@ -38,7 +38,7 @@ We start by analyzing the provided file. A quick check reveals it is a **Mach-O*
 When I attempted to run the binary locally, I encountered an architecture mismatch error: `zsh: exec format error: ./memory_minder`
 
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221210005.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221210005.png" width="700"
     alt="Execution">
 </p>
 
@@ -46,7 +46,7 @@ When I attempted to run the binary locally, I encountered an architecture mismat
 Since we don't have access to the source code, the next step is **static analysis**. I opened the binary in **Binary Ninja** to inspect the disassembly.
 
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221210446.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221210446.png" width="700"
     alt="Binary Ninja Results">
 </p>
 
@@ -55,14 +55,14 @@ Upon loading the binary, the first thing we notice is the `_go:buildid` symbol. 
 The binary has lots of different symbols, but after a quick check, it appears a pattern of names with the structure `main.R0` to `main.R27` with an implementation of Match and Expected for each one.
 
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221211756.png" width="300"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221211756.png" width="300"
     alt="Main.RX symbols">
 </p>
 
 After reviewing both **`Expected`** and **`Match`** symbols, we can see **`Match`** compares a value and **`Expected`** returns another value. 
 
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221211559.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221211559.png" width="700"
     alt="Comparing Match and Expected">
 </p>
 
@@ -84,7 +84,7 @@ To retrieve the full flag, we just need to iterate through `R0` to `R27` and ext
 By collecting these values in order, we get the complete string:
 
 <p align="left">
-    <img src="assets/img/challengesImgs/Starshard/Pasted image 20251221211721.png" width="700"
+    <img src="/assets/img/challengesImgs/Starshard/Pasted image 20251221211721.png" width="700"
     alt="Flag decoded">
 </p>
 
