@@ -145,7 +145,7 @@
 <li><a href="#4-user-to-root">Privilege Escalation</a></li>
 </ol>
 <h2 id="1-recon">1. Recon</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>└─$ nmap -sC -sV -oA nmap/initial 10.10.11.252
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>└─$ nmap -sC -sV -oA nmap/initial 10.10.11.252
 </span></span><span style="display:flex;"><span>Nmap scan report <span style="color:#66d9ef">for</span> 10.10.11.252
 </span></span><span style="display:flex;"><span>Host is up <span style="color:#f92672">(</span>0.12s latency<span style="color:#f92672">)</span>.
 </span></span><span style="display:flex;"><span>Not shown: <span style="color:#ae81ff">997</span> closed tcp ports <span style="color:#f92672">(</span>conn-refused<span style="color:#f92672">)</span>
@@ -180,7 +180,7 @@
   alt="Descripción"/>
 </p>
 <p>Not seeing anything interesting I started <a href="https://github.com/maurosoria/dirsearch">dirsearch</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>└─$ dirsearch -u https://bizness.htb --exclude-status 403,404,500,502,400,401
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>└─$ dirsearch -u https://bizness.htb --exclude-status 403,404,500,502,400,401
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/accounting    -&gt; REDIRECTS TO: https://bizness.htb/accounting/
 </span></span><span style="display:flex;"><span><span style="color:#ae81ff">302</span>     0B   https://bizness.htb/catalog    -&gt; REDIRECTS TO: https://bizness.htb/catalog/
@@ -224,7 +224,7 @@
 <p>In <em>/home/ofbiz</em> there is the user flag.</p>
 <h2 id="4-user-to-root">4. User to ROOT</h2>
 <p>I tried using <a href="https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS">linpeas</a> without success, so, after some exploration, I found an interesting file in <em>/opt/ofbiz/framework/resources/templates/</em> called <em>AdminUserLoginData.xml</em>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;!--
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">Licensed to the Apache Software Foundation (ASF) under one
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">or more contributor license agreements.  See the NOTICE file
@@ -248,7 +248,7 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;UserLogin</span> <span style="color:#a6e22e">userLoginId=</span><span style="color:#e6db74">&#34;@userLoginId@&#34;</span> <span style="color:#a6e22e">currentPassword=</span><span style="color:#e6db74">&#34;{SHA}47ca69ebb4bdc9ae0adec130880165d2cc05db1a&#34;</span> <span style="color:#a6e22e">requirePasswordChange=</span><span style="color:#e6db74">&#34;Y&#34;</span><span style="color:#f92672">/&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;UserLoginSecurityGroup</span> <span style="color:#a6e22e">groupId=</span><span style="color:#e6db74">&#34;SUPER&#34;</span> <span style="color:#a6e22e">userLoginId=</span><span style="color:#e6db74">&#34;@userLoginId@&#34;</span> <span style="color:#a6e22e">fromDate=</span><span style="color:#e6db74">&#34;2001-01-01 12:00:00.0&#34;</span><span style="color:#f92672">/&gt;</span>
 </span></span></code></pre></div><p>So we have the current password but it is of no use. Then I ran a grep on each file to see if there were any passwords that were usable.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ofbiz@bizness:/opt/ofbiz$ find . -type f -exec strings <span style="color:#f92672">{}</span> <span style="color:#ae81ff">\;</span> | grep <span style="color:#e6db74">&#34;currentPassword&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ofbiz@bizness:/opt/ofbiz$ find . -type f -exec strings <span style="color:#f92672">{}</span> <span style="color:#ae81ff">\;</span> | grep <span style="color:#e6db74">&#34;currentPassword&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>...SNIPPET...<span style="color:#f92672">]</span>
 </span></span><span style="display:flex;"><span>                &lt;eeval-UserLogin createdStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:40:23.643&#34;</span> createdTxStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:40:23.445&#34;</span> currentPassword<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$SHA$d$uP0_QaVBpDWFeo8<span style="color:#e6db74">-dRzDqRwXQ2I&#34;</span> enabled<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Y&#34;</span> hasLoggedOut<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;N&#34;</span> lastUpdatedStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:44:54.272&#34;</span> lastUpdatedTxStamp<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2023-12-16 03:44:54.213&#34;</span> requirePasswordChange<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;N&#34;</span> userLoginId<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;admin&#34;</span>/&gt;
 </span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>...SNIPPET...<span style="color:#f92672">]</span>
@@ -259,7 +259,7 @@
   alt="Descripción"/>
 </p>
 <p>We use the password found to become superuser.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ofbiz@bizness:/opt/ofbiz$ su 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ofbiz@bizness:/opt/ofbiz$ su 
 </span></span><span style="display:flex;"><span>su 
 </span></span><span style="display:flex;"><span>Password: monkeybizness
 </span></span><span style="display:flex;"><span>

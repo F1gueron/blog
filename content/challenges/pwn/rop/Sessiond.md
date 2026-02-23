@@ -12,7 +12,7 @@ tags: ["pwn", "easy"]
 
 # Intro
 
-This was a challenge from HackOn 2026 CTF, created by @…, involved bypassing ASLR by leaking the binary’s base address and then building a Sigreturn Oriented Programming (SROP) by leveraging a stack pivot and a controlled sigreturn frame in order to, as always, spawn a shell.
+This was a challenge from HackOn 2026 CTF, created by @qixfnqu, involved bypassing ASLR by leaking the binary’s base address and then building a Sigreturn Oriented Programming (SROP) by leveraging a stack pivot and a controlled sigreturn frame in order to, as always, spawn a shell.
 
 # Leaking the base address
 
@@ -123,11 +123,11 @@ Without the pivot, the kernel would read the frame from the original stack and t
 Now that we know how to build a SROP and what to put in the frame, we need to find a way to trigger the {{<inlineCode>}}rt_sigreturn{{</inlineCode>}} syscall.
 
 The way to do this is to find a gadget that pops {{<inlineCode>}}rax{{</inlineCode>}} so we can set it to **0xf**, which is the syscall number for {{<inlineCode>}}rt_sigreturn{{</inlineCode>}}, and then make a syscall.
-When `rax` is set to `0xf` and a `syscall` instruction is executed, the kernel interprets this as a call to `rt_sigreturn`. 
+When {{<inlineCode>}}rax{{</inlineCode>}} is set to {{<inlineCode>}}0xf{{</inlineCode>}} and a {{<inlineCode>}}syscall{{</inlineCode>}} instruction is executed, the kernel interprets this as a call to {{<inlineCode>}}rt_sigreturn`. 
 
-At that point, it restores all registers from the memory pointed to by `rsp`, which now contains our fake `SigreturnFrame` thanks to the stack pivot. 
+At that point, it restores all registers from the memory pointed to by {{<inlineCode>}}rsp`, which now contains our fake {{<inlineCode>}}SigreturnFrame{{</inlineCode>}} thanks to the stack pivot. 
 
-Execution then continues at the `rip` value defined inside the frame. Since we set `rax = 0x3b` and the arguments for `execve` beforehand, the next `syscall` results in `execve("/bin/sh", 0, 0)`, giving us a shell.
+Execution then continues at the {{<inlineCode>}}rip{{</inlineCode>}} value defined inside the frame. Since we set {{<inlineCode>}}rax = 0x3b{{</inlineCode>}} and the arguments for {{<inlineCode>}}execve{{</inlineCode>}} beforehand, the next {{<inlineCode>}}syscall{{</inlineCode>}} results in {{<inlineCode>}}execve("/bin/sh", 0, 0)`, giving us a shell.
 
 # Conclusion
 
