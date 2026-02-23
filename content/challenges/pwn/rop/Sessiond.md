@@ -114,7 +114,7 @@ So our fake SigreturnFrame must be placed exactly where {{<inlineCode>}}rsp{{</i
 
 The overflow in manage() only gives us 28 extra bytes, which is enough to control the return address but not enough to store a full SROP chain. However, we fully control the first 512 bytes of the buffer.
 
-By using leave ; ret, we pivot the stack to that controlled buffer. After the pivot, rsp points to our fake frame, and when we trigger rt_sigreturn, the kernel restores the registers from our controlled memory.
+By using {{<inlineCode>}}leave ; ret{{</inlineCode>}}, we pivot the stack to that controlled buffer. After the pivot, {{<inlineCode>}}rsp{{</inlineCode>}} points to our fake frame, and when we trigger {{<inlineCode>}}rt_sigreturn{{</inlineCode>}}, the kernel restores the registers from our controlled memory.
 
 Without the pivot, the kernel would read the frame from the original stack and the exploit would fail.
 
@@ -123,11 +123,12 @@ Without the pivot, the kernel would read the frame from the original stack and t
 Now that we know how to build a SROP and what to put in the frame, we need to find a way to trigger the {{<inlineCode>}}rt_sigreturn{{</inlineCode>}} syscall.
 
 The way to do this is to find a gadget that pops {{<inlineCode>}}rax{{</inlineCode>}} so we can set it to **0xf**, which is the syscall number for {{<inlineCode>}}rt_sigreturn{{</inlineCode>}}, and then make a syscall.
-When {{<inlineCode>}}rax{{</inlineCode>}} is set to {{<inlineCode>}}0xf{{</inlineCode>}} and a {{<inlineCode>}}syscall{{</inlineCode>}} instruction is executed, the kernel interprets this as a call to {{<inlineCode>}}rt_sigreturn`. 
 
-At that point, it restores all registers from the memory pointed to by {{<inlineCode>}}rsp`, which now contains our fake {{<inlineCode>}}SigreturnFrame{{</inlineCode>}} thanks to the stack pivot. 
+When {{<inlineCode>}}rax{{</inlineCode>}} is set to {{<inlineCode>}}0xf{{</inlineCode>}} and a {{<inlineCode>}}syscall{{</inlineCode>}} instruction is executed, the kernel interprets this as a call to {{<inlineCode>}}rt_sigreturn{{</inlineCode>}}. 
 
-Execution then continues at the {{<inlineCode>}}rip{{</inlineCode>}} value defined inside the frame. Since we set {{<inlineCode>}}rax = 0x3b{{</inlineCode>}} and the arguments for {{<inlineCode>}}execve{{</inlineCode>}} beforehand, the next {{<inlineCode>}}syscall{{</inlineCode>}} results in {{<inlineCode>}}execve("/bin/sh", 0, 0)`, giving us a shell.
+At that point, it restores all registers from the memory pointed to by {{<inlineCode>}}rsp{{</inlineCode>}}, which now contains our fake {{<inlineCode>}}SigreturnFrame{{</inlineCode>}} thanks to the stack pivot. 
+
+Execution then continues at the {{<inlineCode>}}rip{{</inlineCode>}} value defined inside the frame. Since we set {{<inlineCode>}}rax = 0x3b{{</inlineCode>}} and the arguments for {{<inlineCode>}}execve{{</inlineCode>}} beforehand, the next {{<inlineCode>}}syscall{{</inlineCode>}} results in {{<inlineCode>}}execve("/bin/sh", 0, 0){{</inlineCode>}}, giving us a shell.
 
 # Conclusion
 
