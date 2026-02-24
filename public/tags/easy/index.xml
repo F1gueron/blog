@@ -6,8 +6,15 @@
     <description>Recent content in Easy on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 22 Feb 2026 12:58:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 24 Feb 2026 12:58:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/easy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Plin plin plon</title>
+      <link>http://localhost:1313/challenges/pwn/rop/plin_plin_plon/</link>
+      <pubDate>Tue, 24 Feb 2026 12:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/pwn/rop/plin_plin_plon/</guid>
+      <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge from HackOn 2026 CTF created by @lokete. It involved a &lt;strong&gt;buffer overflow&lt;/strong&gt; vulnerability that allowed us to leak the stack canary and a libc address. With both leaks, we were able to compute the libc base and craft a &lt;strong&gt;ret2libc&lt;/strong&gt; attack using a &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;one_gadget&lt;/span&gt; to spawn a shell.&lt;/p&gt;&#xA;&lt;h1 id=&#34;leaking-canary&#34;&gt;Leaking canary&lt;/h1&gt;&#xA;&lt;h1 id=&#34;setting-up-the-rop-chain&#34;&gt;Setting up the ROP chain&lt;/h1&gt;&#xA;&lt;h2 id=&#34;problems-with-the-rop-chain&#34;&gt;Problems with the ROP chain&lt;/h2&gt;</description>
+    </item>
     <item>
       <title>Sessiond</title>
       <link>http://localhost:1313/challenges/pwn/rop/sessiond/</link>
