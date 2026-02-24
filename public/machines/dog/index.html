@@ -368,6 +368,20 @@
     <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
     <div class="flex gap-4">
         <span>UPTIME: </span>
+        <script>
+        
+        const startDate = new Date('2003-06-03T00:00:00Z');
+
+        function updateUptime() {
+            const now = new Date();
+            const diff = now - startDate; 
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24)); 
+            document.getElementById('uptime').textContent = `UPTIME: ${days} días`;
+        }
+
+        updateUptime();
+        setInterval(updateUptime, 1000 * 60 * 60); 
+        </script>
     </div>
     <div class="flex items-center gap-1">
         <span class="size-2 bg-primary rounded-full animate-pulse"></span>

@@ -154,7 +154,7 @@
 
     <article class="prose prose-invert prose-green max-w-none">
         <h1 id="intro">Intro</h1>
-<p>This was a challenge from HackOn 2026 CTF created by @lokete. It involved a <strong>buffer overflow</strong> vulnerability that allowed us to leak the stack canary and a libc address. With both leaks, we were able to compute the libc base and craft a <strong>ret2libc</strong> attack using a <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">one_gadget</span> to spawn a shell.</p>
+<p>This was a challenge from HackOn 2026 CTF created by @lokete. It involved a <strong>buffer overflow</strong> vulnerability that allowed us to leak the stack canary and a libc address. With both leaks, we were able to compute the libc base and craft a <strong>ropchain</strong> using a <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">one_gadget</span> to spawn a shell.</p>
 <h1 id="leaking-canary">Leaking canary</h1>
 <p>Looking at the code given from ghidra, we can see that there is a <strong>buffer overflow</strong> vulnerability in the <em>plin()</em> function:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">plin</span>(<span style="color:#66d9ef">void</span>)
@@ -425,6 +425,20 @@
     <footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
     <div class="flex gap-4">
         <span>UPTIME: </span>
+        <script>
+        
+        const startDate = new Date('2003-06-03T00:00:00Z');
+
+        function updateUptime() {
+            const now = new Date();
+            const diff = now - startDate; 
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24)); 
+            document.getElementById('uptime').textContent = `UPTIME: ${days} días`;
+        }
+
+        updateUptime();
+        setInterval(updateUptime, 1000 * 60 * 60); 
+        </script>
     </div>
     <div class="flex items-center gap-1">
         <span class="size-2 bg-primary rounded-full animate-pulse"></span>
