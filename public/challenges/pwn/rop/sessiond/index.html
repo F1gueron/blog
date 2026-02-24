@@ -266,13 +266,22 @@ The next step was to find the correct gadgets.</p>
         </div>
         
         <nav id="TableOfContents" 
-						 class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar 
-										[&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
+						class="font-mono text-[11px] text-text-muted overflow-y-auto max-h-[60vh] custom-scrollbar [&_ul]:pl-4 [&_ul]:mt-1 
+                                [&_ul_ul]:pl-4 [&_ul_ul]:mt-0 [&_a]:block [&_a]:transition-colors [&_a:hover]:text-[#22c55e] [&_a:hover]:font-bold">
 						<nav id="TableOfContents">
   <ul>
-    <li><a href="#srop">SROP</a></li>
-    <li><a href="#why-the-stack-pivot-is-necessary">Why the stack pivot is necessary</a></li>
-    <li><a href="#triggering-the-srop">Triggering the SROP</a></li>
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#leaking-the-base-address">Leaking the base address</a></li>
+    <li><a href="#stack-pivot">Stack pivot</a></li>
+    <li><a href="#building-the-srop-chain">Building the SROP chain</a>
+      <ul>
+        <li><a href="#srop">SROP</a></li>
+        <li><a href="#why-the-stack-pivot-is-necessary">Why the stack pivot is necessary</a></li>
+        <li><a href="#triggering-the-srop">Triggering the SROP</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#exploit">Exploit</a></li>
   </ul>
 </nav>
 				</nav>
