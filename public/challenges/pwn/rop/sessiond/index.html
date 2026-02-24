@@ -154,10 +154,10 @@
 
     <article class="prose prose-invert prose-green max-w-none">
         <h1 id="intro">Intro</h1>
-<p>This was a challenge from HackOn 2026 CTF, created by @qixfnqu, involved bypassing ASLR by leaking the binary’s base address and then building a Sigreturn Oriented Programming (SROP) by leveraging a stack pivot and a controlled sigreturn frame in order to, as always, spawn a shell.</p>
+<p>This was a challenge from HackOn 2026 CTF created by @qixfnqu, it involved bypassing <strong>ASLR</strong> by leaking the binary’s base address and then building a <strong>Sigreturn Oriented Programming (SROP)</strong> by leveraging a <strong>stack pivot</strong> and a controlled <strong>sigreturn frame</strong> in order to, as always, spawn a shell.</p>
 <h1 id="leaking-the-base-address">Leaking the base address</h1>
-<p>The first step was to obtain a memory leak in order to defeat ASLR.
-Looking at the login() function:</p>
+<p>The first step was to obtain a memory leak in order to defeat <strong>ASLR</strong>.
+Looking at the <em>login()</em> function:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">login</span>(<span style="color:#66d9ef">void</span>)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  _DAT_00104070 <span style="color:#f92672">=</span> <span style="color:#f92672">&amp;</span>DAT_00104080;
@@ -167,13 +167,13 @@ Looking at the login() function:</p>
 </span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">putchar</span>(<span style="color:#ae81ff">10</span>);
 </span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span>;
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>The vulnerability here is that <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">read</span> is not appending a null terminator <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">\x00</span> to the input buffer, which allows for a buffer overflow and memory leak.</p>
-<p>By sending a payload of 16 bytes, we can overflow the buffer and leak the contents of the adjacent memory. Because the binary is PIE-enabled, these leaked bytes correspond to a pointer inside the binary’s data section. By subtracting the known static offset:</p>
+</span></span></code></pre></div><p>The vulnerability here is that <em>read</em> is not appending a null terminator <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">\x00</span> to the input buffer, which allows for a <strong>buffer overflow</strong> and <strong>memory leak</strong>.</p>
+<p>By sending a payload of 16 bytes, we can overflow the buffer and leak the contents of the adjacent memory. Because the binary is <strong>PIE-enabled</strong>, these leaked bytes correspond to a pointer inside the binary’s data section. By subtracting a known static offset:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>exe<span style="color:#f92672">.</span>address <span style="color:#f92672">=</span> leak_ptr <span style="color:#f92672">-</span> <span style="color:#ae81ff">0x4080</span>
 </span></span></code></pre></div><p>We can obtain the base address of the binary.</p>
 <h1 id="stack-pivot">Stack pivot</h1>
 <p>For now, we only have the base address of the binary, but this isn’t enough to get a shell in anyway, so we need to find another vulnerability.</p>
-<p>Looking at the manage() function, we can see that there is a buffer overflow vulnerability in the way it handles user input:</p>
+<p>Looking at the <em>manage()</em> function, we can see that there is a <strong>buffer overflow</strong> vulnerability in the way it handles user input:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">manage</span>(<span style="color:#66d9ef">void</span>)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>{
@@ -196,15 +196,15 @@ Looking at the login() function:</p>
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span>;
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>The vulnerability here is that the <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">fgets</span> function is reading user input into a buffer of size 528, but the <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">memcpy</span> function is copying the data into a smaller buffer of size 500, which allows for a buffer overflow of only 28 bytes. With this few space, we can set the return address but there is no much space for gadgets so we need a way to to find more space for a ROP chain.</p>
-<p>The solution is to use a stack pivot, which is a technique that allows us to change the value of the stack pointer <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rsp</span> to point to a different location in memory where we can build our ROP chain. In this case, as the first 512 bytes of the buffer were used as padding to reach the return address, we can use them to write our gadgets and set the return address to the start of the buffer, which will allow us to execute our ROP chain from there.</p>
+</span></span></code></pre></div><p>The vulnerability here is that the <em>fgets</em> function is reading user input into a buffer of size 528, but the <em>memcpy</em> function is copying the data into a smaller buffer of size 500, which allows for a buffer overflow of only 28 bytes. With this few space, we can set the return address but there is no much space for gadgets so we need a way to to find more space for a <strong>ROP chain</strong></p>
+<p>The solution is to use a stack pivot, which is a technique that allows us to change the value of the stack pointer <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rsp</span> to point to a different location in memory where we can build our <strong>ROP chain</strong> In this case, as the first 512 bytes of the buffer were used as padding to reach the return address, we can use them to write our gadgets and set the return address to the start of the buffer, which will allow us to execute our <strong>ROP chain</strong> from there.</p>
 <h1 id="building-the-srop-chain">Building the SROP chain</h1>
-<p>Up to this point, we already had the base address thanks to the memory leak and a way to set up our ROP chain by pivoting to the stack.
+<p>Up to this point, we already had the base address thanks to the memory leak and a way to set up our <strong>ROP chain</strong> by pivoting to the stack.
 The next step was to find the correct gadgets.</p>
-<p>The problem was that the binary didn’t have enough useful gadgets to build a common traditional ROP chain. So after a bit of researching different techniques, i found SROP, which i didn’t know about before, and i decided to give it a try.</p>
+<p>The problem was that the binary didn’t have enough useful gadgets to build a common traditional <strong>ROP chain</strong> So after a bit of researching different techniques, i found <strong>SROP</strong>, which i didn’t know about before, and i decided to give it a try.</p>
 <h2 id="srop">SROP</h2>
 <p>SROP is a type of ROP that leverages the sigreturn system call to execute arbitrary code. The idea is to create a fake sigreturn frame on the stack, which allows us to control the values of all registers when the sigreturn system call is invoked.</p>
-<p>More in details, when a signal is triggered, the kernel saves the current state of the process in a sigreturn frame and then executes the signal handler using a special syscall called <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rt_sigreturn</span> which restores the saved registered state.</p>
+<p>More in details, when a signal is triggered, the kernel saves the current state of the process in a <strong>sigreturn frame</strong> and then executes the signal handler using a special syscall called <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rt_sigreturn</span> which restores the saved registered state.</p>
 <p>In &ldquo;exploiting language&rdquo;, this means that if we can control what is in the frame and we can trigger a <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rt_sigreturn</span> syscall, we can set the values of all registers to whatever we want, which is very powerful for exploitation.</p>
 <p>For example, using pwntools we can set up a sigreturn frame like this:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>frame <span style="color:#f92672">=</span> SigreturnFrame()
@@ -218,7 +218,7 @@ The next step was to find the correct gadgets.</p>
 <h2 id="why-the-stack-pivot-is-necessary">Why the stack pivot is necessary</h2>
 <p>There is an important detail about <strong>SROP</strong>: when <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rt_sigreturn</span> is executed, the kernel restores the registers from whatever <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rsp</span> is pointing to. It assumes that the current stack already contains a valid signal frame.</p>
 <p>So our fake SigreturnFrame must be placed exactly where <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rsp</span> points.</p>
-<p>The overflow in manage() only gives us 28 extra bytes, which is enough to control the return address but not enough to store a full SROP chain. However, we fully control the first 512 bytes of the buffer.</p>
+<p>The overflow in <em>manage()</em> only gives us 28 extra bytes, which is enough to control the return address but not enough to store a full SROP chain. However, we fully control the first 512 bytes of the buffer.</p>
 <p>By using <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">leave ; ret</span>, we pivot the stack to that controlled buffer. After the pivot, <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rsp</span> points to our fake frame, and when we trigger <span class="bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm">rt_sigreturn</span>, the kernel restores the registers from our controlled memory.</p>
 <p>Without the pivot, the kernel would read the frame from the original stack and the exploit would fail.</p>
 <h2 id="triggering-the-srop">Triggering the SROP</h2>
@@ -230,7 +230,7 @@ The next step was to find the correct gadgets.</p>
 <h1 id="conclusion">Conclusion</h1>
 <p>The tricky part for me in this challenge, was the knowledge that i needed to have about SROP, which i didn’t know about before. Once i found out about it, the rest of the exploit was pretty straightforward.</p>
 <h1 id="exploit">Exploit</h1>
-<p>Exploit can be found <a href="github">here</a></p>
+<p>Exploit can be found <a href="https://github.com/F1gueron/writeups/blob/main/pwn/hackon2026/sessiondSolver.py">here</a></p>
 
     </article>
 

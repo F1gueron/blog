@@ -12,12 +12,12 @@ tags: ["pwn", "easy"]
 
 # Intro
 
-This was a challenge from HackOn 2026 CTF, created by @qixfnqu, involved bypassing ASLR by leaking the binary’s base address and then building a Sigreturn Oriented Programming (SROP) by leveraging a stack pivot and a controlled sigreturn frame in order to, as always, spawn a shell.
+This was a challenge from HackOn 2026 CTF created by @qixfnqu, it involved bypassing **ASLR** by leaking the binary’s base address and then building a **Sigreturn Oriented Programming (SROP)** by leveraging a **stack pivot** and a controlled **sigreturn frame** in order to, as always, spawn a shell.
 
 # Leaking the base address
 
-The first step was to obtain a memory leak in order to defeat ASLR.
-Looking at the login() function:
+The first step was to obtain a memory leak in order to defeat **ASLR**.
+Looking at the *login()* function:
 
 ```C
 void login(void)
@@ -31,9 +31,9 @@ void login(void)
 }
 ```
 
-The vulnerability here is that {{<inlineCode>}}read{{</inlineCode>}} is not appending a null terminator {{<inlineCode>}}\x00{{</inlineCode>}} to the input buffer, which allows for a buffer overflow and memory leak.
+The vulnerability here is that *read* is not appending a null terminator {{<inlineCode>}}\x00{{</inlineCode>}} to the input buffer, which allows for a **buffer overflow** and **memory leak**.
 
-By sending a payload of 16 bytes, we can overflow the buffer and leak the contents of the adjacent memory. Because the binary is PIE-enabled, these leaked bytes correspond to a pointer inside the binary’s data section. By subtracting the known static offset:
+By sending a payload of 16 bytes, we can overflow the buffer and leak the contents of the adjacent memory. Because the binary is **PIE-enabled**, these leaked bytes correspond to a pointer inside the binary’s data section. By subtracting a known static offset:
 
 ```python
 exe.address = leak_ptr - 0x4080
@@ -45,7 +45,7 @@ We can obtain the base address of the binary.
 
 For now, we only have the base address of the binary, but this isn’t enough to get a shell in anyway, so we need to find another vulnerability.
 
-Looking at the manage() function, we can see that there is a buffer overflow vulnerability in the way it handles user input:
+Looking at the *manage()* function, we can see that there is a **buffer overflow** vulnerability in the way it handles user input:
 
 ```C
 void manage(void)
@@ -72,22 +72,22 @@ void manage(void)
 }
 ```
 
-The vulnerability here is that the {{<inlineCode>}}fgets{{</inlineCode>}} function is reading user input into a buffer of size 528, but the {{<inlineCode>}}memcpy{{</inlineCode>}} function is copying the data into a smaller buffer of size 500, which allows for a buffer overflow of only 28 bytes. With this few space, we can set the return address but there is no much space for gadgets so we need a way to to find more space for a ROP chain. 
+The vulnerability here is that the *fgets* function is reading user input into a buffer of size 528, but the *memcpy* function is copying the data into a smaller buffer of size 500, which allows for a buffer overflow of only 28 bytes. With this few space, we can set the return address but there is no much space for gadgets so we need a way to to find more space for a **ROP chain** 
 
-The solution is to use a stack pivot, which is a technique that allows us to change the value of the stack pointer {{<inlineCode>}}rsp{{</inlineCode>}} to point to a different location in memory where we can build our ROP chain. In this case, as the first 512 bytes of the buffer were used as padding to reach the return address, we can use them to write our gadgets and set the return address to the start of the buffer, which will allow us to execute our ROP chain from there.
+The solution is to use a stack pivot, which is a technique that allows us to change the value of the stack pointer {{<inlineCode>}}rsp{{</inlineCode>}} to point to a different location in memory where we can build our **ROP chain** In this case, as the first 512 bytes of the buffer were used as padding to reach the return address, we can use them to write our gadgets and set the return address to the start of the buffer, which will allow us to execute our **ROP chain** from there.
 
 # Building the SROP chain
 
-Up to this point, we already had the base address thanks to the memory leak and a way to set up our ROP chain by pivoting to the stack.
+Up to this point, we already had the base address thanks to the memory leak and a way to set up our **ROP chain** by pivoting to the stack.
 The next step was to find the correct gadgets.
 
-The problem was that the binary didn’t have enough useful gadgets to build a common traditional ROP chain. So after a bit of researching different techniques, i found SROP, which i didn’t know about before, and i decided to give it a try.
+The problem was that the binary didn’t have enough useful gadgets to build a common traditional **ROP chain** So after a bit of researching different techniques, i found **SROP**, which i didn’t know about before, and i decided to give it a try.
 
 ## SROP
 
 SROP is a type of ROP that leverages the sigreturn system call to execute arbitrary code. The idea is to create a fake sigreturn frame on the stack, which allows us to control the values of all registers when the sigreturn system call is invoked.
 
-More in details, when a signal is triggered, the kernel saves the current state of the process in a sigreturn frame and then executes the signal handler using a special syscall called {{<inlineCode>}}rt_sigreturn{{</inlineCode>}} which restores the saved registered state.
+More in details, when a signal is triggered, the kernel saves the current state of the process in a **sigreturn frame** and then executes the signal handler using a special syscall called {{<inlineCode>}}rt_sigreturn{{</inlineCode>}} which restores the saved registered state.
 
 In "exploiting language", this means that if we can control what is in the frame and we can trigger a {{<inlineCode>}}rt_sigreturn{{</inlineCode>}} syscall, we can set the values of all registers to whatever we want, which is very powerful for exploitation.
 
@@ -112,7 +112,7 @@ There is an important detail about **SROP**: when {{<inlineCode>}}rt_sigreturn{{
 
 So our fake SigreturnFrame must be placed exactly where {{<inlineCode>}}rsp{{</inlineCode>}} points.
 
-The overflow in manage() only gives us 28 extra bytes, which is enough to control the return address but not enough to store a full SROP chain. However, we fully control the first 512 bytes of the buffer.
+The overflow in *manage()* only gives us 28 extra bytes, which is enough to control the return address but not enough to store a full SROP chain. However, we fully control the first 512 bytes of the buffer.
 
 By using {{<inlineCode>}}leave ; ret{{</inlineCode>}}, we pivot the stack to that controlled buffer. After the pivot, {{<inlineCode>}}rsp{{</inlineCode>}} points to our fake frame, and when we trigger {{<inlineCode>}}rt_sigreturn{{</inlineCode>}}, the kernel restores the registers from our controlled memory.
 
