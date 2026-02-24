@@ -137,4 +137,4 @@ The tricky part for me in this challenge, was the knowledge that i needed to hav
 # Exploit
 
 
-Exploit can be found [here](github)
+Exploit can be found [here](https://github.com/F1gueron/writeups/blob/main/pwn/hackon2026/sessiondSolver.py)

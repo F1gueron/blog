@@ -185,10 +185,10 @@ While looking for credentials or other type of information to get to the user <c
 </p>
 <p>This script is used to change permission of a file, so we can use it to change the permission of /etc/sudoers to give us sudo permissions.</p>
 <p>We can achive this by creating a file and giving it a symbolic link to /etc/sudoers.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s /etc/sudoers figueron
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s /etc/sudoers figueron
 </span></span><span style="display:flex;"><span>sudo /opt/acl.sh mtz rw /home/mtz/figueron
 </span></span></code></pre></div><p>Now we can edit /etc/sudoers and add the following line to give us sudo permissions.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mtz ALL<span style="color:#f92672">=(</span>ALL<span style="color:#f92672">)</span> NOPASSWD: ALL
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mtz ALL<span style="color:#f92672">=(</span>ALL<span style="color:#f92672">)</span> NOPASSWD: ALL
 </span></span></code></pre></div><p align = "center">
     <img src="/assets/img/writeupImgs/permx/1_heQymUPi-BqxBwC5ddIXvg.webp" width="700"
     alt="Descripción">

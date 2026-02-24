@@ -13,7 +13,7 @@
       <link>http://localhost:1313/challenges/pwn/rop/sessiond/</link>
       <pubDate>Sun, 22 Feb 2026 12:58:00 +0000</pubDate>
       <guid>http://localhost:1313/challenges/pwn/rop/sessiond/</guid>
-      <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge from HackOn 2026 CTF, created by @…, involved bypassing ASLR by leaking the binary’s base address and then building a Sigreturn Oriented Programming (SROP) by leveraging a stack pivot and a controlled sigreturn frame in order to, as always, spawn a shell.&lt;/p&gt;&#xA;&lt;h1 id=&#34;leaking-the-base-address&#34;&gt;Leaking the base address&lt;/h1&gt;&#xA;&lt;p&gt;The first step was to obtain a memory leak in order to defeat ASLR.&#xA;Looking at the login() function:&lt;/p&gt;</description>
+      <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge from HackOn 2026 CTF, created by @qixfnqu, involved bypassing ASLR by leaking the binary’s base address and then building a Sigreturn Oriented Programming (SROP) by leveraging a stack pivot and a controlled sigreturn frame in order to, as always, spawn a shell.&lt;/p&gt;&#xA;&lt;h1 id=&#34;leaking-the-base-address&#34;&gt;Leaking the base address&lt;/h1&gt;&#xA;&lt;p&gt;The first step was to obtain a memory leak in order to defeat ASLR.&#xA;Looking at the login() function:&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -146,7 +146,7 @@
 </ol>
 <h2 id="1-service-enumeration">1. Service Enumeration</h2>
 <p>As usual, we start with an Nmap scan to identify open ports and services.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>figueron@kali# nmap -p- --min-rate <span style="color:#ae81ff">10000</span> -oA scans/nmap-alltcp 10.10.10.37
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>figueron@kali# nmap -p- --min-rate <span style="color:#ae81ff">10000</span> -oA scans/nmap-alltcp 10.10.10.37
 </span></span><span style="display:flex;"><span>Starting Nmap 7.80 <span style="color:#f92672">(</span> https://nmap.org <span style="color:#f92672">)</span> at 2020-06-26 15:11 EDT
 </span></span><span style="display:flex;"><span>Nmap scan report <span style="color:#66d9ef">for</span> 10.10.10.37
 </span></span><span style="display:flex;"><span>Host is up <span style="color:#f92672">(</span>0.073s latency<span style="color:#f92672">)</span>.
@@ -186,7 +186,7 @@
 </p>
 <h2 id="2-web-recon">2. Web Recon</h2>
 <p>The website is running WordPress, and we can see that it is under construction. We can use <code>wpscan</code> to enumerate users and plugins.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>figueron@kali# wpscan --url http://10.10.10.37 -e ap,t,tt,u | tee scans/wpscan 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>figueron@kali# wpscan --url http://10.10.10.37 -e ap,t,tt,u | tee scans/wpscan 
 </span></span><span style="display:flex;"><span>_______________________________________________________________
 </span></span><span style="display:flex;"><span>         __          _______   _____
 </span></span><span style="display:flex;"><span>         <span style="color:#ae81ff">\ \ </span>       / /  __ <span style="color:#ae81ff">\ </span>/ ____|
@@ -226,7 +226,7 @@
 </span></span><span style="display:flex;"><span> | Confirmed By: Login Error Messages <span style="color:#f92672">(</span>Aggressive Detection<span style="color:#f92672">)</span>
 </span></span></code></pre></div><p>This wont find any plugins, but it will find the user <code>notch</code>. We can try some alike passwords, such as <strong>mojang</strong> or <strong>minecraft</strong>. But we are not able to login.</p>
 <p>Now, we can try to brute force directories with <code>gobuster</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>figueron@kali# gobuster dir -u http://10.10.10.37 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php -t <span style="color:#ae81ff">40</span> -o scans/gob
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>figueron@kali# gobuster dir -u http://10.10.10.37 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php -t <span style="color:#ae81ff">40</span> -o scans/gob
 </span></span><span style="display:flex;"><span>uster-root-medium
 </span></span><span style="display:flex;"><span><span style="color:#f92672">===============================================================</span>
 </span></span><span style="display:flex;"><span>Gobuster v3.0.1
@@ -270,7 +270,7 @@
     alt="Descripción">
 </p>
 <p>We can see some sqlUser and sqlPass, so we can try to login with these credentials.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sshpass -p 8YsqfCTnvxAUeduzjNSXe22 ssh notch@10.10.10.37
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sshpass -p 8YsqfCTnvxAUeduzjNSXe22 ssh notch@10.10.10.37
 </span></span></code></pre></div><p>We are logged in, and we can read the user flag.</p>
 <h2 id="4-privilege-escalation">4. Privilege Escalation</h2>
 <p>This is probably the easiest privilege escalation on HTB.</p>

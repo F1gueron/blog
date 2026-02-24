@@ -187,7 +187,7 @@ It&rsquo;s basically a <strong>binary for a neural network.</strong> It stores t
 </ul>
 <h2 id="step-2-extracting-the-tensors"><strong>Step 2: Extracting the Tensors</strong></h2>
 <p>Now that I knew where to look (tensors with shapes <code>[1, 4]</code> and <code>[9, 1]</code>), a friend of mine (ChatGPT) told me this could be easily done with the <code>tensorflow</code> library. I didn&rsquo;t want to dig through documentation so I generated a script to iterate through the model and dump the relevant tensors.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> tensorflow <span style="color:#66d9ef">as</span> tf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> tensorflow <span style="color:#66d9ef">as</span> tf
 </span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">solve</span>():
@@ -220,7 +220,7 @@ It&rsquo;s basically a <strong>binary for a neural network.</strong> It stores t
 </span></span></code></pre></div><blockquote>
 <p><strong>WARNING:</strong> You need to create a venv and install dependencies.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m venv venv
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m venv venv
 </span></span><span style="display:flex;"><span>source venv/bin/activate
 </span></span><span style="display:flex;"><span>pip install tensorflow numpy
 </span></span></code></pre></div><h2 id="step-3-analyzing-the-output"><strong>Step 3: Analyzing the Output</strong></h2>
@@ -238,7 +238,7 @@ Reviewing the script's output we can see 4 posible matches, but by checking the 
 </blockquote>
 <p>To this point, we havent done any XOR, so a valid approach now is to use it on those values.</p>
 <p>Because of the weights, we are gonna use &ldquo;9 to 1&rdquo; every byte on <code>arith.constant</code> and &ldquo;1 to 4&rdquo; which means, for every byte, we skip 4 bytes on <code>functional_2_1/meta_holder_1/MatMul</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>cipher_hex <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;13af8a291a990fef5a1b3488e7444f0959bd76134500570b5d7dd0246b5e5b29e3000000&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>cipher_hex <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;13af8a291a990fef5a1b3488e7444f0959bd76134500570b5d7dd0246b5e5b29e3000000&#34;</span>
 </span></span><span style="display:flex;"><span>ciphertext <span style="color:#f92672">=</span> bytes<span style="color:#f92672">.</span>fromhex(cipher_hex)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>key_hex <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;6b337921&#34;</span>
@@ -264,7 +264,7 @@ The output wasn't the flag yet. I got a raw byte string: `b'x\x9c\xf3...'`.
 <br>
 This sequence stands for the <code>zlib compression</code> so now we have to decompress the file so we can get the flag.</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span><span style="color:#f92672">import</span> zlib
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span><span style="color:#f92672">import</span> zlib
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>cipher_hex <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;13af8a291a990fef5a1b3488e7444f0959bd76134500570b5d7dd0246b5e5b29e3000000&#34;</span>
 </span></span><span style="display:flex;"><span>ciphertext <span style="color:#f92672">=</span> bytes<span style="color:#f92672">.</span>fromhex(cipher_hex)
