@@ -12,7 +12,7 @@ tags: ["pwn", "easy"]
 
 # Intro
 
-This was a challenge from HackOn 2026 CTF created by @lokete. It involved a **buffer overflow** vulnerability that allowed us to leak the stack canary and a libc address. With both leaks, we were able to compute the libc base and craft a **ret2libc** attack using a {{<inlineCode>}}one_gadget{{</inlineCode>}} to spawn a shell. 
+This was a challenge from HackOn 2026 CTF created by @lokete. It involved a **buffer overflow** vulnerability that allowed us to leak the stack canary and a libc address. With both leaks, we were able to compute the libc base and craft a **ropchain** using a {{<inlineCode>}}one_gadget{{</inlineCode>}} to spawn a shell. 
 
 # Leaking canary
 
