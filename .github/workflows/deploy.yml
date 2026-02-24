@@ -3,18 +3,39 @@ name: Deploy Hugo site
 on:
   push:
     branches:
-      - main
+      - main  # Cada vez que hagas push a main, se redeploya
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
+      # 1️⃣ Clonar el repo
       - uses: actions/checkout@v3
-      - uses: peaceiris/actions-hugo@v3
+
+      # 2️⃣ Instalar Hugo
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.154.4'
-      - run: hugo
-      - uses: peaceiris/actions-gh-pages@v4
+          hugo-version: '0.154.5' # Cambia a tu versión de Hugo
+
+      # 3️⃣ Generar sitio
+      - name: Build Hugo site
+        run: hugo --minify
+
+      # 4️⃣ Subir carpeta public/ como artefacto para Pages
+      - name: Upload Pages artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@v1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          path: public/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v1
