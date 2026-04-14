@@ -7,7 +7,7 @@ permissions: "-rwxr-xr-x"
 filesize: "24KB"
 icon: "terminal"
 type: "file"
-tags: ["web", "medium", "jwt", "php"]
+tags: ["web", "medium", "jku", "type-juggling"]
 ---
 
 # Intro
