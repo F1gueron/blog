@@ -6,8 +6,22 @@
     <description>Recent content in Medium on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 21 Dec 2025 12:58:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 14 Apr 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/medium/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Workshop</title>
+      <link>http://localhost:1313/challenges/web/workshop/</link>
+      <pubDate>Tue, 14 Apr 2026 12:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/web/workshop/</guid>
+      <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge, that @astharot and I solved together, from Pàlcam CyberGames 2026 created by @d3bo. It involved a PHP 7.4 REST API protected by JWT authentication. To get the flag, we needed to chain two vulnerabilities: a &lt;strong&gt;JKU Header Injection&lt;/strong&gt; to forge valid JWT tokens, and a &lt;strong&gt;PHP Type Juggling&lt;/strong&gt; bypass to escalate privileges to admin.&lt;/p&gt;&#xA;&lt;h1 id=&#34;first-steps&#34;&gt;First steps&lt;/h1&gt;&#xA;&lt;p&gt;Visiting the API root at &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;http://173.212.252.46:1911/&lt;/span&gt; shows us the available endpoints:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Cloudy Core</title>
+      <link>http://localhost:1313/challenges/pwn/rop/cloudycore/</link>
+      <pubDate>Sun, 21 Dec 2025 12:58:00 +0000</pubDate>
+      <guid>http://localhost:1313/challenges/pwn/rop/cloudycore/</guid>
+      <description>&lt;h1 id=&#34;cloudycore-writeup&#34;&gt;CloudyCore Writeup&lt;/h1&gt;&#xA;&lt;h2 id=&#34;table-of-contents&#34;&gt;Table of Contents&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#introduction&#34;&gt;Introduction&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#first-steps&#34;&gt;First Steps&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#step-1-visual-inspection-with-netron&#34;&gt;Step 1: Visual Inspection with Netron&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#step-2-extracting-the-tensors&#34;&gt;Step 2: Extracting the Tensors&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#step-3-analyzing-the-output&#34;&gt;Step 3: Analyzing the Output&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#step-4-the-logic-xor&#34;&gt;Step 4: The Logic (XOR)&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;#step-5-decompression&#34;&gt;Step 5: Decompression&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;introduction&#34;&gt;&lt;strong&gt;Introduction&lt;/strong&gt;&lt;/h2&gt;&#xA;&lt;p&gt;CloudyCore is a medium challenge from &lt;strong&gt;HTB University CTF 2025: Tinsel Trouble&lt;/strong&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;first-steps&#34;&gt;&lt;strong&gt;First steps&lt;/strong&gt;&lt;/h2&gt;&#xA;&lt;p&gt;We start by analyzing the provided file. A quick check reveals it is a &lt;code&gt;tflite&lt;/code&gt; file with some data inside it.&lt;/p&gt;&#xA;&lt;p align=&#34;left&#34;&gt;&#xD;&#xA;    &lt;img src=&#34;http://localhost:1313/assets/img/challengesImgs/CloudyCore/Pasted image 20251221235609.png&#34; width=&#34;700&#34;&#xD;&#xA;    alt=&#34;Execution&#34;&gt;&#xD;&#xA;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Cloudy Core</title>
       <link>http://localhost:1313/challenges/rev/cloudycore/</link>

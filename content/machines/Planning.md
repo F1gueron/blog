@@ -3,6 +3,7 @@ layout: post
 title: "Planning"
 date: 2025-06-04T09:00:00
 categories: [easy]
+os: "linux"
 tags: [CVE-2024–9264]
 draft: false
 owner: "rev_figueron"

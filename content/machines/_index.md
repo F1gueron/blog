@@ -1,3 +1,3 @@
 ---
-title: "machines Logs"
+title: "Machines Logs"
 ---

@@ -3,6 +3,7 @@ layout: post
 title: "Dog"
 date: 2025-06-08T09:00:00
 categories: [easy]
+os: "linux"
 tags: [CVE-2022–42092]
 draft: false
 owner: "rev_figueron"

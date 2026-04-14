@@ -3,6 +3,7 @@ layout: post
 title: "Mirai"
 date: 2024-01-14T18:58:00
 categories: [easy]
+os: "linux"
 draft: false
 owner: "rev_figueron"
 permissions: "-rwxr-xr-x"

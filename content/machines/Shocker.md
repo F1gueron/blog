@@ -3,6 +3,7 @@ layout: post
 title: "Shocker"
 date: 2024-09-11T18:58:00
 categories: [easy]
+os: "linux"
 tags: [CVE 2014-6271]
 draft: false
 owner: "rev_figueron"

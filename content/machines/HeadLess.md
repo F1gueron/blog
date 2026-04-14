@@ -3,6 +3,7 @@ layout: post
 title: "HeadLess"
 date: 2024-04-13T18:58:00
 categories: [easy]
+os: "linux"
 tags: [xss]
 draft: false
 owner: "rev_figueron"

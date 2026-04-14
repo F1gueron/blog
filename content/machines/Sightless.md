@@ -3,6 +3,7 @@ layout: post
 title: "Sightless"
 date: 2024-09-11T18:58:00
 categories: [easy]
+os: "linux"
 draft: false
 owner: "rev_figueron"
 permissions: "-rwxr-xr-x"

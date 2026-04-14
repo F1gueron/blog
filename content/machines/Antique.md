@@ -3,6 +3,7 @@ layout: post
 title: "Antique"
 date: 2023-12-26T18:58:00
 categories: [easy]
+os: "linux"
 tags: [polkit]
 draft: false
 owner: "rev_figueron"

@@ -9,10 +9,11 @@
     {{ $currentPath := .RelPermalink }}
     
     {{/* Quitamos posts y ctf de la lista de escaneo */}}
-    {{ $isScannerMode := or 
-        (eq $currentPath "/challenges/") 
-        (eq $currentPath "/challenges/pwn/") 
-        (eq $currentPath "/machines/") 
+    {{ $isScannerMode := or
+        (eq $currentPath "/challenges/")
+        (eq $currentPath "/challenges/pwn/")
+        (eq $currentPath "/challenges/web/")
+        (eq $currentPath "/machines/")
         (eq $currentPath "/machines/linux/")
         (eq $currentPath "/machines/windows/")
     }}
@@ -29,16 +30,22 @@
             {{ if in .RelPermalink "/pwn/" }}{{ $items = $items | append . }}{{ end }}
         {{ end }}
 
+    {{/* CASO 1b: Subcarpeta WEB */}}
+    {{ else if eq $currentPath "/challenges/web/" }}
+        {{ range (where .Site.RegularPages "Section" "challenges") }}
+            {{ if in .RelPermalink "/web/" }}{{ $items = $items | append . }}{{ end }}
+        {{ end }}
+
     {{/* CASO 2: Subcarpeta LINUX (Machines) */}}
     {{ else if eq $currentPath "/machines/linux/" }}
         {{ range (where .Site.RegularPages "Section" "machines") }}
-            {{ if in .RelPermalink "/linux/" }}{{ $items = $items | append . }}{{ end }}
+            {{ if eq .Params.os "linux" }}{{ $items = $items | append . }}{{ end }}
         {{ end }}
 
     {{/* CASO 3: Subcarpeta WINDOWS (Machines) */}}
     {{ else if eq $currentPath "/machines/windows/" }}
         {{ range (where .Site.RegularPages "Section" "machines") }}
-            {{ if in .RelPermalink "/windows/" }}{{ $items = $items | append . }}{{ end }}
+            {{ if eq .Params.os "windows" }}{{ $items = $items | append . }}{{ end }}
         {{ end }}
 
     {{/* CASO 4: MODO ESCÁNER GENERAL (Raíz de machines, challenges, etc.) */}}
@@ -86,7 +93,7 @@
                         
                         <td class="px-6 py-4 font-mono text-xs text-text-muted">
                             {{ if $isScannerMode }}
-                                <span class="text-primary">{{ .File.Dir | path.Base }}</span>
+                                <span class="text-primary">{{ with .Params.os }}{{ . }}{{ else }}{{ .File.Dir | path.Base }}{{ end }}</span>
                             {{ else }}
                                 {{ with .Params.owner }}{{ . }}{{ else }}root{{ end }}
                             {{ end }}

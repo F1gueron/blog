@@ -3,6 +3,7 @@ layout: post
 title: "Permx"
 date: 2024-07-15T18:58:00
 categories: [easy]
+os: "linux"
 tags: [CVE-2023-4220]
 draft: false
 owner: "rev_figueron"

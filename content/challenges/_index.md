@@ -1,4 +1,4 @@
 ---
-title: "Heap Logs"
+title: "Challenges Logs"
 ---
 

@@ -3,6 +3,7 @@ layout: post
 title: "Analytics"
 date: 2023-12-26T18:58:00
 categories: [easy]
+os: "linux"
 tags: [CVE-2023-38646, CVE-2023-32629]
 draft: false
 owner: "rev_figueron"

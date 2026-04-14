@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Heap Logs on figueron</title>
+    <title>Windows Logs on figueron</title>
     <link>http://localhost:1313/machines/windows/</link>
-    <description>Recent content in Heap Logs on figueron</description>
+    <description>Recent content in Windows Logs on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <atom:link href="http://localhost:1313/machines/windows/index.xml" rel="self" type="application/rss+xml" />

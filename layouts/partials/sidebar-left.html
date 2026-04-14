@@ -11,23 +11,7 @@
 
         <div class="flex flex-col gap-1">
 
-            {{ if eq .Section "posts" }}
-                <div class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white">
-                    <span class="material-symbols-outlined text-primary text-sm">folder_open</span>
-                    <p class="text-white text-sm font-medium">/posts</p>
-                </div>
-                <div class="ml-4 flex flex-col gap-1 mt-1">
-                    <a href="/posts/heap/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-sm {{ if in .RelPermalink "/heap/" }}text-primary{{ else }}text-text-muted{{ end }}">folder</span>
-                        <p class="text-sm {{ if in .RelPermalink "/heap/" }}text-white{{ else }}text-text-muted{{ end }}">/heap</p>
-                    </a>
-                    <a href="/posts/pwn/" class="flex items-center gap-3 px-3 py-1.5 rounded hover:bg-white/5 group transition-colors">
-                        <span class="material-symbols-outlined text-sm {{ if in .RelPermalink "/pwn/" }}text-primary{{ else }}text-text-muted{{ end }}">folder</span>
-                        <p class="text-sm {{ if in .RelPermalink "/pwn/" }}text-white{{ else }}text-text-muted{{ end }}">/pwn-basics</p>
-                    </a>
-                </div>
-
-            {{ else if eq .Section "challenges" }}
+            {{ if eq .Section "challenges" }}
                 
                 <a href="/challenges/" class="flex items-center gap-3 px-3 py-2 rounded bg-white/5 border-l-2 border-white group transition-colors cursor-pointer">
                     <span class="material-symbols-outlined text-primary text-sm group-hover:text-white">extension</span>
@@ -65,6 +49,11 @@
                     <a href="/challenges/rev/" class="flex items-center gap-2 px-2 py-2 mt-1 rounded hover:bg-white/5 group transition-colors">
                         <span class="material-symbols-outlined text-xs {{ if in .RelPermalink "/rev/" }}text-primary{{ else }}text-text-muted{{ end }} group-hover:text-primary">settings_applications</span>
                         <span class="text-sm {{ if in .RelPermalink "/rev/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">/rev</span>
+                    </a>
+
+                    <a href="/challenges/web/" class="flex items-center gap-2 px-2 py-2 mt-1 rounded hover:bg-white/5 group transition-colors">
+                        <span class="material-symbols-outlined text-xs {{ if in .RelPermalink "/web/" }}text-primary{{ else }}text-text-muted{{ end }} group-hover:text-primary">language</span>
+                        <span class="text-sm {{ if in .RelPermalink "/web/" }}text-white{{ else }}text-text-muted{{ end }} group-hover:text-white">/web</span>
                     </a>
                 </div>
 

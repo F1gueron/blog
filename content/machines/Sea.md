@@ -3,6 +3,7 @@ layout: post
 title: "Sea"
 date: 2024-08-12T18:58:00
 categories: [easy]
+os: "linux"
 tags: [xss]
 draft: false
 owner: "rev_figueron"
