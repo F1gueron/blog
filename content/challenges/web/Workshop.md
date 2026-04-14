@@ -149,7 +149,7 @@ true == "admin"   // true in PHP 7.x
 true === "admin"  // false (strict comparison)
 ```
  
-This means that if we set {{<inlineCode>}}usr{{</inlineCode>}} to the boolean {{<inlineCode>}}true{{</inlineCode>}} in our JWT payload instead of the string {{<inlineCode>}}"admin"{{</inlineCode>}}, the loose comparison {{<inlineCode>}}$payload['usr'] == 'admin'{{</inlineCode>}} will evaluate to true and grant us access.
+This means that if we set {{<inlineCode>}}usr{{</inlineCode>}} to the boolean {{<inlineCode>}}true{{</inlineCode>}} in our JWT payload instead of the string {{<inlineCode>}}"admin"{{</inlineCode>}}, the loose comparison {{<inlineCode>}}$payload['usr'] == 'XXX'{{</inlineCode>}} will evaluate to true and grant us access.
 
 
 <p align="left">
