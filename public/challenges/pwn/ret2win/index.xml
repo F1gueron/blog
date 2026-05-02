@@ -2,10 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Heap Logs on figueron</title>
-    <link>http://localhost:1313/challenges/pwn/ret2win/</link>
+    <link>https://figueron.site/challenges/pwn/ret2win/</link>
     <description>Recent content in Heap Logs on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <atom:link href="http://localhost:1313/challenges/pwn/ret2win/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://figueron.site/challenges/pwn/ret2win/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

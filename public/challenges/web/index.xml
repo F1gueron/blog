@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Web Logs on figueron</title>
-    <link>http://localhost:1313/challenges/web/</link>
+    <link>https://figueron.site/challenges/web/</link>
     <description>Recent content in Web Logs on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Tue, 14 Apr 2026 12:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/challenges/web/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://figueron.site/challenges/web/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Workshop</title>
-      <link>http://localhost:1313/challenges/web/workshop/</link>
+      <link>https://figueron.site/challenges/web/workshop/</link>
       <pubDate>Tue, 14 Apr 2026 12:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/challenges/web/workshop/</guid>
+      <guid>https://figueron.site/challenges/web/workshop/</guid>
       <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge, that @astharot and I solved together, from Pàlcam CyberGames 2026 created by @d3bo. It involved a PHP 7.4 REST API protected by JWT authentication. To get the flag, we needed to chain two vulnerabilities: a &lt;strong&gt;JKU Header Injection&lt;/strong&gt; to forge valid JWT tokens, and a &lt;strong&gt;PHP Type Juggling&lt;/strong&gt; bypass to escalate privileges to admin.&lt;/p&gt;&#xA;&lt;h1 id=&#34;first-steps&#34;&gt;First steps&lt;/h1&gt;&#xA;&lt;p&gt;Visiting the API root at &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;http://173.212.252.46:1911/&lt;/span&gt; shows us the available endpoints:&lt;/p&gt;</description>
     </item>
   </channel>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Dog | figueron</title>
@@ -12,6 +12,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="/css/style.css" rel="stylesheet"/>
     
     <script>
         tailwind.config = {
@@ -73,8 +74,11 @@
                 <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
                    href="/challenges/">/challenges</a>
 
-                <a class="text-sm font-medium transition-colors text-white border-b-2 border-white" 
+                <a class="text-sm font-medium transition-colors text-white border-b-2 border-white"
                    href="/machines/">/machines</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white"
+                   href="/posts/">/posts</a>
 
             </nav>
         </div>
@@ -184,13 +188,13 @@
     alt="Sudo permissions for bee binary">
 </p>
 <p>Analyzing the binary, one option allows execution of PHP code. To read <code>/etc/shadow</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bee --root<span style="color:#f92672">=</span>/var/www/html eval <span style="color:#e6db74">&#39;echo file_get_contents(&#34;/etc/shadow&#34;);&#39;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bee --root<span style="color:#f92672">=</span>/var/www/html eval <span style="color:#e6db74">&#39;echo file_get_contents(&#34;/etc/shadow&#34;);&#39;</span>
 </span></span></code></pre></div><p align="center">
     <img src="/assets/img/writeupImgs/dog/Captura de pantalla 2025-06-08 115015.png" width="700"
     alt="Reading /etc/shadow">
 </p>
 <p>To read the root flag:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bee --root<span style="color:#f92672">=</span>/var/www/html eval <span style="color:#e6db74">&#39;echo file_get_contents(&#34;/root/root.txt&#34;);&#39;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bee --root<span style="color:#f92672">=</span>/var/www/html eval <span style="color:#e6db74">&#39;echo file_get_contents(&#34;/root/root.txt&#34;);&#39;</span>
 </span></span></code></pre></div><p>Done!!</p>
 
     </article>
@@ -206,14 +210,14 @@
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">25</span>
+                    <span class="text-white">26</span>
                 </div>
             </div>
             
             <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
                 <span class="text-[10px] text-text-muted font-bold">LATEST_PWN</span>
-                <p class="text-xs text-white leading-relaxed line-clamp-2">Workshop</p>
-                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/web/workshop/">READ_LOG &gt;</a>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">From 0 to 0.5 in Malware Development</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="https://figueron.site/posts/from-zero-to-malware/">READ_LOG &gt;</a>
             </div>
             
         </div>
@@ -317,10 +321,26 @@
                 <span class="text-text-muted group-hover:text-black/70">[6]</span>
             </a>
             
-            <a href="/tags/jwt" 
+            <a href="/tags/evasion" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
-                <span>#jwt</span>
+                <span>#evasion</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/jku" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#jku</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/maldev" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#maldev</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
@@ -333,18 +353,18 @@
                 <span class="text-text-muted group-hover:text-black/70">[3]</span>
             </a>
             
-            <a href="/tags/php" 
-               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
-                
-                <span>#php</span>
-                
-                <span class="text-text-muted group-hover:text-black/70">[1]</span>
-            </a>
-            
             <a href="/tags/polkit" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/process-injection" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#process-injection</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
@@ -365,10 +385,34 @@
                 <span class="text-text-muted group-hover:text-black/70">[6]</span>
             </a>
             
+            <a href="/tags/shellcode" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#shellcode</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/type-juggling" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#type-juggling</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/web" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#web</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/windows" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#windows</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>

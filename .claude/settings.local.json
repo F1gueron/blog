@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(ls -la /c/Users/Figueron/Desktop/blog/content/machines/*.md)"
+      "Bash(ls -la /c/Users/Figueron/Desktop/blog/content/machines/*.md)",
+      "Bash(./hugo.exe)"
     ]
   }
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Bypass | figueron</title>
@@ -12,6 +12,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="/css/style.css" rel="stylesheet"/>
     
     <script>
         tailwind.config = {
@@ -73,8 +74,11 @@
                 <a class="text-sm font-medium transition-colors text-white border-b-2 border-white" 
                    href="/challenges/">/challenges</a>
 
-                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white" 
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white"
                    href="/machines/">/machines</a>
+
+                <a class="text-sm font-medium transition-colors text-text-muted hover:text-white"
+                   href="/posts/">/posts</a>
 
             </nav>
         </div>
@@ -198,14 +202,14 @@ The first function has an if condition that we need to pass to make it to functi
             <div class="flex flex-col gap-2">
                 <div class="flex justify-between text-[10px]">
                     <span class="text-text-muted">POSTS_PUBLISHED</span>
-                    <span class="text-white">25</span>
+                    <span class="text-white">26</span>
                 </div>
             </div>
             
             <div class="flex flex-col gap-3 p-3 bg-black rounded border border-border-subtle">
                 <span class="text-[10px] text-text-muted font-bold">LATEST_PWN</span>
-                <p class="text-xs text-white leading-relaxed line-clamp-2">Workshop</p>
-                <a class="text-[10px] text-white hover:underline font-bold" href="http://localhost:1313/challenges/web/workshop/">READ_LOG &gt;</a>
+                <p class="text-xs text-white leading-relaxed line-clamp-2">From 0 to 0.5 in Malware Development</p>
+                <a class="text-[10px] text-white hover:underline font-bold" href="https://figueron.site/posts/from-zero-to-malware/">READ_LOG &gt;</a>
             </div>
             
         </div>
@@ -298,10 +302,26 @@ The first function has an if condition that we need to pass to make it to functi
                 <span class="text-text-muted group-hover:text-black/70">[6]</span>
             </a>
             
-            <a href="/tags/jwt" 
+            <a href="/tags/evasion" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
-                <span>#jwt</span>
+                <span>#evasion</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/jku" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#jku</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/maldev" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#maldev</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
@@ -314,18 +334,18 @@ The first function has an if condition that we need to pass to make it to functi
                 <span class="text-text-muted group-hover:text-black/70">[3]</span>
             </a>
             
-            <a href="/tags/php" 
-               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
-                
-                <span>#php</span>
-                
-                <span class="text-text-muted group-hover:text-black/70">[1]</span>
-            </a>
-            
             <a href="/tags/polkit" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#polkit</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/process-injection" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#process-injection</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
@@ -346,10 +366,34 @@ The first function has an if condition that we need to pass to make it to functi
                 <span class="text-text-muted group-hover:text-black/70">[6]</span>
             </a>
             
+            <a href="/tags/shellcode" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#shellcode</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/type-juggling" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#type-juggling</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
             <a href="/tags/web" 
                class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
                 
                 <span>#web</span>
+                
+                <span class="text-text-muted group-hover:text-black/70">[1]</span>
+            </a>
+            
+            <a href="/tags/windows" 
+               class="px-2 py-1 border border-border-subtle bg-black text-primary text-[10px] rounded hover:bg-primary hover:text-black transition-all uppercase flex items-center gap-2 group">
+                
+                <span>#windows</span>
                 
                 <span class="text-text-muted group-hover:text-black/70">[1]</span>
             </a>
