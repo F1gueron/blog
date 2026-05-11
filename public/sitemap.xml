@@ -170,8 +170,6 @@
     <loc>http://localhost:1313/whoami/</loc>
     <lastmod>2003-06-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/evasion/</loc>
-  </url><url>
     <loc>http://localhost:1313/challenges/pwn/heap/</loc>
   </url><url>
     <loc>http://localhost:1313/challenges/pwn/kernel/</loc>
@@ -179,8 +177,6 @@
     <loc>http://localhost:1313/challenges/pwn/ret2win/</loc>
   </url><url>
     <loc>http://localhost:1313/machines/linux/</loc>
-  </url><url>
-    <loc>http://localhost:1313/tags/shellcode/</loc>
   </url><url>
     <loc>http://localhost:1313/machines/windows/</loc>
   </url>

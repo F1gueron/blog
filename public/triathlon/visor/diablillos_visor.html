@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>Diablillos · Visor de carreras</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #141414;
+    --panel-2: #1c1c1c;
+    --border: #2a2a2a;
+    --text: #f0f0f0;
+    --muted: #888;
+    --diablillos: #e63946;
+    --diablillos-glow: rgba(230, 57, 70, 0.25);
+    --ahead: #4ade80;
+    --behind: #fbbf24;
+    --accent: #60a5fa;
+    --start: #22c55e;
+    --gold: #eab308;
+    --silver: #9ca3af;
+    --bronze: #d97706;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    min-height: 100vh;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  header.app-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #1a0606, var(--bg));
+  }
+  header.app-header h1 {
+    margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.5px;
+    text-transform: uppercase; flex: 1; min-width: 0;
+  }
+  header.app-header h1 .accent { color: var(--diablillos); }
+  header.app-header .subtitle {
+    font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px;
+  }
+
+  main { padding: 20px; max-width: 1100px; margin: 0 auto; }
+
+  /* DROP ZONE */
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--panel);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--diablillos);
+    background: linear-gradient(135deg, rgba(230,57,70,0.05), var(--panel));
+  }
+  .drop-zone h2 {
+    margin: 0 0 8px; font-size: 18px; font-weight: 700;
+  }
+  .drop-zone p { margin: 0; color: var(--muted); font-size: 14px; }
+  .drop-icon { font-size: 48px; margin-bottom: 12px; }
+  .drop-actions {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  button, .btn {
+    cursor: pointer; border: 0; border-radius: 8px; padding: 10px 16px;
+    font-weight: 600; font-size: 14px;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--diablillos); color: white; }
+  .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+  textarea {
+    width: 100%; min-height: 120px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; color: var(--text);
+    font-family: ui-monospace, monospace; font-size: 12px;
+    margin-top: 10px;
+  }
+  textarea:focus { outline: none; border-color: var(--diablillos); }
+
+  /* REPORT */
+  .report-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .meta-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .meta-card .label {
+    font-size: 10px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .meta-card .value {
+    font-size: 18px; font-weight: 700;
+  }
+  .meta-card.highlight {
+    border-color: var(--diablillos);
+    background: linear-gradient(135deg, rgba(230,57,70,0.1), var(--panel));
+  }
+  .meta-card.highlight .value { color: var(--diablillos); }
+
+  .category-section {
+    margin-bottom: 30px;
+  }
+  .category-title {
+    display: flex; align-items: center; gap: 12px;
+    margin: 30px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--diablillos);
+  }
+  .category-title h2 {
+    margin: 0; font-size: 22px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .category-title .badge {
+    background: var(--diablillos); color: white;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  }
+  .category-title .meta-info {
+    margin-left: auto; color: var(--muted); font-size: 12px;
+  }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .card h3 {
+    margin: 0 0 12px; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h3 .cp-meta {
+    margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 500;
+    letter-spacing: 0.5px; text-transform: none;
+  }
+
+  table.timing {
+    width: 100%; border-collapse: collapse;
+  }
+  table.timing th {
+    text-align: left; padding: 8px 10px;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  table.timing th.r { text-align: right; }
+  table.timing td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  table.timing td.r { text-align: right; }
+  table.timing tr:last-child td { border-bottom: 0; }
+  table.timing tr.is-own td {
+    background: linear-gradient(90deg, rgba(230,57,70,0.12), rgba(230,57,70,0.02));
+  }
+  table.timing tr.is-own td:first-child { border-left: 3px solid var(--diablillos); }
+  table.timing .pos {
+    width: 36px; text-align: center; font-weight: 700;
+    color: var(--muted);
+  }
+  table.timing tr.is-own .pos { color: var(--diablillos); }
+  table.timing .pos.gold   { color: var(--gold); }
+  table.timing .pos.silver { color: var(--silver); }
+  table.timing .pos.bronze { color: var(--bronze); }
+  table.timing .name { font-weight: 600; }
+  table.timing tr.is-own .name { color: var(--diablillos); }
+  table.timing .offset { color: var(--muted); font-size: 11px; }
+  table.timing .bruto { color: var(--muted); font-size: 12px; }
+  table.timing .neto { font-weight: 700; }
+  table.timing .diff { font-weight: 700; }
+  .diff.ahead { color: var(--ahead); }
+  .diff.behind { color: var(--behind); }
+  .diff.zero { color: var(--muted); }
+  .diff.own { color: var(--diablillos); }
+
+  .empty-cp {
+    padding: 20px; text-align: center; color: var(--muted);
+    font-size: 13px; font-style: italic;
+    background: var(--panel-2); border-radius: 8px;
+  }
+
+  .summary-strip {
+    margin-top: 14px; padding: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--diablillos);
+    border-radius: 8px;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px;
+    text-align: center; font-size: 13px;
+  }
+  .summary-strip .diablillos-name { color: var(--diablillos); font-weight: 800; }
+
+  /* segment / parciales */
+  .segment-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .segment-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .segment-card .seg-title {
+    font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.2px;
+    font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .segment-card .seg-arrow { color: var(--muted); }
+  .seg-row {
+    display: grid; grid-template-columns: 24px 1fr auto auto;
+    gap: 8px; align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+  .seg-row:last-child { border-bottom: 0; }
+  .seg-row.is-own { color: var(--diablillos); font-weight: 700; }
+  .seg-row .seg-pos { color: var(--muted); font-size: 11px; text-align: center; }
+  .seg-row.is-own .seg-pos { color: var(--diablillos); }
+  .seg-row .seg-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* evolución */
+  .evolution-chart {
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+  .evolution-table {
+    width: 100%; min-width: 500px;
+    border-collapse: collapse;
+  }
+  .evolution-table th, .evolution-table td {
+    padding: 8px 10px; text-align: center;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .evolution-table th {
+    background: var(--panel-2);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); font-weight: 700;
+  }
+  .evolution-table th:first-child, .evolution-table td:first-child {
+    text-align: left; font-weight: 600;
+  }
+  .evolution-table tr.is-own td {
+    background: linear-gradient(90deg, rgba(230,57,70,0.12), rgba(230,57,70,0.02));
+  }
+  .evolution-table tr.is-own td:first-child {
+    color: var(--diablillos);
+    border-left: 3px solid var(--diablillos);
+  }
+  .evolution-table .pos-cell {
+    font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .evolution-table .pos-cell.gold { color: var(--gold); }
+  .evolution-table .pos-cell.silver { color: var(--silver); }
+  .evolution-table .pos-cell.bronze { color: var(--bronze); }
+
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 12px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .toolbar .filename {
+    flex: 1; min-width: 200px;
+    font-family: ui-monospace, monospace; font-size: 13px;
+    color: var(--muted); padding: 8px 0;
+  }
+
+  .error-box {
+    padding: 14px; background: #2a0a0a; border: 1px solid #5a1a1a;
+    color: #fca5a5; border-radius: 8px; margin-top: 14px;
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: white; color: #111; }
+    .drop-zone, .toolbar { display: none; }
+    .card, .meta-card, .segment-card, .summary-strip, table.timing tr.is-own td, .evolution-table tr.is-own td {
+      background: white !important; color: #111 !important; border-color: #ccc !important;
+    }
+    .category-title { border-bottom-color: #e63946 !important; }
+  }
+
+  @media (max-width: 600px) {
+    table.timing .bruto { display: none; }
+    main { padding: 12px; }
+    header.app-header h1 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>📊 <span class="accent">DIABLILLOS</span> · Visor de carreras</h1>
+  <span class="subtitle">Parser de exports JSON</span>
+</header>
+
+<main>
+
+  <!-- DROP ZONE -->
+  <div class="drop-zone" id="dropZone">
+    <div class="drop-icon">📁</div>
+    <h2>Suelta aquí el JSON exportado</h2>
+    <p>O pulsa para seleccionar el archivo</p>
+    <div class="drop-actions">
+      <button class="btn-primary" onclick="document.getElementById('fileInput').click()">Seleccionar archivo</button>
+      <button class="btn-secondary" onclick="togglePaste()">Pegar JSON</button>
+    </div>
+    <input type="file" id="fileInput" style="display:none;" accept=".json,application/json">
+    <div id="pasteWrap" style="display:none;">
+      <textarea id="pasteArea" placeholder="Pega aquí el contenido del JSON..."></textarea>
+      <button class="btn-primary" style="margin-top:8px;" onclick="loadFromPaste()">Procesar</button>
+    </div>
+    <div id="errorBox"></div>
+  </div>
+
+  <!-- TOOLBAR (solo visible con datos) -->
+  <div class="toolbar" id="toolbar" style="display:none;">
+    <span class="filename" id="filenameDisplay"></span>
+    <button class="btn-secondary" onclick="window.print()">🖨 Imprimir / PDF</button>
+    <button class="btn-ghost" onclick="reset()">↻ Cargar otro</button>
+  </div>
+
+  <!-- REPORT -->
+  <div id="report"></div>
+
+</main>
+
+<script>
+// ============================================================
+// HELPERS
+// ============================================================
+function secToTime(sec, opts = {}) {
+  if (sec === null || sec === undefined || isNaN(sec)) return '—';
+  const sign = sec < 0 ? '-' : '';
+  sec = Math.abs(sec);
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = Math.floor(sec%60);
+  const ms = opts.showMs ? '.' + String(Math.floor((sec - Math.floor(sec))*100)).padStart(2,'0') : '';
+  if (h > 0) return sign + h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') + ms;
+  return sign + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') + ms;
+}
+
+function diffFormat(sec) {
+  if (sec === null || sec === undefined || isNaN(sec)) return '—';
+  if (Math.abs(sec) < 1) return '±0';
+  const sign = sec > 0 ? '+' : '-';
+  const abs = Math.abs(sec);
+  const m = Math.floor(abs/60);
+  const s = Math.floor(abs%60);
+  if (Math.floor(abs/3600) > 0) {
+    return sign + Math.floor(abs/3600) + ':' + String(m%60).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  return sign + m + ':' + String(s).padStart(2,'0');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function posClass(pos) {
+  if (pos === 1) return 'gold';
+  if (pos === 2) return 'silver';
+  if (pos === 3) return 'bronze';
+  return '';
+}
+
+// ============================================================
+// LOAD / PROCESS
+// ============================================================
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const errorBox = document.getElementById('errorBox');
+
+['dragenter','dragover'].forEach(ev => {
+  dropZone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropZone.classList.add('dragover'); });
+});
+['dragleave','drop'].forEach(ev => {
+  dropZone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('dragover'); });
+});
+dropZone.addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0];
+  if (f) loadFile(f);
+});
+dropZone.addEventListener('click', (e) => {
+  // si pulsan dentro de los botones o textarea, ignorar el click del drop
+  if (e.target.closest('button') || e.target.closest('textarea') || e.target.closest('input')) return;
+  fileInput.click();
+});
+
+fileInput.addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) loadFile(f);
+});
+
+function togglePaste() {
+  const w = document.getElementById('pasteWrap');
+  w.style.display = w.style.display === 'none' ? 'block' : 'none';
+}
+
+function loadFromPaste() {
+  const text = document.getElementById('pasteArea').value.trim();
+  if (!text) { showError('Pega algo primero'); return; }
+  processJSON(text, '(pegado)');
+}
+
+function loadFile(file) {
+  errorBox.innerHTML = '';
+  const reader = new FileReader();
+  reader.onload = e => processJSON(e.target.result, file.name);
+  reader.onerror = () => showError('No se pudo leer el archivo');
+  reader.readAsText(file);
+}
+
+function showError(msg) {
+  errorBox.innerHTML = '<div class="error-box">❌ ' + escapeHtml(msg) + '</div>';
+}
+
+function processJSON(text, filename) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (err) {
+    showError('JSON inválido: ' + err.message);
+    return;
+  }
+  if (!data || (!data.M && !data.F)) {
+    showError('No parece un export de la app (faltan M/F)');
+    return;
+  }
+  renderReport(data, filename);
+}
+
+function reset() {
+  document.getElementById('report').innerHTML = '';
+  document.getElementById('toolbar').style.display = 'none';
+  dropZone.style.display = 'block';
+  document.getElementById('pasteArea').value = '';
+  document.getElementById('pasteWrap').style.display = 'none';
+  errorBox.innerHTML = '';
+  fileInput.value = '';
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// RENDER REPORT
+// ============================================================
+function renderReport(data, filename) {
+  dropZone.style.display = 'none';
+  document.getElementById('toolbar').style.display = 'flex';
+  document.getElementById('filenameDisplay').textContent = '📄 ' + filename;
+
+  const report = document.getElementById('report');
+  let html = '';
+
+  // resumen general
+  const totalCps = (data.M?.checkpoints?.length || 0) + (data.F?.checkpoints?.length || 0);
+  const totalStampsM = countStamps(data.M);
+  const totalStampsF = countStamps(data.F);
+  const t0M = data.M?.t0 ? new Date(data.M.t0) : null;
+  const t0F = data.F?.t0 ? new Date(data.F.t0) : null;
+
+  html += '<div class="report-meta">';
+  if (t0M) html += metaCard('Arranque MASC', t0M.toLocaleString('es-ES'), false);
+  if (t0F) html += metaCard('Arranque FEM',  t0F.toLocaleString('es-ES'), false);
+  html += metaCard('Cronos MASC', totalStampsM + ' marcas', false);
+  html += metaCard('Cronos FEM',  totalStampsF + ' marcas', false);
+  html += '</div>';
+
+  // Render por categoría: la activa primero, luego la otra; solo si tiene datos o T0
+  const order = data.category === 'F' ? ['F','M'] : ['M','F'];
+  for (const cat of order) {
+    const block = data[cat];
+    if (!block) continue;
+    if (!block.t0 && countStamps(block) === 0) continue; // saltar si vacía sin datos
+    html += renderCategory(block, cat === 'M' ? 'MASCULINO' : 'FEMENINO', cat === data.category);
+  }
+
+  report.innerHTML = html;
+}
+
+function metaCard(label, value, highlight) {
+  return '<div class="meta-card' + (highlight ? ' highlight' : '') + '">' +
+    '<div class="label">' + escapeHtml(label) + '</div>' +
+    '<div class="value">' + escapeHtml(value) + '</div></div>';
+}
+
+function countStamps(block) {
+  if (!block || !block.checkpoints) return 0;
+  return block.checkpoints.reduce((acc, cp) => acc + Object.keys(cp.stamps || {}).length, 0);
+}
+
+function renderCategory(block, labelText, isActive) {
+  const own = block.teams.find(t => t.own);
+  const cpsWithData = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0);
+  const totalStamps = countStamps(block);
+
+  let html = '<section class="category-section">';
+  html += '<div class="category-title">';
+  html += '<h2>' + labelText + '</h2>';
+  if (isActive) html += '<span class="badge">CATEGORÍA ACTIVA</span>';
+  html += '<span class="meta-info">' + block.teams.length + ' equipos · ' + cpsWithData.length + '/' + block.checkpoints.length + ' puntos con datos · ' + totalStamps + ' marcas</span>';
+  html += '</div>';
+
+  if (own) {
+    html += '<div class="meta-card highlight" style="margin-bottom:16px;">' +
+      '<div class="label">Equipo propio</div>' +
+      '<div class="value">⚡ ' + escapeHtml(own.name) + ' · sale +' + own.offset + 'min</div></div>';
+  }
+
+  if (totalStamps === 0) {
+    html += '<div class="empty-cp">No hay cronos tomados en esta categoría.</div>';
+    html += '</section>';
+    return html;
+  }
+
+  // tabla por checkpoint
+  for (const cp of block.checkpoints) {
+    html += renderCheckpoint(cp, block, own);
+  }
+
+  // parciales entre checkpoints
+  html += renderSegments(block, own);
+
+  // evolución
+  html += renderEvolution(block, own);
+
+  html += '</section>';
+  return html;
+}
+
+function renderCheckpoint(cp, block, own) {
+  const stamps = cp.stamps || {};
+  const teamsWithStamp = block.teams
+    .filter(t => stamps[t.id] !== undefined)
+    .map(t => {
+      const bruto = stamps[t.id];
+      const neto = bruto - t.offset * 60;
+      return { team: t, bruto, neto };
+    });
+
+  let html = '<div class="card">';
+  html += '<h3>📍 ' + escapeHtml(cp.name) + '<span class="cp-meta">' + teamsWithStamp.length + ' / ' + block.teams.length + ' equipos</span></h3>';
+
+  if (teamsWithStamp.length === 0) {
+    html += '<div class="empty-cp">Sin marcas en este punto</div>';
+    html += '</div>';
+    return html;
+  }
+
+  teamsWithStamp.sort((a, b) => a.neto - b.neto);
+  const ownRow = teamsWithStamp.find(r => r.team.own);
+  const ownNet = ownRow ? ownRow.neto : null;
+
+  html += '<table class="timing">';
+  html += '<thead><tr>' +
+    '<th class="pos">#</th>' +
+    '<th>Equipo</th>' +
+    '<th class="r">Bruto</th>' +
+    '<th class="r">Neto</th>' +
+    '<th class="r">vs Diablillos</th>' +
+    '</tr></thead><tbody>';
+
+  teamsWithStamp.forEach((r, i) => {
+    const isOwn = !!r.team.own;
+    const pos = i + 1;
+    let diffHtml = '<span class="diff zero">—</span>';
+    if (isOwn) {
+      diffHtml = '<span class="diff own">★ referencia</span>';
+    } else if (ownNet !== null) {
+      const d = r.neto - ownNet;
+      const cls = d > 0 ? 'ahead' : (d < 0 ? 'behind' : 'zero');
+      diffHtml = '<span class="diff ' + cls + '">' + diffFormat(d) + '</span>';
+    }
+    html += '<tr' + (isOwn ? ' class="is-own"' : '') + '>' +
+      '<td class="pos ' + posClass(pos) + '">' + pos + '</td>' +
+      '<td><span class="name">' + escapeHtml(r.team.name) + '</span> <span class="offset">+' + r.team.offset + 'min</span></td>' +
+      '<td class="r mono bruto">' + secToTime(r.bruto) + '</td>' +
+      '<td class="r mono neto">' + secToTime(r.neto) + '</td>' +
+      '<td class="r mono">' + diffHtml + '</td>' +
+      '</tr>';
+  });
+  html += '</tbody></table>';
+
+  if (ownRow) {
+    const ahead = teamsWithStamp.filter(r => !r.team.own && (r.neto - ownNet) > 0).length;
+    const behind = teamsWithStamp.filter(r => !r.team.own && (r.neto - ownNet) < 0).length;
+    const ownPos = teamsWithStamp.findIndex(r => r.team.own) + 1;
+    html += '<div class="summary-strip">' +
+      '<div><span class="diablillos-name">DIABLILLOS</span><br><small style="color:var(--muted);">posición</small> <b class="' + posClass(ownPos) + '" style="font-size:18px;">' + ownPos + 'º</b></div>' +
+      '<div>neto<br><b class="mono" style="font-size:18px;">' + secToTime(ownNet) + '</b></div>' +
+      '<div style="color:var(--ahead);">por delante de<br><b style="font-size:18px;">' + ahead + '</b></div>' +
+      '<div style="color:var(--behind);">por detrás de<br><b style="font-size:18px;">' + behind + '</b></div>' +
+      '</div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function renderSegments(block, own) {
+  // segmentos = neto en CP[i+1] - neto en CP[i] (los offsets se cancelan, asumiendo el equipo aparece en ambos)
+  // bruto_i+1 - bruto_i da el tiempo del segmento directamente (es delta de cronómetro)
+  const cps = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0);
+  if (cps.length < 2) return '';
+
+  let html = '<div class="card">';
+  html += '<h3>⏱ Parciales entre puntos (segmentos)</h3>';
+  html += '<div class="segment-grid">';
+
+  for (let i = 1; i < cps.length; i++) {
+    const prev = cps[i-1], cur = cps[i];
+    const deltas = [];
+    for (const t of block.teams) {
+      const p = prev.stamps[t.id], c = cur.stamps[t.id];
+      if (p !== undefined && c !== undefined) {
+        deltas.push({ team: t, delta: c - p });
+      }
+    }
+    if (deltas.length === 0) continue;
+    deltas.sort((a,b) => a.delta - b.delta);
+
+    html += '<div class="segment-card">';
+    html += '<div class="seg-title">' + escapeHtml(prev.name) + ' <span class="seg-arrow">→</span> ' + escapeHtml(cur.name) + ' <span style="color:var(--muted);font-weight:400;margin-left:auto;">(' + deltas.length + ')</span></div>';
+
+    const ownDelta = deltas.find(d => d.team.own)?.delta;
+
+    deltas.forEach((d, idx) => {
+      const isOwn = !!d.team.own;
+      const pos = idx + 1;
+      let diffStr = '';
+      if (ownDelta !== undefined && !isOwn) {
+        const diff = d.delta - ownDelta;
+        const cls = diff > 0 ? 'ahead' : (diff < 0 ? 'behind' : 'zero');
+        diffStr = '<span class="diff ' + cls + '" style="font-size:11px;">' + diffFormat(diff) + '</span>';
+      } else if (isOwn) {
+        diffStr = '<span style="color:var(--diablillos);font-size:11px;">★</span>';
+      }
+      html += '<div class="seg-row' + (isOwn ? ' is-own' : '') + '">' +
+        '<span class="seg-pos">' + pos + '</span>' +
+        '<span>' + escapeHtml(d.team.name) + '</span>' +
+        '<span class="seg-time">' + secToTime(d.delta) + '</span>' +
+        '<span>' + diffStr + '</span>' +
+        '</div>';
+    });
+
+    html += '</div>';
+  }
+
+  html += '</div></div>';
+  return html;
+}
+
+function renderEvolution(block, own) {
+  const cps = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0);
+  if (cps.length < 2) return '';
+
+  // Tabla: filas = equipos, columnas = CPs, valores = posición + neto
+  // Construir matriz de posiciones
+  const posMatrix = {}; // id -> [pos por CP]
+  block.teams.forEach(t => { posMatrix[t.id] = []; });
+
+  cps.forEach(cp => {
+    const ranking = block.teams
+      .filter(t => cp.stamps[t.id] !== undefined)
+      .map(t => ({ id: t.id, neto: cp.stamps[t.id] - t.offset * 60 }))
+      .sort((a,b) => a.neto - b.neto);
+    const posMap = {};
+    ranking.forEach((r, i) => posMap[r.id] = i + 1);
+    block.teams.forEach(t => {
+      posMatrix[t.id].push(posMap[t.id] || null);
+    });
+  });
+
+  // Ordenar equipos por su posición final (último CP con datos)
+  const teamsOrdered = [...block.teams].sort((a,b) => {
+    const lastA = [...posMatrix[a.id]].reverse().find(p => p !== null);
+    const lastB = [...posMatrix[b.id]].reverse().find(p => p !== null);
+    if (lastA === undefined && lastB === undefined) return 0;
+    if (lastA === undefined) return 1;
+    if (lastB === undefined) return -1;
+    return lastA - lastB;
+  });
+
+  let html = '<div class="card">';
+  html += '<h3>📈 Evolución de posiciones por punto</h3>';
+  html += '<div class="evolution-chart"><table class="evolution-table">';
+  html += '<thead><tr><th>Equipo</th>';
+  cps.forEach(cp => { html += '<th>' + escapeHtml(cp.name) + '</th>'; });
+  html += '<th>Δ</th>';
+  html += '</tr></thead><tbody>';
+
+  teamsOrdered.forEach(t => {
+    const positions = posMatrix[t.id];
+    // saltar equipos sin ninguna marca
+    if (positions.every(p => p === null)) return;
+    const first = positions.find(p => p !== null);
+    const last = [...positions].reverse().find(p => p !== null);
+    const trend = (first !== undefined && last !== undefined) ? (first - last) : null; // positivo = ha subido (mejor pos)
+    html += '<tr' + (t.own ? ' class="is-own"' : '') + '>';
+    html += '<td>' + escapeHtml(t.name) + '</td>';
+    positions.forEach(p => {
+      if (p === null) html += '<td style="color:var(--muted);">—</td>';
+      else html += '<td class="pos-cell ' + posClass(p) + '">' + p + 'º</td>';
+    });
+    let trendStr = '—';
+    if (trend !== null && trend !== 0) {
+      const sign = trend > 0 ? '▲' : '▼';
+      const col = trend > 0 ? 'var(--ahead)' : 'var(--behind)';
+      trendStr = '<span style="color:' + col + ';font-weight:700;">' + sign + ' ' + Math.abs(trend) + '</span>';
+    } else if (trend === 0) {
+      trendStr = '<span style="color:var(--muted);">=</span>';
+    }
+    html += '<td>' + trendStr + '</td>';
+    html += '</tr>';
+  });
+
+  html += '</tbody></table></div>';
+  html += '<div style="margin-top:10px;font-size:11px;color:var(--muted);">Δ = cambio de posición entre el primer y el último punto con datos (▲ subir / ▼ bajar)</div>';
+  html += '</div>';
+  return html;
+}
+
+</script>
+
+</body>
+</html>

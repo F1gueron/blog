@@ -2,24 +2,24 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Pwn on figueron</title>
-    <link>https://figueron.site/tags/pwn/</link>
+    <link>http://localhost:1313/tags/pwn/</link>
     <description>Recent content in Pwn on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Tue, 24 Feb 2026 12:58:00 +0000</lastBuildDate>
-    <atom:link href="https://figueron.site/tags/pwn/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/pwn/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Plin plin plon</title>
-      <link>https://figueron.site/challenges/pwn/rop/plin_plin_plon/</link>
+      <link>http://localhost:1313/challenges/pwn/rop/plin_plin_plon/</link>
       <pubDate>Tue, 24 Feb 2026 12:58:00 +0000</pubDate>
-      <guid>https://figueron.site/challenges/pwn/rop/plin_plin_plon/</guid>
+      <guid>http://localhost:1313/challenges/pwn/rop/plin_plin_plon/</guid>
       <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge from HackOn 2026 CTF created by @lokete. It involved a &lt;strong&gt;buffer overflow&lt;/strong&gt; vulnerability that allowed us to leak the stack canary and a libc address. With both leaks, we were able to compute the libc base and craft a &lt;strong&gt;ropchain&lt;/strong&gt; using a &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;one_gadget&lt;/span&gt; to spawn a shell.&lt;/p&gt;&#xA;&lt;h1 id=&#34;leaking-canary&#34;&gt;Leaking canary&lt;/h1&gt;&#xA;&lt;p&gt;Looking at the code given from ghidra, we can see that there is a &lt;strong&gt;buffer overflow&lt;/strong&gt; vulnerability in the &lt;em&gt;plin()&lt;/em&gt; function:&lt;/p&gt;</description>
     </item>
     <item>
       <title>Sessiond</title>
-      <link>https://figueron.site/challenges/pwn/rop/sessiond/</link>
+      <link>http://localhost:1313/challenges/pwn/rop/sessiond/</link>
       <pubDate>Sun, 22 Feb 2026 12:58:00 +0000</pubDate>
-      <guid>https://figueron.site/challenges/pwn/rop/sessiond/</guid>
+      <guid>http://localhost:1313/challenges/pwn/rop/sessiond/</guid>
       <description>&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;&#xA;&lt;p&gt;This was a challenge from HackOn 2026 CTF created by @qixfnqu, it involved bypassing &lt;strong&gt;ASLR&lt;/strong&gt; by leaking the binary’s base address and then building a &lt;strong&gt;Sigreturn Oriented Programming (SROP)&lt;/strong&gt; by leveraging a &lt;strong&gt;stack pivot&lt;/strong&gt; and a controlled &lt;strong&gt;sigreturn frame&lt;/strong&gt; in order to, as always, spawn a shell.&lt;/p&gt;&#xA;&lt;h1 id=&#34;leaking-the-base-address&#34;&gt;Leaking the base address&lt;/h1&gt;&#xA;&lt;p&gt;The first step was to obtain a memory leak in order to defeat &lt;strong&gt;ASLR&lt;/strong&gt;.&#xA;Looking at the &lt;em&gt;login()&lt;/em&gt; function:&lt;/p&gt;</description>
     </item>
   </channel>

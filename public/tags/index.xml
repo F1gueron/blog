@@ -141,19 +141,5 @@
       <guid>http://localhost:1313/tags/polkit/</guid>
       <description></description>
     </item>
-    <item>
-      <title>Evasion</title>
-      <link>http://localhost:1313/tags/evasion/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/evasion/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Shellcode</title>
-      <link>http://localhost:1313/tags/shellcode/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/shellcode/</guid>
-      <description></description>
-    </item>
   </channel>
 </rss>

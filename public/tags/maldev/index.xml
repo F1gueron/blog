@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Maldev on figueron</title>
-    <link>https://figueron.site/tags/maldev/</link>
+    <link>http://localhost:1313/tags/maldev/</link>
     <description>Recent content in Maldev on figueron</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Sat, 02 May 2026 21:00:00 +0000</lastBuildDate>
-    <atom:link href="https://figueron.site/tags/maldev/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/maldev/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>From 0 to 0.5 in Malware Development</title>
-      <link>https://figueron.site/posts/from-zero-to-malware/</link>
+      <link>http://localhost:1313/posts/from-zero-to-malware/</link>
       <pubDate>Sat, 02 May 2026 21:00:00 +0000</pubDate>
-      <guid>https://figueron.site/posts/from-zero-to-malware/</guid>
-      <description>&lt;h1 id=&#34;hook&#34;&gt;Hook&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;The plan: start from absolute zero and end up with a working &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;.exe&lt;/span&gt; that injects a MessageBox into &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;explorer.exe&lt;/span&gt;, while trying to dodge Windows Defender along the way.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h1 id=&#34;background&#34;&gt;Background&lt;/h1&gt;&#xA;&lt;p&gt;If you know exactly 0 about malware development, congrats — this post is made for you. This was also my first dive into the topic, so we&amp;rsquo;re basically learning together.&lt;/p&gt;</description>
+      <guid>http://localhost:1313/posts/from-zero-to-malware/</guid>
+      <description>&lt;h1 id=&#34;tldr&#34;&gt;TL;DR&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;The plan: start from absolute zero and end up with a working &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;.exe&lt;/span&gt; that injects a &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;MessageBox&lt;/span&gt; into &lt;span class=&#34;bg-black-900 text-green-500 border border-gray-700 px-1 rounded font-mono text-sm&#34;&gt;explorer.exe&lt;/span&gt;, learning the basics of process injection along the way.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h1 id=&#34;background&#34;&gt;Background&lt;/h1&gt;&#xA;&lt;p&gt;If you know exactly 0 about malware development, congrats — this post is made for you. This was also my first dive into the topic, so we&amp;rsquo;re basically learning together.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

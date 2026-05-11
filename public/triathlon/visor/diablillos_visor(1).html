@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex, nofollow">
+<title>Diablillos de Rivas · Copa del Rey Águilas 2026 · Tiempos</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #141414;
+    --panel-2: #1c1c1c;
+    --border: #2a2a2a;
+    --text: #f0f0f0;
+    --muted: #888;
+    --diablillos: #e63946;
+    --diablillos-glow: rgba(230, 57, 70, 0.25);
+    --ahead: #4ade80;
+    --behind: #fbbf24;
+    --accent: #60a5fa;
+    --start: #22c55e;
+    --gold: #eab308;
+    --silver: #9ca3af;
+    --bronze: #d97706;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    min-height: 100vh;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  header.app-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #1a0606, var(--bg));
+  }
+  header.app-header h1 {
+    margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  header.app-header h1 .accent { color: var(--diablillos); }
+  header.app-header .subtitle {
+    font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  header.app-header .ctx {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+    max-width: 800px;
+  }
+
+  main { padding: 20px; max-width: 1100px; margin: 0 auto; }
+
+  /* RACE SELECTOR */
+  .race-selector {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .race-btn {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    cursor: pointer; text-align: left;
+    transition: all 0.15s;
+    color: var(--text); font-family: inherit;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .race-btn:hover { border-color: var(--diablillos); }
+  .race-btn.active {
+    background: linear-gradient(135deg, rgba(230,57,70,0.15), var(--panel));
+    border-color: var(--diablillos);
+    box-shadow: 0 0 0 1px var(--diablillos-glow);
+  }
+  .race-btn .race-label {
+    font-size: 10px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1.5px; font-weight: 700;
+  }
+  .race-btn.active .race-label { color: var(--diablillos); }
+  .race-btn .race-title {
+    font-size: 16px; font-weight: 700; letter-spacing: 0.3px;
+  }
+  .race-btn .race-info { font-size: 11px; color: var(--muted); }
+
+  /* UPLOAD */
+  .upload-card {
+    background: var(--panel); border: 1px dashed var(--border);
+    border-radius: 12px; padding: 16px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .upload-card.dragover { border-color: var(--diablillos); background: linear-gradient(135deg, rgba(230,57,70,0.05), var(--panel)); }
+  .upload-card h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  .upload-card p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+  .upload-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+  button, .btn {
+    cursor: pointer; border: 0; border-radius: 8px; padding: 8px 14px;
+    font-weight: 600; font-size: 13px;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--diablillos); color: white; }
+  .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+  textarea {
+    width: 100%; min-height: 100px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; color: var(--text);
+    font-family: ui-monospace, monospace; font-size: 12px;
+    margin-top: 10px;
+  }
+  textarea:focus { outline: none; border-color: var(--diablillos); }
+
+  /* REPORT */
+  .report-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .meta-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .meta-card .label {
+    font-size: 10px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .meta-card .value { font-size: 16px; font-weight: 700; }
+  .meta-card.highlight { border-color: var(--diablillos); background: linear-gradient(135deg, rgba(230,57,70,0.1), var(--panel)); }
+  .meta-card.highlight .value { color: var(--diablillos); }
+
+  .category-section { margin-bottom: 30px; }
+  .category-title {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin: 30px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--diablillos);
+  }
+  .category-title h2 {
+    margin: 0; font-size: 22px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .category-title .badge {
+    background: var(--diablillos); color: white;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  }
+  .category-title .meta-info {
+    margin-left: auto; color: var(--muted); font-size: 12px;
+  }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .card h3 {
+    margin: 0 0 12px; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted);
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .card h3 .cp-meta {
+    margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 500;
+    letter-spacing: 0.5px; text-transform: none;
+  }
+
+  table.timing { width: 100%; border-collapse: collapse; }
+  table.timing th {
+    text-align: left; padding: 8px 10px;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  table.timing th.r { text-align: right; }
+  table.timing td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  table.timing td.r { text-align: right; }
+  table.timing tr:last-child td { border-bottom: 0; }
+  table.timing tr.is-own td {
+    background: linear-gradient(90deg, rgba(230,57,70,0.12), rgba(230,57,70,0.02));
+  }
+  table.timing tr.is-own td:first-child { border-left: 3px solid var(--diablillos); }
+  table.timing .pos {
+    width: 36px; text-align: center; font-weight: 700;
+    color: var(--muted);
+  }
+  table.timing tr.is-own .pos { color: var(--diablillos); }
+  table.timing .pos.gold { color: var(--gold); }
+  table.timing .pos.silver { color: var(--silver); }
+  table.timing .pos.bronze { color: var(--bronze); }
+  table.timing .name { font-weight: 600; }
+  table.timing tr.is-own .name { color: var(--diablillos); }
+  table.timing .offset { color: var(--muted); font-size: 11px; }
+  table.timing .bruto { color: var(--muted); font-size: 12px; }
+  table.timing .neto { font-weight: 700; }
+  table.timing .diff { font-weight: 700; }
+  .diff.ahead { color: var(--ahead); }
+  .diff.behind { color: var(--behind); }
+  .diff.zero { color: var(--muted); }
+  .diff.own { color: var(--diablillos); }
+
+  .empty-cp {
+    padding: 20px; text-align: center; color: var(--muted);
+    font-size: 13px; font-style: italic;
+    background: var(--panel-2); border-radius: 8px;
+  }
+
+  .summary-strip {
+    margin-top: 14px; padding: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--diablillos);
+    border-radius: 8px;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px;
+    text-align: center; font-size: 13px;
+  }
+  .summary-strip .diablillos-name { color: var(--diablillos); font-weight: 800; }
+
+  .segment-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .segment-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .segment-card .seg-title {
+    font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.2px;
+    font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .segment-card .seg-arrow { color: var(--muted); }
+  .seg-row {
+    display: grid; grid-template-columns: 24px 1fr auto auto;
+    gap: 8px; align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+  .seg-row:last-child { border-bottom: 0; }
+  .seg-row.is-own { color: var(--diablillos); font-weight: 700; }
+  .seg-row .seg-pos { color: var(--muted); font-size: 11px; text-align: center; }
+  .seg-row.is-own .seg-pos { color: var(--diablillos); }
+  .seg-row .seg-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .evolution-chart { overflow-x: auto; padding: 10px 0; }
+  .evolution-table { width: 100%; min-width: 500px; border-collapse: collapse; }
+  .evolution-table th, .evolution-table td {
+    padding: 8px 10px; text-align: center;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .evolution-table th {
+    background: var(--panel-2);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); font-weight: 700;
+  }
+  .evolution-table th:first-child, .evolution-table td:first-child {
+    text-align: left; font-weight: 600;
+  }
+  .evolution-table tr.is-own td {
+    background: linear-gradient(90deg, rgba(230,57,70,0.12), rgba(230,57,70,0.02));
+  }
+  .evolution-table tr.is-own td:first-child {
+    color: var(--diablillos);
+    border-left: 3px solid var(--diablillos);
+  }
+  .evolution-table .pos-cell { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .evolution-table .pos-cell.gold { color: var(--gold); }
+  .evolution-table .pos-cell.silver { color: var(--silver); }
+  .evolution-table .pos-cell.bronze { color: var(--bronze); }
+
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 10px 12px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .toolbar .filename {
+    flex: 1; min-width: 200px;
+    font-family: ui-monospace, monospace; font-size: 13px;
+    color: var(--muted); padding: 6px 0;
+  }
+
+  .error-box {
+    padding: 14px; background: #2a0a0a; border: 1px solid #5a1a1a;
+    color: #fca5a5; border-radius: 8px; margin-top: 14px;
+    font-size: 13px;
+  }
+
+  footer.app-footer {
+    text-align: center; padding: 20px; color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border); margin-top: 40px;
+  }
+  footer.app-footer a { color: var(--accent); text-decoration: none; }
+
+  @media print {
+    body { background: white; color: #111; }
+    .upload-card, .toolbar, .race-selector { display: none; }
+    .card, .meta-card, .segment-card, .summary-strip, table.timing tr.is-own td, .evolution-table tr.is-own td {
+      background: white !important; color: #111 !important; border-color: #ccc !important;
+    }
+    .category-title { border-bottom-color: #e63946 !important; }
+  }
+
+  @media (max-width: 600px) {
+    table.timing .bruto { display: none; }
+    main { padding: 12px; }
+    header.app-header h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>📊 <span class="accent">DIABLILLOS DE RIVAS</span></h1>
+  <div class="subtitle">Copa del Rey de Triatlón · Águilas 2026 · Tiempos y análisis</div>
+  <div class="ctx">
+    Contrarreloj por equipos disputada en Águilas (Murcia). Cada equipo sale separado por <b>1 minuto</b> y los tiempos mostrados son los <b>netos</b> (descontando el minuto de salida) para que la comparación sea justa. El equipo destacado en rojo es <b>Diablillos de Rivas</b>.
+  </div>
+</header>
+
+<main>
+
+  <!-- RACE SELECTOR -->
+  <div class="race-selector" id="raceSelector"></div>
+
+  <!-- UPLOAD ZONE -->
+  <div class="upload-card" id="uploadCard">
+    <h3>📂 ¿Tienes otro JSON exportado?</h3>
+    <p>Arrástralo aquí o súbelo para añadirlo a la vista (no se guarda en el servidor — solo se procesa en tu navegador)</p>
+    <div class="upload-actions">
+      <button class="btn-primary" onclick="document.getElementById('fileInput').click()">Seleccionar archivo</button>
+      <button class="btn-secondary" onclick="togglePaste()">Pegar JSON</button>
+    </div>
+    <input type="file" id="fileInput" style="display:none;" accept=".json,application/json">
+    <div id="pasteWrap" style="display:none; margin-top:10px;">
+      <textarea id="pasteArea" placeholder="Pega aquí el contenido del JSON..."></textarea>
+      <button class="btn-primary" style="margin-top:8px;" onclick="loadFromPaste()">Procesar</button>
+    </div>
+    <div id="errorBox"></div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar" id="toolbar" style="display:none;">
+    <span class="filename" id="filenameDisplay"></span>
+    <button class="btn-secondary" onclick="window.print()">🖨 Imprimir / PDF</button>
+  </div>
+
+  <!-- REPORT -->
+  <div id="report"></div>
+
+</main>
+
+<footer class="app-footer">
+  Diablillos de Rivas · CT Diablillos · <a href="https://figueron.site">figueron.site</a>
+</footer>
+
+<script>
+// ============================================================
+// CARRERAS PRECARGADAS (embebidas)
+// ============================================================
+const EMBEDDED_RACES = {"talentoFem":{"category":"F","M":{"teams":[{"id":"mmoyc019h","name":"Albacete","offset":8,"own":false},{"id":"mmoyc05o9","name":"Diablillos","offset":9,"own":true},{"id":"mmoyc0cy6","name":"Stadium","offset":10,"own":false},{"id":"mmoyc0hrj","name":"Villafranca","offset":11,"own":false},{"id":"mmoyc0lx7","name":"Delikia","offset":12,"own":false},{"id":"mmoyc0poc","name":"Fluvial","offset":13,"own":false},{"id":"mmoyc2ctc","name":"Vas","offset":0},{"id":"mmoyc2rx6","name":"Ontinyet","offset":4}],"checkpoints":[{"id":"cp_gvmoaey","name":"Natac","stamps":{}},{"id":"cp_kb9cgox","name":"Bici","stamps":{}},{"id":"cp_2c16wuq","name":"inicio carrera","stamps":{}},{"id":"cp_gcy3b4c","name":"Fin carrera","stamps":{}}],"activeCp":3,"t0":null},"F":{"teams":[{"id":"fmoybwcf6","name":"Villafranca","offset":0,"own":false},{"id":"fmoybwgxk","name":"Ecosport","offset":1,"own":false},{"id":"fmoybws7s","name":"Vas","offset":2,"own":false},{"id":"fmoybxu9x","name":"Saltoki","offset":3,"own":false},{"id":"fmoyby0ns","name":"Betera","offset":4,"own":false},{"id":"fmoyby8zr","name":"Diablillos","offset":5,"own":true},{"id":"fmoybycwl","name":"Montilla","offset":6,"own":false},{"id":"fmoybyjk8","name":"Albacete","offset":7},{"id":"fmoybyq1f","name":"Stadium","offset":8},{"id":"fmoybyu0z","name":"Fluvial","offset":9},{"id":"fmoybyytq","name":"Narón","offset":10},{"id":"fmoybz3ay","name":"Delikia","offset":11}],"checkpoints":[{"id":"cp_8954vix","name":"Natac","stamps":{"fmoybwcf6":364.413,"fmoybwgxk":364.814,"fmoybws7s":414.956,"fmoybxu9x":479.942,"fmoyby0ns":519.602,"fmoyby8zr":584.896,"fmoybycwl":639.423,"fmoybyjk8":726.261,"fmoybyq1f":777.808,"fmoybyu0z":804.301,"fmoybyytq":875.571,"fmoybz3ay":923.164}},{"id":"cp_y1eeb9u","name":"bici","stamps":{"fmoybwgxk":1170.327,"fmoybws7s":1217.429,"fmoybxu9x":1295.881,"fmoyby0ns":1322.333,"fmoyby8zr":1353.205,"fmoybycwl":1460.942,"fmoybyu0z":1581.735,"fmoybyjk8":1602.184,"fmoybyq1f":1604.633,"fmoybyytq":1653.387,"fmoybz3ay":1713.744}},{"id":"cp_ojmhk4i","name":"inicio Carrera","stamps":{}},{"id":"cp_92gcomu","name":"fin Carrera","stamps":{"fmoybwgxk":1705.054,"fmoyby0ns":1802.825,"fmoyby8zr":1857.919,"fmoybycwl":1969.506,"fmoybyu0z":2064.685,"fmoybyq1f":2067.35,"fmoybyjk8":2102.937,"fmoybyytq":2104.945,"fmoybz3ay":2174.055}}],"activeCp":3,"t0":1778331189838}},"talentoMasc":{"category":"M","M":{"teams":[{"id":"mmoyc019h","name":"Albacete","offset":8,"own":false},{"id":"mmoyc05o9","name":"Diablillos","offset":9,"own":true},{"id":"mmoyc0cy6","name":"Stadium","offset":10,"own":false},{"id":"mmoyc0hrj","name":"Villafranca","offset":11,"own":false},{"id":"mmoyc0lx7","name":"Delikia","offset":12,"own":false},{"id":"mmoyc0poc","name":"Fluvial","offset":13,"own":false},{"id":"mmoyc2ctc","name":"Vas","offset":0},{"id":"mmoyc2rx6","name":"Ontinyet","offset":4}],"checkpoints":[{"id":"cp_gvmoaey","name":"Natac","stamps":{"mmoyc2ctc":249.191,"mmoyc2rx6":556.913,"mmoyc019h":800.646,"mmoyc05o9":844.087,"mmoyc0cy6":922.751,"mmoyc0hrj":960.158,"mmoyc0lx7":1021.259,"mmoyc0poc":1093.501}},{"id":"cp_kb9cgox","name":"Bici","stamps":{}},{"id":"cp_2c16wuq","name":"inicio carrera","stamps":{"mmoyc2rx6":1375.587,"mmoyc019h":1647.538,"mmoyc05o9":1648.413,"mmoyc0cy6":1714.255,"mmoyc0hrj":1753.083,"mmoyc0lx7":1831.991,"mmoyc0poc":1912.696}},{"id":"cp_gcy3b4c","name":"Fin carrera","stamps":{"mmoyc2ctc":1317.337,"mmoyc2rx6":1656.388,"mmoyc05o9":1918.141,"mmoyc019h":1920.645,"mmoyc0cy6":1975.795,"mmoyc0hrj":2008.298,"mmoyc0lx7":2083.236,"mmoyc0poc":2173.023}}],"activeCp":3,"t0":1778336169702},"F":{"teams":[{"id":"fmoybwcf6","name":"Villafranca","offset":0,"own":false},{"id":"fmoybwgxk","name":"Ecosport","offset":1,"own":false},{"id":"fmoybws7s","name":"Vas","offset":2,"own":false},{"id":"fmoybxu9x","name":"Saltoki","offset":3,"own":false},{"id":"fmoyby0ns","name":"Betera","offset":4,"own":false},{"id":"fmoyby8zr","name":"Diablillos","offset":5,"own":true},{"id":"fmoybycwl","name":"Montilla","offset":6,"own":false},{"id":"fmoybyjk8","name":"Albacete","offset":7},{"id":"fmoybyq1f","name":"Stadium","offset":8},{"id":"fmoybyu0z","name":"Fluvial","offset":9},{"id":"fmoybyytq","name":"Narón","offset":10},{"id":"fmoybz3ay","name":"Delikia","offset":11}],"checkpoints":[{"id":"cp_8954vix","name":"Natac","stamps":{}},{"id":"cp_y1eeb9u","name":"bici","stamps":{}},{"id":"cp_ojmhk4i","name":"inicio Carrera","stamps":{}},{"id":"cp_92gcomu","name":"fin Carrera","stamps":{}}],"activeCp":1,"t0":null}},"eliteFem":{"category":"F","M":{"teams":[{"id":"m01","name":"DELIKIA","offset":0},{"id":"m02","name":"NARON","offset":1},{"id":"m03","name":"KATOA","offset":2},{"id":"m04","name":"STADIUM","offset":3},{"id":"m05","name":"SALTOKI","offset":4},{"id":"m06","name":"ARCADE","offset":5},{"id":"m07","name":"SORIANO","offset":6},{"id":"m08","name":"ALBACETE","offset":7},{"id":"m09","name":"BÉTERA","offset":8},{"id":"m10","name":"DIABLILLOS","offset":9,"own":true},{"id":"m11","name":"FLUVIAL","offset":10},{"id":"m12","name":"PEÑOTA","offset":11}],"checkpoints":[{"id":"cp_ho9qr4n","name":"natación","stamps":{}},{"id":"cp_oh16mwd","name":"1a Bici","stamps":{}},{"id":"cp_w0k26av","name":"2a Bici","stamps":{}},{"id":"cp_gojz68e","name":"3a Bici","stamps":{}},{"id":"cp_p9xr21j","name":"T2 Carrera","stamps":{}},{"id":"cp_xl0j0ix","name":"1a Carrera","stamps":{}},{"id":"cp_u3gq1xb","name":"2a carrera","stamps":{}}],"activeCp":0,"t0":null},"F":{"teams":[{"id":"f01","name":"DELIKIA","offset":0},{"id":"f02","name":"STADIUM","offset":4},{"id":"f03","name":"ALBACETE","offset":5},{"id":"f04","name":"KATOA","offset":6},{"id":"f05","name":"SORIANO","offset":7},{"id":"f06","name":"DIABLILLOS","offset":8,"own":true},{"id":"f07","name":"BÉTERA","offset":9},{"id":"f08","name":"FLUVIAL","offset":10},{"id":"f09","name":"NARON","offset":11}],"checkpoints":[{"id":"cp_9tyf8xg","name":"Natac","stamps":{"f01":659.909,"f02":957.898,"f03":1013.051,"f04":1037.294,"f05":1127.838,"f06":1210.221,"f07":1215.419,"f08":1291.739,"f09":1314.101}},{"id":"cp_83b2vfc","name":"1a bici","stamps":{"f02":1630.903,"f04":1707.89,"f03":1713.691,"f05":1815.449,"f06":1895.323,"f07":1896.284,"f09":1974.005,"f08":1978.547}},{"id":"cp_nj69hqm","name":"2a bici","stamps":{"f01":1961.192,"f02":2256.64,"f04":2349.453,"f03":2350.215,"f05":2438.407,"f07":2537.819,"f06":2540.942,"f08":2621.258}},{"id":"cp_7qsevca","name":"3a bici","stamps":{"f01":2598.153,"f02":2947.396,"f04":3037.359,"f03":3044.809,"f05":3105.139,"f06":3229.145,"f07":3235.185,"f09":3289.045,"f08":3352.599}},{"id":"cp_1cbdpvx","name":"inicio Carrera","stamps":{}},{"id":"cp_dgdbhex","name":"1a Carrera","stamps":{"f02":3570.74,"f04":3611.837,"f03":3644.798,"f05":3695.338,"f07":3813.737,"f06":3815.522,"f08":3944.024}},{"id":"cp_oa89v7a","name":"2a carrera","stamps":{"f01":3714.367,"f04":4122.402,"f02":4127.054,"f03":4174.392,"f05":4221.599,"f07":4336.397,"f06":4350.365,"f09":4394.479,"f08":4453.207}}],"activeCp":6,"t0":1778341022548}},"eliteMasc":{"category":"M","M":{"teams":[{"id":"m01","name":"DELIKIA","offset":0},{"id":"m02","name":"NARON","offset":1},{"id":"m03","name":"KATOA","offset":2},{"id":"m04","name":"STADIUM","offset":3},{"id":"m05","name":"SALTOKI","offset":4},{"id":"m06","name":"ARCADE","offset":5},{"id":"m07","name":"SORIANO","offset":6},{"id":"m08","name":"ALBACETE","offset":7},{"id":"m09","name":"BÉTERA","offset":8},{"id":"m10","name":"DIABLILLOS","offset":9,"own":true},{"id":"m11","name":"FLUVIAL","offset":10},{"id":"m12","name":"PEÑOTA","offset":11}],"checkpoints":[{"id":"cp_ho9qr4n","name":"natación","stamps":{"m01":664.092,"m04":881.743,"m05":898.363,"m06":958.95,"m07":1042.568,"m08":1098.785,"m09":1116.683,"m10":1203.322,"m11":1265.482,"m12":1352.745}},{"id":"cp_oh16mwd","name":"1a Bici","stamps":{"m05":1585.001,"m07":1705.761,"m09":1789.975,"m08":1798.593,"m10":1861.984,"m11":1947.339,"m12":2027.352}},{"id":"cp_w0k26av","name":"2a Bici","stamps":{"m01":1786.227,"m03":2007.822,"m04":2034.204,"m05":2066.98,"m06":2122.855,"m07":2179.145,"m09":2258.349,"m08":2266.783,"m10":2335.816,"m11":2396.353,"m12":2482.465}},{"id":"cp_gojz68e","name":"3a Bici","stamps":{"m02":2569.924,"m05":2651.861}},{"id":"cp_p9xr21j","name":"T2 Carrera","stamps":{"m05":2817.764,"m06":2875.403,"m07":2904.985,"m09":2984.466,"m08":3006.518,"m10":3085.834,"m11":3106.149,"m12":3199.413}},{"id":"cp_xl0j0ix","name":"1a Carrera","stamps":{"m01":2881.003,"m05":3193.101,"m06":3248.889,"m07":3265.413,"m09":3345.031,"m08":3382.988,"m10":3432.637,"m11":3462.011,"m12":3545.187}},{"id":"cp_u3gq1xb","name":"2a carrera","stamps":{"m01":3295.418,"m04":3579.32,"m02":3581.244,"m05":3617.137,"m06":3661.392,"m07":3664.422,"m09":3750.95,"m08":3809.397,"m10":3841.784,"m11":3870.24,"m12":3946.773}}],"activeCp":6,"t0":1778349660439},"F":{"teams":[{"id":"f01","name":"DELIKIA","offset":0},{"id":"f02","name":"STADIUM","offset":4},{"id":"f03","name":"ALBACETE","offset":5},{"id":"f04","name":"KATOA","offset":6},{"id":"f05","name":"SORIANO","offset":7},{"id":"f06","name":"DIABLILLOS","offset":8,"own":true},{"id":"f07","name":"BÉTERA","offset":9},{"id":"f08","name":"FLUVIAL","offset":10},{"id":"f09","name":"NARON","offset":11}],"checkpoints":[{"id":"cp_9tyf8xg","name":"Natac","stamps":{}},{"id":"cp_83b2vfc","name":"1a bici","stamps":{}},{"id":"cp_nj69hqm","name":"2a bici","stamps":{}},{"id":"cp_7qsevca","name":"3a bici","stamps":{}},{"id":"cp_1cbdpvx","name":"inicio Carrera","stamps":{}},{"id":"cp_dgdbhex","name":"1a Carrera","stamps":{}},{"id":"cp_oa89v7a","name":"2a carrera","stamps":{}}],"activeCp":6,"t0":null}}};
+
+const RACE_META = {
+  'eliteMasc':   { title: 'Élite Masculino',     label: 'ÉLITE',   gender: 'M' },
+  'eliteFem':    { title: 'Élite Femenino',      label: 'ÉLITE',   gender: 'F' },
+  'talentoMasc': { title: 'Talento Masculino',   label: 'TALENTO', gender: 'M' },
+  'talentoFem':  { title: 'Talento Femenino',    label: 'TALENTO', gender: 'F' },
+};
+const RACE_ORDER = ['eliteMasc', 'eliteFem', 'talentoMasc', 'talentoFem'];
+
+let uploadedRaces = {}; // {key: {data, filename}}
+let currentRaceKey = null;
+
+// ============================================================
+// HELPERS
+// ============================================================
+function secToTime(sec) {
+  if (sec === null || sec === undefined || isNaN(sec)) return '—';
+  const sign = sec < 0 ? '-' : '';
+  sec = Math.abs(sec);
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = Math.floor(sec%60);
+  if (h > 0) return sign + h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  return sign + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function diffFormat(sec) {
+  if (sec === null || sec === undefined || isNaN(sec)) return '—';
+  if (Math.abs(sec) < 1) return '±0';
+  const sign = sec > 0 ? '+' : '-';
+  const abs = Math.abs(sec);
+  const m = Math.floor(abs/60);
+  const s = Math.floor(abs%60);
+  if (Math.floor(abs/3600) > 0) {
+    return sign + Math.floor(abs/3600) + ':' + String(m%60).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  return sign + m + ':' + String(s).padStart(2,'0');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"\']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"\'":'&#39;'}[c]));
+}
+
+function posClass(pos) {
+  if (pos === 1) return 'gold';
+  if (pos === 2) return 'silver';
+  if (pos === 3) return 'bronze';
+  return '';
+}
+
+function countStamps(block) {
+  if (!block || !block.checkpoints) return 0;
+  return block.checkpoints.reduce((acc, cp) => acc + Object.keys(cp.stamps || {}).length, 0);
+}
+
+// ============================================================
+// RACE SELECTOR
+// ============================================================
+function renderRaceSelector() {
+  const sel = document.getElementById('raceSelector');
+  sel.innerHTML = '';
+
+  const allKeys = [...RACE_ORDER, ...Object.keys(uploadedRaces)];
+
+  for (const key of allKeys) {
+    const isEmbedded = key in EMBEDDED_RACES;
+    const data = isEmbedded ? EMBEDDED_RACES[key] : uploadedRaces[key].data;
+    const meta = isEmbedded
+      ? RACE_META[key]
+      : { title: uploadedRaces[key].filename, label: 'IMPORTADO', gender: data.category };
+
+    const block = data[meta.gender] || data[data.category];
+    const stampCount = countStamps(block);
+    const cpsWithData = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0).length;
+
+    const btn = document.createElement('button');
+    btn.className = 'race-btn' + (currentRaceKey === key ? ' active' : '');
+    btn.onclick = () => { currentRaceKey = key; renderRaceSelector(); renderCurrentRace(); window.scrollTo({top: 0, behavior: 'smooth'}); };
+    btn.innerHTML =
+      '<div class="race-label">' + escapeHtml(meta.label) + '</div>' +
+      '<div class="race-title">' + escapeHtml(meta.title) + '</div>' +
+      '<div class="race-info">' + stampCount + ' marcas · ' + cpsWithData + ' puntos con datos</div>';
+    sel.appendChild(btn);
+  }
+}
+
+function renderCurrentRace() {
+  if (!currentRaceKey) {
+    document.getElementById('toolbar').style.display = 'none';
+    document.getElementById('report').innerHTML = '<div class="empty-cp">Selecciona una carrera arriba para ver los tiempos</div>';
+    return;
+  }
+  const isEmbedded = currentRaceKey in EMBEDDED_RACES;
+  const data = isEmbedded ? EMBEDDED_RACES[currentRaceKey] : uploadedRaces[currentRaceKey].data;
+  const filename = isEmbedded ? RACE_META[currentRaceKey].title : uploadedRaces[currentRaceKey].filename;
+  renderReport(data, filename);
+}
+
+// ============================================================
+// UPLOAD
+// ============================================================
+const uploadCard = document.getElementById('uploadCard');
+const fileInput = document.getElementById('fileInput');
+const errorBox = document.getElementById('errorBox');
+
+['dragenter','dragover'].forEach(ev => {
+  uploadCard.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); uploadCard.classList.add('dragover'); });
+});
+['dragleave','drop'].forEach(ev => {
+  uploadCard.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); uploadCard.classList.remove('dragover'); });
+});
+uploadCard.addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0];
+  if (f) loadFile(f);
+});
+
+fileInput.addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) loadFile(f);
+});
+
+function togglePaste() {
+  const w = document.getElementById('pasteWrap');
+  w.style.display = w.style.display === 'none' ? 'block' : 'none';
+}
+
+function loadFromPaste() {
+  const text = document.getElementById('pasteArea').value.trim();
+  if (!text) { showError('Pega algo primero'); return; }
+  processJSON(text, 'pegado-' + Date.now());
+}
+
+function loadFile(file) {
+  errorBox.innerHTML = '';
+  const reader = new FileReader();
+  reader.onload = e => processJSON(e.target.result, file.name);
+  reader.onerror = () => showError('No se pudo leer el archivo');
+  reader.readAsText(file);
+}
+
+function showError(msg) {
+  errorBox.innerHTML = '<div class="error-box">❌ ' + escapeHtml(msg) + '</div>';
+}
+
+function processJSON(text, filename) {
+  let data;
+  try { data = JSON.parse(text); }
+  catch (err) { showError('JSON inválido: ' + err.message); return; }
+  if (!data || (!data.M && !data.F)) { showError('No parece un export de la app (faltan M/F)'); return; }
+
+  const key = 'upload_' + Date.now();
+  uploadedRaces[key] = { data, filename };
+  currentRaceKey = key;
+  errorBox.innerHTML = '';
+  fileInput.value = '';
+  document.getElementById('pasteArea').value = '';
+  document.getElementById('pasteWrap').style.display = 'none';
+  renderRaceSelector();
+  renderCurrentRace();
+  window.scrollTo({top: document.querySelector('.race-selector').offsetTop, behavior: 'smooth'});
+}
+
+// ============================================================
+// RENDER REPORT
+// ============================================================
+function renderReport(data, filename) {
+  document.getElementById('toolbar').style.display = 'flex';
+  document.getElementById('filenameDisplay').textContent = '📄 ' + filename;
+
+  const report = document.getElementById('report');
+  let html = '';
+
+  const totalStampsM = countStamps(data.M);
+  const totalStampsF = countStamps(data.F);
+  const t0M = data.M?.t0 ? new Date(data.M.t0) : null;
+  const t0F = data.F?.t0 ? new Date(data.F.t0) : null;
+
+  html += '<div class="report-meta">';
+  if (t0M) html += metaCard('Arranque MASC', t0M.toLocaleString('es-ES', {dateStyle: 'short', timeStyle: 'short'}), false);
+  if (t0F) html += metaCard('Arranque FEM',  t0F.toLocaleString('es-ES', {dateStyle: 'short', timeStyle: 'short'}), false);
+  if (totalStampsM > 0) html += metaCard('Cronos MASC', totalStampsM + ' marcas', false);
+  if (totalStampsF > 0) html += metaCard('Cronos FEM',  totalStampsF + ' marcas', false);
+  html += '</div>';
+
+  const order = data.category === 'F' ? ['F','M'] : ['M','F'];
+  for (const cat of order) {
+    const block = data[cat];
+    if (!block) continue;
+    if (!block.t0 && countStamps(block) === 0) continue;
+    html += renderCategory(block, cat === 'M' ? 'MASCULINO' : 'FEMENINO', cat === data.category);
+  }
+
+  report.innerHTML = html;
+}
+
+function metaCard(label, value, highlight) {
+  return '<div class="meta-card' + (highlight ? ' highlight' : '') + '">' +
+    '<div class="label">' + escapeHtml(label) + '</div>' +
+    '<div class="value">' + escapeHtml(value) + '</div></div>';
+}
+
+function renderCategory(block, labelText, isActive) {
+  const own = block.teams.find(t => t.own);
+  const cpsWithData = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0);
+  const totalStamps = countStamps(block);
+
+  let html = '<section class="category-section">';
+  html += '<div class="category-title">';
+  html += '<h2>' + labelText + '</h2>';
+  if (isActive) html += '<span class="badge">CATEGORÍA ACTIVA</span>';
+  html += '<span class="meta-info">' + block.teams.length + ' equipos · ' + cpsWithData.length + '/' + block.checkpoints.length + ' puntos con datos · ' + totalStamps + ' marcas</span>';
+  html += '</div>';
+
+  if (own) {
+    html += '<div class="meta-card highlight" style="margin-bottom:16px;">' +
+      '<div class="label">Equipo propio</div>' +
+      '<div class="value">⚡ ' + escapeHtml(own.name) + ' · sale +' + own.offset + 'min</div></div>';
+  }
+
+  if (totalStamps === 0) {
+    html += '<div class="empty-cp">No hay cronos tomados en esta categoría.</div></section>';
+    return html;
+  }
+
+  for (const cp of block.checkpoints) {
+    html += renderCheckpoint(cp, block, own);
+  }
+  html += renderSegments(block, own);
+  html += renderEvolution(block, own);
+  html += '</section>';
+  return html;
+}
+
+function renderCheckpoint(cp, block, own) {
+  const stamps = cp.stamps || {};
+  const teamsWithStamp = block.teams
+    .filter(t => stamps[t.id] !== undefined)
+    .map(t => {
+      const bruto = stamps[t.id];
+      const neto = bruto - t.offset * 60;
+      return { team: t, bruto, neto };
+    });
+
+  let html = '<div class="card">';
+  html += '<h3>📍 ' + escapeHtml(cp.name) + '<span class="cp-meta">' + teamsWithStamp.length + ' / ' + block.teams.length + ' equipos</span></h3>';
+
+  if (teamsWithStamp.length === 0) {
+    html += '<div class="empty-cp">Sin marcas en este punto</div></div>';
+    return html;
+  }
+
+  teamsWithStamp.sort((a, b) => a.neto - b.neto);
+  const ownRow = teamsWithStamp.find(r => r.team.own);
+  const ownNet = ownRow ? ownRow.neto : null;
+
+  html += '<table class="timing"><thead><tr>' +
+    '<th class="pos">#</th>' +
+    '<th>Equipo</th>' +
+    '<th class="r">Bruto</th>' +
+    '<th class="r">Neto</th>' +
+    '<th class="r">vs Diablillos</th>' +
+    '</tr></thead><tbody>';
+
+  teamsWithStamp.forEach((r, i) => {
+    const isOwn = !!r.team.own;
+    const pos = i + 1;
+    let diffHtml = '<span class="diff zero">—</span>';
+    if (isOwn) diffHtml = '<span class="diff own">★ referencia</span>';
+    else if (ownNet !== null) {
+      const d = r.neto - ownNet;
+      const cls = d > 0 ? 'ahead' : (d < 0 ? 'behind' : 'zero');
+      diffHtml = '<span class="diff ' + cls + '">' + diffFormat(d) + '</span>';
+    }
+    html += '<tr' + (isOwn ? ' class="is-own"' : '') + '>' +
+      '<td class="pos ' + posClass(pos) + '">' + pos + '</td>' +
+      '<td><span class="name">' + escapeHtml(r.team.name) + '</span> <span class="offset">+' + r.team.offset + 'min</span></td>' +
+      '<td class="r mono bruto">' + secToTime(r.bruto) + '</td>' +
+      '<td class="r mono neto">' + secToTime(r.neto) + '</td>' +
+      '<td class="r mono">' + diffHtml + '</td>' +
+      '</tr>';
+  });
+  html += '</tbody></table>';
+
+  if (ownRow) {
+    const ahead = teamsWithStamp.filter(r => !r.team.own && (r.neto - ownNet) > 0).length;
+    const behind = teamsWithStamp.filter(r => !r.team.own && (r.neto - ownNet) < 0).length;
+    const ownPos = teamsWithStamp.findIndex(r => r.team.own) + 1;
+    html += '<div class="summary-strip">' +
+      '<div><span class="diablillos-name">DIABLILLOS</span><br><small style="color:var(--muted);">posición</small> <b class="' + posClass(ownPos) + '" style="font-size:18px;">' + ownPos + 'º</b></div>' +
+      '<div>neto<br><b class="mono" style="font-size:18px;">' + secToTime(ownNet) + '</b></div>' +
+      '<div style="color:var(--ahead);">por delante de<br><b style="font-size:18px;">' + ahead + '</b></div>' +
+      '<div style="color:var(--behind);">por detrás de<br><b style="font-size:18px;">' + behind + '</b></div>' +
+      '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderSegments(block, own) {
+  const cps = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0);
+  if (cps.length < 2) return '';
+
+  let html = '<div class="card"><h3>⏱ Parciales entre puntos (segmentos)</h3><div class="segment-grid">';
+
+  for (let i = 1; i < cps.length; i++) {
+    const prev = cps[i-1], cur = cps[i];
+    const deltas = [];
+    for (const t of block.teams) {
+      const p = prev.stamps[t.id], c = cur.stamps[t.id];
+      if (p !== undefined && c !== undefined) deltas.push({ team: t, delta: c - p });
+    }
+    if (deltas.length === 0) continue;
+    deltas.sort((a,b) => a.delta - b.delta);
+    const ownDelta = deltas.find(d => d.team.own)?.delta;
+
+    html += '<div class="segment-card">';
+    html += '<div class="seg-title">' + escapeHtml(prev.name) + ' <span class="seg-arrow">→</span> ' + escapeHtml(cur.name) + ' <span style="color:var(--muted);font-weight:400;margin-left:auto;">(' + deltas.length + ')</span></div>';
+
+    deltas.forEach((d, idx) => {
+      const isOwn = !!d.team.own;
+      const pos = idx + 1;
+      let diffStr = '';
+      if (ownDelta !== undefined && !isOwn) {
+        const diff = d.delta - ownDelta;
+        const cls = diff > 0 ? 'ahead' : (diff < 0 ? 'behind' : 'zero');
+        diffStr = '<span class="diff ' + cls + '" style="font-size:11px;">' + diffFormat(diff) + '</span>';
+      } else if (isOwn) {
+        diffStr = '<span style="color:var(--diablillos);font-size:11px;">★</span>';
+      }
+      html += '<div class="seg-row' + (isOwn ? ' is-own' : '') + '">' +
+        '<span class="seg-pos">' + pos + '</span>' +
+        '<span>' + escapeHtml(d.team.name) + '</span>' +
+        '<span class="seg-time">' + secToTime(d.delta) + '</span>' +
+        '<span>' + diffStr + '</span>' +
+        '</div>';
+    });
+    html += '</div>';
+  }
+  html += '</div></div>';
+  return html;
+}
+
+function renderEvolution(block, own) {
+  const cps = block.checkpoints.filter(cp => Object.keys(cp.stamps || {}).length > 0);
+  if (cps.length < 2) return '';
+
+  const posMatrix = {};
+  block.teams.forEach(t => { posMatrix[t.id] = []; });
+
+  cps.forEach(cp => {
+    const ranking = block.teams
+      .filter(t => cp.stamps[t.id] !== undefined)
+      .map(t => ({ id: t.id, neto: cp.stamps[t.id] - t.offset * 60 }))
+      .sort((a,b) => a.neto - b.neto);
+    const posMap = {};
+    ranking.forEach((r, i) => posMap[r.id] = i + 1);
+    block.teams.forEach(t => posMatrix[t.id].push(posMap[t.id] || null));
+  });
+
+  const teamsOrdered = [...block.teams].sort((a,b) => {
+    const lastA = [...posMatrix[a.id]].reverse().find(p => p !== null);
+    const lastB = [...posMatrix[b.id]].reverse().find(p => p !== null);
+    if (lastA === undefined && lastB === undefined) return 0;
+    if (lastA === undefined) return 1;
+    if (lastB === undefined) return -1;
+    return lastA - lastB;
+  });
+
+  let html = '<div class="card"><h3>📈 Evolución de posiciones por punto</h3>';
+  html += '<div class="evolution-chart"><table class="evolution-table"><thead><tr><th>Equipo</th>';
+  cps.forEach(cp => { html += '<th>' + escapeHtml(cp.name) + '</th>'; });
+  html += '<th>Δ</th></tr></thead><tbody>';
+
+  teamsOrdered.forEach(t => {
+    const positions = posMatrix[t.id];
+    if (positions.every(p => p === null)) return;
+    const first = positions.find(p => p !== null);
+    const last = [...positions].reverse().find(p => p !== null);
+    const trend = (first !== undefined && last !== undefined) ? (first - last) : null;
+    html += '<tr' + (t.own ? ' class="is-own"' : '') + '><td>' + escapeHtml(t.name) + '</td>';
+    positions.forEach(p => {
+      if (p === null) html += '<td style="color:var(--muted);">—</td>';
+      else html += '<td class="pos-cell ' + posClass(p) + '">' + p + 'º</td>';
+    });
+    let trendStr = '—';
+    if (trend !== null && trend !== 0) {
+      const sign = trend > 0 ? '▲' : '▼';
+      const col = trend > 0 ? 'var(--ahead)' : 'var(--behind)';
+      trendStr = '<span style="color:' + col + ';font-weight:700;">' + sign + ' ' + Math.abs(trend) + '</span>';
+    } else if (trend === 0) trendStr = '<span style="color:var(--muted);">=</span>';
+    html += '<td>' + trendStr + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '<div style="margin-top:10px;font-size:11px;color:var(--muted);">Δ = cambio de posición entre el primer y el último punto con datos (▲ subir / ▼ bajar)</div>';
+  html += '</div>';
+  return html;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+// Empezar mostrando Élite Masculino por defecto (la más completa)
+currentRaceKey = 'eliteMasc';
+renderRaceSelector();
+renderCurrentRace();
+</script>
+
+</body>
+</html>
