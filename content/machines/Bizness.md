@@ -4,7 +4,7 @@ title: "Bizness"
 date: 2024-01-11T18:58:00
 categories: [easy]
 os: "linux"
-tags: [CVE 2023-51467]
+tags: [CVE-2023-51467]
 draft: false
 owner: "rev_figueron"
 permissions: "-rwxr-xr-x"

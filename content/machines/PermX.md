@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Permx"
+title: "PermX"
 date: 2024-07-15T18:58:00
 categories: [easy]
 os: "linux"
