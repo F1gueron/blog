@@ -13,8 +13,21 @@
 {{/* 3. Los unimos en una sola variable ($items) */}}
 {{ $items := union $challenges $machines }}
 
-{{/* 4. (Opcional) Nos aseguramos de ordenarlos por fecha descendente (lo nuevo arriba) */}}
-{{ $items := $items.ByDate.Reverse }}
+{{/* 4. Los ordenamos por fecha descendente (lo nuevo arriba) */}}
+{{ $items = $items.ByDate.Reverse }}
+
+{{/* 5. Deduplicamos por nombre de fichero: algunas writeups viven en dos */}}
+{{/* secciones a la vez (p.ej. rev/pwn comparten fichero) */}}
+{{ $seenNames := slice }}
+{{ $dedupedItems := slice }}
+{{ range $items }}
+    {{ $key := .File.BaseFileName }}
+    {{ if not (in $seenNames $key) }}
+        {{ $seenNames = $seenNames | append $key }}
+        {{ $dedupedItems = $dedupedItems | append . }}
+    {{ end }}
+{{ end }}
+{{ $items = $dedupedItems }}
 
 {{/* ====================================================================== */}}
 

@@ -57,7 +57,21 @@
     {{ else }}
         {{ $items = union .Sections .RegularPages }}
     {{ end }}
-    
+
+    {{/* Algunas writeups viven en dos secciones a la vez (p.ej. rev/pwn */}}
+    {{/* comparten fichero), así que deduplicamos por nombre de fichero */}}
+    {{/* para que no aparezcan repetidos en los listados agregados. */}}
+    {{ $seenNames := slice }}
+    {{ $dedupedItems := slice }}
+    {{ range $items }}
+        {{ $key := .File.BaseFileName }}
+        {{ if not (in $seenNames $key) }}
+            {{ $seenNames = $seenNames | append $key }}
+            {{ $dedupedItems = $dedupedItems | append . }}
+        {{ end }}
+    {{ end }}
+    {{ $items = $dedupedItems }}
+
     {{/* ================================================== */}}
 
     <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
