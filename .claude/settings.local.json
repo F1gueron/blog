@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(ls -la /c/Users/Figueron/Desktop/blog/content/machines/*.md)",
-      "Bash(./hugo.exe)"
+      "Bash(./hugo.exe)",
+      "Bash(./hugo.exe --logLevel debug)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(git rm *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(./hugo.exe --minify)",
+      "Bash(git restore *)"
     ]
   }
 }
