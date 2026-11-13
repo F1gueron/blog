@@ -171,6 +171,12 @@ html.js [data-reveal].is-done { clip-path: none; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 .prose th { color: var(--ink); }
+.prose .bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; height: 240px; margin: 2em 0 2.2em; padding: 0 0 4px; border-bottom: 1px solid var(--line-2); }
+.prose .bars div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; }
+.prose .bars span { display: block; width: 100%; max-width: 72px; min-height: 4px; border-radius: 6px 6px 0 0; background: var(--ink); order: 2; }
+.prose .bars div:nth-child(4) span { background: var(--dot); }
+.prose .bars b { order: 1; color: var(--ink); font-weight: 650; font-size: 15px; font-variant-numeric: tabular-nums; }
+.prose .bars i { order: 3; font-style: normal; color: var(--mute); font-size: 14px; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
 
 .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 72px; }

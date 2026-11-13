@@ -1,0 +1,89 @@
+---
+title: "From Zero to Researcher of the Month: My First Season of Bug Bounty"
+date: 2026-11-13T09:00:00
+draft: false
+description: "How I started bug bounty in July 2026 to pay for an Ironman, what the first months looked like, and why you should start too."
+tags: ["bug-bounty", "hackerone", "ai-agents", "career"]
+---
+
+# TL;DR
+
+> In July 2026 I started bug bounty on HackerOne for a very noble reason: I needed to pay for an Ironman (and a bike). Four months and 401 commits later I've been named Researcher of the Month by the DoD Cyber Crime Center, made the top 10 of new hackers worldwide on HackerOne and turned my notes into a multi-agent workflow that automates the whole process. This is how it went, without the parts that would let you copy it.
+
+# Why I started
+
+The honest answer is money. I'm training for an Ironman in summer 2027, and between the race, the bike and everything around it, triathlon is not a cheap hobby. A friend who already did bug bounty kept telling me I should try it, so in July I finally listened.
+
+I already had the basics from my pentesting job, CTFs and Hack The Box, but real programs are a different sport. In a CTF there is always a flag. In bug bounty there may be nothing to find, and when there is, someone else has often found it first.
+
+# Before the first report: train like it's a race
+
+I didn't want to start by throwing scanners at production websites, so training came first and never really stopped:
+
+- **PortSwigger's Web Security Academy, all of it.** By the end of July I had 271 of the 272 labs solved. The last one, a nasty request smuggling lab, fell on 19 August after a few more evenings.
+- **Juice Shop and WebGoat** in August, to practise the same ideas on deliberately broken apps.
+- **Reading disclosed reports.** HackerOne's public reports are the best free course there is: you see what real bugs look like, how good hunters write, and what programs actually pay for.
+
+One thing I did from day one turned out to be the most important decision of the whole season: **everything I learned went into a repository.** Every lab, every technique and every mistake became a note that my AI tooling could reuse. My first commit is from 30 July, and it's basically a backup of that notebook.
+
+# August: the first reports
+
+The first weeks were about choosing where to hunt and learning what a triager wants to read. One of my early commits sums up the best advice I can give anyone starting out: *pick programs by what you're good at, not by the biggest bounty table.* The famous programs with huge payouts are also the most crowded ones.
+
+My first reports went out in mid-August, and every single one taught me something about how to write the next one: lead with the impact, make the proof of concept impossible to misread, and never claim more than you can show.
+
+August also brought the surprise of the season. Part of my hunting was on vulnerability disclosure programmes, the ones that pay in recognition instead of money, and the DoD Cyber Crime Center (DC3) and its Defense Industrial Base Vulnerability Disclosure Program named me **Researcher of the Month for August 2026**. I genuinely didn't expect it, and it's the reason I'd tell anyone starting out not to dismiss VDPs.
+
+# September: from notes to agents
+
+By September the notebook had grown into something else. On 8 September I committed the workflow I'd been using informally: **several agents, each with its own skills, working together on a target.** A few principles shaped it, and I don't mind sharing those:
+
+- **The context that finds a bug is the worst one to judge it.** So something other than the hunter reviews every finding and tries to kill it before a real triager does.
+- **Rules should be barriers, not reminders.** Staying in scope and following each programme's policy isn't left to good intentions. The workflow physically can't send a request where it shouldn't.
+- **With dozens of programmes, choosing is the job.** Deciding where to spend the next hour matters more than any single technique.
+
+That's as far as I'll go on how it works. The rest is the part that took months, and it's staying private.
+
+Mid-September, my first report was triaged, resolved and paid on HackerOne. It wasn't a huge amount, but the feeling of a first bounty is something else.
+
+# October: version 1.0
+
+On 1 October I tagged version 1.0 of the workflow. My definition of 1.0 wasn't "finished". It was that **everything the system claims about itself is checked by a test that fails if it stops being true**. If you've ever trusted a tool that quietly lied to you, you'll understand why that matters.
+
+October was also the busiest month by far, and in the middle of it HackerOne put me in the **top 10 new hackers worldwide**, ranked by the reputation gained in the 90 days after a first valid report. Which also meant I officially stopped being a newbie.
+
+The commits tell the story better than I can:
+
+<div class="bars" role="img" aria-label="Commits per month: July 6, August 37, September 133, October 218, November 7 so far">
+  <div><span style="height: 3%"></span><b>6</b><i>Jul</i></div>
+  <div><span style="height: 17%"></span><b>37</b><i>Aug</i></div>
+  <div><span style="height: 61%"></span><b>133</b><i>Sep</i></div>
+  <div><span style="height: 100%"></span><b>218</b><i>Oct</i></div>
+  <div><span style="height: 3%"></span><b>7</b><i>Nov</i></div>
+</div>
+
+November has only just started.
+
+# Where it is now
+
+Today the workflow automates the whole bug bounty process, end to end, and I spend my time on what it can't do yet and on making it better. It's the reason this blog now has a BC and an AC: everything in the archive was done by hand, before Claude, and this post is the first one written from the other side.
+
+If you're interviewing me and want to see it working, ask. I'm happy to show it.
+
+# If you're thinking about starting
+
+Do it. Seriously. A few things I wish someone had told me in July:
+
+- **Train first, then hunt.** The Web Security Academy is free and it's the best preparation there is.
+- **Read disclosed reports every week.** Ten minutes a day is enough.
+- **Pick programmes you understand**, not the ones with the biggest numbers.
+- **Write everything down.** Your notes are your real tooling, with or without AI.
+- **Expect duplicates and keep going.** Most reports won't pay, and that's normal. The ones that do make up for it.
+- **Respect the scope, always.** The rules aren't the obstacle, they're what makes this legal.
+- **Don't skip VDPs.** No money, but they can open doors you didn't know existed.
+
+Four months ago I was still doing labs. Now my agents hunt while I'm out on the bike. The best time to start was July. The second best is today.
+
+# Wrap Up
+
+Bug bounty started as a way to pay for a race and turned into the most interesting project I've worked on. If you start after reading this, tell me. I'd love to hear how your first report goes.
