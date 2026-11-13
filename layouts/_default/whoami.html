@@ -1,0 +1,73 @@
+{{ define "main" }}
+<main class="page">
+  <section class="id">
+    <div>
+      <p class="kicker id__role">{{ .Params.role }}</p>
+      <h1 class="ptitle">{{ .Params.name }}</h1>
+      <div class="plead">{{ .Content }}</div>
+      <div class="btns">
+        <a class="btn btn--solid" href="{{ .Site.Params.linkedin }}">LinkedIn</a>
+        <a class="btn btn--line" href="{{ .Site.Params.github }}">GitHub</a>
+        {{ with .Params.email }}<a class="btn btn--line" href="mailto:{{ . }}">Email</a>{{ end }}
+      </div>
+    </div>
+    <figure class="id__photo" style="margin: 0"><img src="{{ .Params.photo }}" alt="{{ .Params.handle }}'s avatar"></figure>
+  </section>
+
+  <section class="blk" aria-labelledby="h-now">
+    <h2 id="h-now">Now</h2>
+    <p>Learning AI properly and putting it to work: my bug bounty hunting is fully automated by a private workflow of specialised agents and skills. If you're interviewing me and want to see it, ask and I'll demo it. Everything before that is in the <a href="/archive/" style="text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px">Archive BC</a>.</p>
+  </section>
+
+  <section class="blk" aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <ol class="tl">
+      {{ range .Params.experience }}
+      <li>
+        <time>{{ .when }}</time>
+        <div>
+          <h3>{{ .title }}</h3>
+          <span class="org">{{ .org }}</span>
+          {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  <section class="blk" aria-labelledby="h-hl">
+    <h2 id="h-hl">Highlights</h2>
+    <div class="stats">
+      {{ range .Params.highlights }}
+      <div class="stat"><b>{{ .big }}</b><span>{{ if .link }}<a href="{{ .link }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}</span></div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="h-edu">
+    <h2 id="h-edu">Education</h2>
+    <ol class="tl">
+      {{ range .Params.education }}
+      <li>
+        <time>{{ .when }}</time>
+        <div>
+          <h3>{{ .title }}</h3>
+          <span class="org">{{ .org }}</span>
+          {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  <section class="blk" aria-labelledby="h-next">
+    <h2 id="h-next">Next</h2>
+    <ul class="chips">{{ range .Params.next }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+
+  <section class="blk" aria-labelledby="h-off">
+    <h2 id="h-off">Off the keyboard</h2>
+    <p>Triathlete. I got into university through the high-performance athlete programme, I run the socials for my club, Diablillos de Rivas, and I'm training for an Ironman. Bug bounty started as a way to pay for the bike.</p>
+  </section>
+</main>
+{{ end }}

@@ -1,0 +1,5 @@
+{{- if eq .Section "machines" -}}Machine
+{{- else if eq .Section "challenges" -}}Challenge · {{ path.Base .File.Dir }}
+{{- else if eq .Section "posts" -}}Research
+{{- else -}}{{ .Section | humanize }}
+{{- end -}}

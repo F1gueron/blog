@@ -1,42 +1,9 @@
-<footer class="mt-auto border-t border-border-subtle py-3 px-6 bg-background-dark text-[10px] text-text-dim flex justify-between items-center">
-    <div class="flex gap-4">
-        <span id="uptime">UPTIME: 0a 0m 0d 0h 0m 0s</span>
-
-        <script>
-        const startDate = new Date('2003-06-03T00:00:00Z');
-
-        function updateUptime() {
-            const now = new Date();
-            
-            // Calcular años
-            let years = now.getFullYear() - startDate.getFullYear();
-            let months = now.getMonth() - startDate.getMonth();
-            let days = now.getDate() - startDate.getDate();
-            let hours = now.getHours() - startDate.getHours();
-            let minutes = now.getMinutes() - startDate.getMinutes();
-            let seconds = now.getSeconds() - startDate.getSeconds();
-
-            // Ajustes si hay negativos
-            if (seconds < 0) { seconds += 60; minutes--; }
-            if (minutes < 0) { minutes += 60; hours--; }
-            if (hours < 0) { hours += 24; days--; }
-            if (days < 0) { 
-            const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-            days += prevMonth; 
-            months--;
-            }
-            if (months < 0) { months += 12; years--; }
-
-            document.getElementById('uptime').textContent =
-            `UPTIME: ${years}a ${months}m ${days}d ${hours}h ${minutes}m ${seconds}s`;
-        }
-
-        updateUptime();
-        setInterval(updateUptime, 1000);
-        </script>
-    </div>
-    <div class="flex items-center gap-1">
-        <span class="size-2 bg-primary rounded-full animate-pulse"></span>
-        <span>SYSTEM_NOMINAL</span>
-    </div>
+<footer class="foot">
+  <span>figueron.site · made by hand, mostly</span>
+  <nav aria-label="Elsewhere">
+    <a href="{{ .Site.Params.github }}">GitHub</a>
+    <a href="{{ .Site.Params.htb }}">Hack The Box</a>
+    <a href="{{ .Site.Params.pwncollege }}">pwn.college</a>
+    <a href="{{ .Site.Params.linkedin }}">LinkedIn</a>
+  </nav>
 </footer>

@@ -1,18 +1,29 @@
 {{ define "main" }}
-<div class="flex flex-col gap-6">
-
-    <header class="border-b border-border-subtle pb-6 mb-6">
-        <h1 class="text-3xl font-bold text-white mb-2 font-mono">{{ .Title }}</h1>
-        <div class="flex gap-4 text-xs text-text-dim font-mono">
-            <span>{{ .Date.Format "2006-01-02" }}</span>
-            <span>Author: {{ .Params.owner | default "root" }}</span>
-            <span>Size: {{ .Params.filesize | default "4KB" }}</span>
-        </div>
+<main class="page">
+  <article>
+    <header class="ahead">
+      <p class="kicker">{{ partial "kind.html" . }}{{ if partial "is-bc.html" . }} · <span class="bc" title="Before Claude: made by hand">BC</span>{{ end }}</p>
+      <h1 class="atitle">{{ .Title }}</h1>
+      <div class="ameta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        <span>{{ .ReadingTime }} min read</span>
+        {{ with .GetTerms "tags" }}<span class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}</span>{{ end }}
+      </div>
     </header>
 
-    <article class="prose prose-invert prose-green max-w-none">
-        {{ .Content }}
-    </article>
+    <div class="doc">
+      <div class="prose">{{ .Content }}</div>
+      {{ if and (eq .Section "posts") (gt (len .TableOfContents) 80) }}
+      <aside class="toc" aria-label="Contents"><p>Contents</p>{{ .TableOfContents }}</aside>
+      {{ end }}
+    </div>
 
-</div>
+    {{ if or .PrevInSection .NextInSection }}
+    <nav class="pager" aria-label="More in {{ .Section }}">
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>← Newer</span><strong>{{ .Title }}</strong></a>{{ end }}
+      {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span>Older →</span><strong>{{ .Title }}</strong></a>{{ end }}
+    </nav>
+    {{ end }}
+  </article>
+</main>
 {{ end }}

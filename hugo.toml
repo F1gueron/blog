@@ -1,14 +1,27 @@
 baseURL = "https://figueron.site/"
 locale = 'en-us'
 title = 'figueron'
+# keep tags as written (e.g. CVE-2022-42092, ssl-pinning) instead of Title Casing them
+titleCaseStyle = 'none'
 
 [params]
   author = "figueron"
+  role = "Cybersecurity Assistant at Management Solutions · Bug bounty hunter"
+  description = "Write-ups, research notes and the occasional Ironman log by figueron, a cybersecurity engineer and bug bounty hunter from Madrid."
+  # Anything dated before this is "BC" (Before Claude): made by hand.
+  bcBefore = "2026-11-01"
+  github = "https://github.com/f1gueron"
+  linkedin = "https://www.linkedin.com/in/jorge-figueras-m%C3%A1rquez/"
+  htb = "https://app.hackthebox.com/users/1221530"
+  pwncollege = "https://pwn.college/hacker/49689"
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+  [markup.highlight]
+    style = "github-dark"
 
   [markup.tableOfContents]
     startLevel = 1

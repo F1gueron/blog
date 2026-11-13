@@ -1,3 +1,3 @@
 ---
-title: "Linux Logs"
+title: "Linux"
 ---

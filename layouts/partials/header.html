@@ -1,27 +1,4 @@
-<header class="border-b border-solid border-border-subtle bg-background-dark px-6 py-3 sticky top-0 z-50">
-    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-8">
-            <a href="/" class="flex items-center gap-3 text-white group">
-                <div class="size-6 flex items-center justify-center text-primary group-hover:animate-pulse">
-                    <span class="material-symbols-outlined">terminal</span>
-                </div>
-                <h2 class="text-lg font-bold leading-tight tracking-tight uppercase">{{ .Site.Title }}:~/</h2>
-            </a>
-
-            <nav class="hidden md:flex items-center gap-6">
-
-                <a href="/whoami/" class="hover:text-primary transition-colors {{ if eq .RelPermalink "/whoami/" }}text-primary{{ else }}text-text-muted{{ end }}">/whoami</a>
-
-                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/challenges/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}" 
-                   href="/challenges/">/challenges</a>
-
-                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/machines/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}"
-                   href="/machines/">/machines</a>
-
-                <a class="text-sm font-medium transition-colors {{ if in .RelPermalink "/posts/" }}text-white border-b-2 border-white{{ else }}text-text-muted hover:text-white{{ end }}"
-                   href="/posts/">/posts</a>
-
-            </nav>
-        </div>
-    </div>
+<header class="bar">
+  <a class="bar__mark" href="/">figueron<span class="dot">.</span></a>
+  {{ partial "nav.html" . }}
 </header>

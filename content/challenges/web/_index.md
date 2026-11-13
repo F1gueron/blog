@@ -1,3 +1,3 @@
 ---
-title: "Web Logs"
+title: "Web"
 ---
