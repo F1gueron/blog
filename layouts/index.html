@@ -40,10 +40,16 @@
     {{ range $i, $p := first 5 $items }}{{ partial "row.html" (dict "p" $p "n" (add $i 1)) }}{{ end }}
   </ul>
 
-  <a class="card" href="/archive/" data-reveal>
-    <div><strong>Archive BC</strong><span>{{ len $bc }} write-ups and posts from before Claude. Made by hand.</span></div>
-    <i aria-hidden="true">→</i>
-  </a>
+  <div class="cards" data-reveal>
+    <a class="card" href="/projects/">
+      <div><strong>Projects</strong><span>Atlas, RaidNav and something still under wraps.</span></div>
+      <i aria-hidden="true">→</i>
+    </a>
+    <a class="card" href="/archive/">
+      <div><strong>Archive BC</strong><span>{{ len $bc }} write-ups and posts from before Claude. Made by hand.</span></div>
+      <i aria-hidden="true">→</i>
+    </a>
+  </div>
 </section>
 
 <div class="boot" aria-hidden="true"><div class="boot__ink"></div><span class="boot__word">figueron<span class="dot">.</span></span></div>

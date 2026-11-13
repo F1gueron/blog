@@ -1,0 +1,48 @@
+{{ define "main" }}
+<main class="page">
+  <header class="phead">
+    <p class="kicker">Built after hours</p>
+    <h1 class="ptitle">{{ .Title }}</h1>
+    <div class="plead">{{ .Content }}</div>
+  </header>
+
+  {{ range $i, $p := .Params.projects }}
+  <section class="proj" id="{{ $p.id }}">
+    <div class="proj__media">
+      {{ if $p.video }}
+      <video class="proj__video" src="{{ $p.video }}" {{ with $p.poster }}poster="{{ . }}" {{ end }}autoplay muted loop playsinline preload="metadata" aria-label="{{ $p.name }} demo"></video>
+      {{ else }}
+      <div class="proj__video proj__video--soon" aria-hidden="true">demo</div>
+      {{ end }}
+    </div>
+    <div class="proj__body">
+      <p class="kicker">{{ printf "%02d" (add $i 1) }}</p>
+      <h2 class="proj__name">{{ $p.name }}</h2>
+      <p class="proj__tag">{{ $p.tagline }}</p>
+      <div class="proj__what">{{ range $p.what }}<p>{{ . | markdownify }}</p>{{ end }}</div>
+      <p class="proj__verdict">{{ $p.verdict }}</p>
+      <ul class="chips proj__facts">{{ range $p.facts }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+  </section>
+  {{ end }}
+
+  <section class="proj proj--secret" id="classified" aria-labelledby="classified-name">
+    <div class="proj__media">
+      <div class="proj__video proj__video--secret" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="proj__body">
+      <p class="kicker">{{ printf "%02d" (add (len .Params.projects) 1) }}</p>
+      <h2 class="proj__name" id="classified-name">Classified</h2>
+      <p class="proj__tag">Something for people who watch elite triathlon on a Sunday morning.</p>
+      <div class="proj__what">
+        <p>Ten athletes. Two captains. <span class="redact">one budget</span> and a whole season of <span class="redact">Spanish championships</span>.</p>
+        <p>It's built, tested and waiting. It goes live with the 2027 season. Until then, that's all you get.</p>
+      </div>
+      <ul class="chips proj__facts"><li>Coming 2027</li></ul>
+    </div>
+  </section>
+</main>
+{{ end }}

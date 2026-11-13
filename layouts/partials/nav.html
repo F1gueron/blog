@@ -1,5 +1,6 @@
 <nav class="nav" aria-label="Main">
   <a href="/posts/"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>Writing</a>
+  <a href="/projects/"{{ if eq .RelPermalink "/projects/" }} aria-current="page"{{ end }}>Projects</a>
   <a href="/archive/"{{ if or (eq .RelPermalink "/archive/") (eq .Section "machines") (eq .Section "challenges") }} aria-current="page"{{ end }}>Archive BC</a>
   <a href="/whoami/"{{ if eq .RelPermalink "/whoami/" }} aria-current="page"{{ end }}>whoami</a>
 </nav>
