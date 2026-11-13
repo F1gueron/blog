@@ -20,7 +20,7 @@ experience:
     points:
       - "Named Researcher of the Month for August 2026 by the DoD Cyber Crime Center (DC3) and its Defense Industrial Base Vulnerability Disclosure Program (DIB-VDP)."
       - "Top 10 worldwide among new hackers on HackerOne, ranked by reputation gained in the 90 days after a first valid report."
-      - "The whole process is automated with a private multi-agent workflow I built. Happy to demo it in an interview."
+      - "The whole process is automated with a private multi-agent workflow I built."
   - when: "Mar 2026 – Sep 2026"
     title: "Pentester"
     org: "NTT DATA Europe & Latam"
