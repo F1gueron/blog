@@ -7,6 +7,7 @@
       <div class="plead">{{ .Content }}</div>
       <div class="btns">
         <a class="btn btn--solid" href="{{ .Site.Params.linkedin }}">LinkedIn</a>
+        <a class="btn btn--line" href="{{ .Site.Params.hackerone }}">HackerOne</a>
         <a class="btn btn--line" href="{{ .Site.Params.github }}">GitHub</a>
         {{ with .Params.email }}<a class="btn btn--line" href="mailto:{{ . }}">Email</a>{{ end }}
       </div>

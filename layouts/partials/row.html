@@ -1,7 +1,12 @@
-{{/* ctx: dict "p" page "n" index */}}
-{{ $p := .p }}
-<li data-kind="{{ partial "kindkey.html" $p }}"><a href="{{ $p.RelPermalink }}">
+{{/* ctx: dict "p" page "n" index, or dict "t" title "href" link "meta" text "kind" key "n" index for rows that aren't pages */}}
+{{ $t := .t }}{{ $href := .href }}{{ $meta := .meta }}{{ $kind := .kind }}
+{{ with .p }}
+  {{ $t = .Title }}{{ $href = .RelPermalink }}
+  {{ $meta = printf "%s · %s" (partial "kind.html" .) (.Date.Format "Jan 2006") }}
+  {{ $kind = partial "kindkey.html" . }}
+{{ end }}
+<li data-kind="{{ $kind }}"><a href="{{ $href }}">
   <span class="rows__n">{{ printf "%02d" .n }}</span>
-  <h3 class="rows__t">{{ $p.Title }}</h3>
-  <span class="rows__m">{{ partial "kind.html" $p }} · {{ $p.Date.Format "Jan 2006" }}</span>
+  <h3 class="rows__t">{{ $t }}</h3>
+  <span class="rows__m">{{ $meta }}</span>
 </a></li>

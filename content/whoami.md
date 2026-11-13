@@ -53,6 +53,18 @@ highlights:
   - big: "Orange"
     text: "Belt on pwn.college"
     link: "https://pwn.college/hacker/49689"
+  - big: "2nd"
+    text: "Spanish Duathlon Championships, junior (Avilés 2021)"
+    link: "https://triatlon.org/noticias/852-deportistas-compitieron-en-la-primera-jornada-del-campeonato-de-espana-de-duatlon-aviles-2021/"
+  - big: "3rd"
+    text: "Spanish Triathlon Championships, junior (Banyoles 2022)"
+    link: "https://sportmaniacs.com/en/races/campeonato-de-espantildea-de-triatlon-olimpico---banyoles-2022/62f604e2-fd88-4847-9122-7435ac1f0953/results/leaders"
+  - big: "3rd ×2"
+    text: "European Triathlon Mixed Relay Club Championships, junior (2021, 2022)"
+    link: "https://triathlon.org/athletes/profile/140788/jorge_figueras_marquez"
+  - big: "14th"
+    text: "World Duathlon Championships, junior (Avilés 2021)"
+    link: "https://triathlon.org/athletes/profile/140788/jorge_figueras_marquez"
 
 education:
   - when: "Sep 2021 – Jun 2026"

@@ -2,6 +2,7 @@
 title: "Projects"
 layout: projects
 url: /projects/
+date: 2026-11-13
 description: "Atlas, RaidNav and something still under wraps: apps figueron builds after hours."
 projects:
   - id: atlas

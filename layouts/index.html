@@ -3,6 +3,17 @@
 {{ $bc := slice }}
 {{ range $items }}{{ if partial "is-bc.html" . }}{{ $bc = $bc | append . }}{{ end }}{{ end }}
 
+{{/* Latest: what's new since BC (AC posts, then the projects), not the old write-ups */}}
+{{ $latest := slice }}
+{{ range $items }}{{ if not (partial "is-bc.html" .) }}{{ $latest = $latest | append (dict "p" .) }}{{ end }}{{ end }}
+{{ with site.GetPage "/projects" }}
+  {{ $when := .Date.Format "Jan 2006" }}
+  {{ range .Params.projects }}{{ $latest = $latest | append (dict "t" .name "href" (printf "/projects/#%s" .id) "meta" (printf "Project · %s" $when) "kind" "project") }}{{ end }}
+  {{ $latest = $latest | append (dict "t" "Classified" "href" "/projects/#classified" "meta" "Project · coming 2027" "kind" "project") }}
+{{ end }}
+{{/* Top up to five with the newest BC entries */}}
+{{ range $bc }}{{ $latest = $latest | append (dict "p" .) }}{{ end }}
+
 <section class="hero">
   <div class="art" aria-hidden="true"><img src="/assets/img/web-app-manifest-512x512.png" alt=""></div>
 
@@ -29,15 +40,16 @@
     <p data-reveal><strong>BC, as in Before Claude.</strong> Everything in the archive was found, exploited and written up by hand: one shell, one stack frame and one typo at a time. I keep it here as a record of how I learned the fundamentals, and as proof that I can still do it without help.</p>
     <p data-reveal><strong>Now I'm focused on AI itself:</strong> how these models work, what they're genuinely good at, and how to build real tooling around them instead of just chatting with them. I've put that into practice in a workflow that automates my whole bug bounty process, with several specialised agents, each with its own skills, working together on a target.</p>
     <p data-reveal><strong>That workflow is private.</strong> But if you're interviewing me and would like a proof of concept that I actually know how to use AI, just ask. I'll happily walk you through it.</p>
+    <p data-reveal><strong>AI doesn't replace what I learned BC, it amplifies it.</strong> I see it as a genuinely useful tool, and I use it to push further the skills I built by hand: on pwn.college, in CTFs, on Hack The Box and in the URJC CTF course run by <a href="https://seeknhack.es">SeekNHack</a>, the university's cybersecurity association. An agent is only as good as the hacker who builds it.</p>
     <p data-reveal><strong>Away from the keyboard,</strong> I'm training for an Ironman in Austria in summer 2027: 3.8 km swim, 180 km bike, 42.2 km run. Bug bounty started as a way to pay for the bike. The race itself, sadly, I can't hand to an agent.</p>
     <p class="era__sign" data-reveal>— figueron, year 1 AC</p>
   </div>
 </section>
 
 <section class="latest">
-  <div class="label" data-reveal><span>Latest</span><span>{{ len $items }} in total</span></div>
+  <div class="label" data-reveal><span>Latest</span><a href="/archive/">Write-ups are in the Archive BC →</a></div>
   <ul class="rows" data-reveal>
-    {{ range $i, $p := first 5 $items }}{{ partial "row.html" (dict "p" $p "n" (add $i 1)) }}{{ end }}
+    {{ range $i, $r := first 5 $latest }}{{ partial "row.html" (merge $r (dict "n" (add $i 1))) }}{{ end }}
   </ul>
 
   <div class="cards" data-reveal>
