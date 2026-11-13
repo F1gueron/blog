@@ -51,7 +51,7 @@ highlights:
     text: "Machines on Hack The Box, rank Hacker"
     link: "https://app.hackthebox.com/users/1221530"
   - big: "Orange"
-    text: "Belt on pwn.college, blue in progress"
+    text: "Belt on pwn.college"
     link: "https://pwn.college/hacker/49689"
 
 education:
@@ -66,7 +66,7 @@ education:
     org: "Cisco"
 
 nextNote: "**January 2027** brings a big step in my career. I can't say what it is yet, but my long runs are about to get a new skyline."
-next: ["OSCP", "OSED", "BSCP", "CRTO", "pwn.college blue belt", "Ironman, summer 2027"]
+next: ["Ironman Austria, summer 2027", "Bug bounty, all in"]
 ---
 
 I'm a cybersecurity engineer from Madrid. I work as a Cybersecurity Assistant at Management Solutions and hunt bugs on HackerOne in my spare time, where I was named DC3's Researcher of the Month in August 2026.
