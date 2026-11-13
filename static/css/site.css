@@ -157,6 +157,10 @@ html.js [data-reveal].is-done { clip-path: none; }
 .prose h4 { font-size: 18px; margin: 1.5em 0 .5em; }
 .prose a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px; }
 .prose a:hover { text-decoration-thickness: 2px; }
+.era__body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px; }
+.era__body a:hover { text-decoration-thickness: 2px; }
+.label a { transition: color .2s; }
+.label a:hover { color: var(--ink); }
 .prose strong { color: var(--ink); font-weight: 650; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin-bottom: .35em; }

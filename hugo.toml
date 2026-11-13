@@ -14,6 +14,7 @@ titleCaseStyle = 'none'
   linkedin = "https://www.linkedin.com/in/jorge-figueras-m%C3%A1rquez/"
   htb = "https://app.hackthebox.com/users/1221530"
   pwncollege = "https://pwn.college/hacker/49689"
+  hackerone = "https://hackerone.com/figueron"
 
 [markup]
   [markup.goldmark]
