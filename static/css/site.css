@@ -96,7 +96,7 @@ html.js [data-reveal].is-done { clip-path: none; }
   -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
 }
-.mid { position: relative; align-self: center; max-width: 34rem; display: grid; gap: 22px; }
+.mid { position: relative; align-self: center; max-width: min(34rem, 48vw); display: grid; gap: 22px; }
 .lede { margin: 0; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.22; letter-spacing: -0.01em; }
 .sub { margin: 0; color: var(--mute); font-size: 16px; max-width: 30rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -238,6 +238,7 @@ html.js [data-reveal].is-done { clip-path: none; }
   .bar__mark { font-size: 18px; }
   .hero .bar p { display: none; }
   .art { width: 92vw; right: -24vw; top: 34%; opacity: .55; }
+  .mid { max-width: 34rem; }
   .era, .blk, .id { grid-template-columns: minmax(0, 1fr); }
   .id__photo { max-width: 240px; order: -1; }
   .rows a { grid-template-columns: 2rem minmax(0, 1fr); }
