@@ -62,7 +62,10 @@
 
   <section class="blk" aria-labelledby="h-next">
     <h2 id="h-next">Next</h2>
-    <ul class="chips">{{ range .Params.next }}<li>{{ . }}</li>{{ end }}</ul>
+    <div class="upnext">
+      {{ with .Params.nextNote }}<p class="upnext__note">{{ . | markdownify }}</p>{{ end }}
+      <ul class="chips">{{ range .Params.next }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
   </section>
 
   <section class="blk" aria-labelledby="h-off">
