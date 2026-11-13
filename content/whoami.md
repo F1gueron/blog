@@ -65,6 +65,7 @@ education:
     title: "Cisco Ethical Hacker"
     org: "Cisco"
 
+nextNote: "**January 2027** brings a big step in my career. I can't say what it is yet, but my long runs are about to get a new skyline."
 next: ["OSCP", "OSED", "BSCP", "CRTO", "pwn.college blue belt", "Ironman, summer 2027"]
 ---
 

@@ -229,6 +229,9 @@ html.js [data-reveal].is-done { clip-path: none; }
 .stat b { display: block; font-weight: 800; font-stretch: 112%; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .stat span { display: block; margin-top: 10px; color: var(--mute); font-size: 14px; line-height: 1.35; }
 .stat a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.upnext { display: grid; gap: 18px; align-content: start; }
+.upnext__note strong { color: var(--ink); font-weight: 600; }
+.upnext__note strong::before { content: ""; display: inline-block; width: .5em; height: .5em; margin: 0 .45em .08em 0; border-radius: 50%; background: var(--dot); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chips li { padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; }
 .chips li.done { background: var(--ink); color: var(--bg); border-color: var(--ink); }
