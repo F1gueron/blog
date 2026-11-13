@@ -1,123 +1,56 @@
 {{ define "main" }}
+{{ $items := partial "writeups.html" . }}
+{{ $bc := slice }}
+{{ range $items }}{{ if partial "is-bc.html" . }}{{ $bc = $bc | append . }}{{ end }}{{ end }}
 
-{{/* ====================================================================== */}}
-{{/* LÓGICA: RECOLECTOR DE ARTEFACTOS (CHALLENGES + MACHINES) */}}
-{{/* ====================================================================== */}}
+<section class="hero">
+  <div class="art" aria-hidden="true"><img src="/assets/img/web-app-manifest-512x512.png" alt=""></div>
 
-{{/* 1. Cogemos todos los archivos dentro de 'challenges' (pwn, rev, etc.) */}}
-{{ $challenges := where .Site.RegularPages "Section" "challenges" }}
+  <div class="bar" data-reveal>
+    <p>{{ .Site.Params.role }}</p>
+    {{ partial "nav.html" . }}
+  </div>
 
-{{/* 2. Cogemos todos los archivos dentro de 'machines' (linux, windows) */}}
-{{ $machines := where .Site.RegularPages "Section" "machines" }}
-
-{{/* 3. Los unimos en una sola variable ($items) */}}
-{{ $items := union $challenges $machines }}
-
-{{/* 4. Los ordenamos por fecha descendente (lo nuevo arriba) */}}
-{{ $items = $items.ByDate.Reverse }}
-
-{{/* 5. Deduplicamos por nombre de fichero: algunas writeups viven en dos */}}
-{{/* secciones a la vez (p.ej. rev/pwn comparten fichero) */}}
-{{ $seenNames := slice }}
-{{ $dedupedItems := slice }}
-{{ range $items }}
-    {{ $key := .File.BaseFileName }}
-    {{ if not (in $seenNames $key) }}
-        {{ $seenNames = $seenNames | append $key }}
-        {{ $dedupedItems = $dedupedItems | append . }}
-    {{ end }}
-{{ end }}
-{{ $items = $dedupedItems }}
-
-{{/* ====================================================================== */}}
-
-<section class="flex-1 flex flex-col gap-4 overflow-hidden">
-    
-    <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
-        <span class="text-primary">root@ctf-blog:</span>
-        <span class="text-white">~$</span>
-        <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
-        
-        <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
-            <span>Targets Found: {{ len $items }}</span>
-        </div>
+  <div class="mid">
+    <p class="lede" data-reveal>Cybersecurity engineer and bug bounty hunter. Lately my agents do the hunting.</p>
+    <p class="sub" data-reveal>Write-ups, research notes and the occasional Ironman log. Interviewing me? Ask about the agents.</p>
+    <div class="btns" data-reveal>
+      <a class="btn btn--solid" href="#now">What I'm doing now</a>
+      <a class="btn btn--line" href="/whoami/">whoami</a>
     </div>
+  </div>
 
-    <div class="flex-1 bg-surface border border-border-subtle rounded terminal-glow overflow-hidden flex flex-col">
-        <div class="overflow-x-auto custom-scrollbar flex-1">
-            <table class="w-full text-left border-collapse min-w-[800px]">
-                <thead>
-                    <tr class="bg-surface-highlight border-b border-border-subtle">
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Perms</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">Type</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Category</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Date</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Target Name</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider text-right w-32">Access</th>
-                    </tr>
-                </thead>
-                
-                <tbody class="divide-y divide-border-subtle">
-                    {{ range $items }}
-                    <tr class="hover:bg-white/[0.02] group transition-colors">
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ with .Params.permissions }}{{ . }}{{ else }}-rw-r--r--{{ end }}
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs font-bold uppercase">
-                            {{ if eq .Section "machines" }}
-                                <span class="text-blue-400">BOX</span>
-                            {{ else }}
-                                <span class="text-orange-400">CHAL</span>
-                            {{ end }}
-                        </td>
-
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted uppercase">
-                           <span class="bg-white/5 px-2 py-1 rounded border border-white/10 text-[10px]">
-                               {{ .File.Dir | path.Base }}
-                           </span>
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ .Date.Format "2006-01-02" }}
-                        </td>
-                        
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-text-muted text-sm">
-                                    {{ if eq .Section "machines" }}lan{{ else }}bug_report{{ end }}
-                                </span>
-                                <a href="{{ .Permalink }}" class="text-white font-medium hover:text-primary transition-colors hover:underline">
-                                    {{ .Title }}
-                                </a>
-                            </div>
-                        </td>
-                        
-                        <td class="px-6 py-4 text-right whitespace-nowrap">
-                            <a href="{{ .Permalink }}" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
-                                ./open
-                            </a>
-                        </td>
-                    </tr>
-                    {{ else }}
-                    <tr>
-                        <td colspan="6" class="px-6 py-12 text-center text-text-muted font-mono">
-                            <div class="flex flex-col items-center gap-2">
-                                <span class="material-symbols-outlined text-4xl opacity-20">search_off</span>
-                                <span>No writeups found in database.</span>
-                            </div>
-                        </td>
-                    </tr>
-                    {{ end }}
-                </tbody>
-            </table>
-        </div>
-        
-        <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
-            <span class="text-green-500 animate-pulse">● DATABASE_CONNECTED</span>
-            <span>MODE: AGGREGATE_VIEW</span>
-        </div>
-    </div>
+  <h1 class="name"><span data-mark>figueron<span class="dot">.</span></span></h1>
 </section>
+
+<section class="era" id="now">
+  <h2 data-reveal>This was me in the times <em>BC</em>.</h2>
+  <div class="era__body">
+    <p data-reveal><strong>BC, as in Before Claude.</strong> Everything in the archive was found, exploited and written up by hand: one shell, one stack frame and one typo at a time. I keep it here as a record of how I learned the fundamentals, and as proof that I can still do it without help.</p>
+    <p data-reveal><strong>Now I'm focused on AI itself:</strong> how these models work, what they're genuinely good at, and how to build real tooling around them instead of just chatting with them. I've put that into practice in a workflow that automates my whole bug bounty process, with several specialised agents, each with its own skills, working together on a target.</p>
+    <p data-reveal><strong>That workflow is private.</strong> But if you're interviewing me and would like a proof of concept that I actually know how to use AI, just ask. I'll happily walk you through it.</p>
+    <p data-reveal><strong>Away from the keyboard,</strong> I'm training for an Ironman in summer 2027: 3.8 km swim, 180 km bike, 42.2 km run. Bug bounty started as a way to pay for the bike. The race itself, sadly, I can't hand to an agent.</p>
+    <p class="era__sign" data-reveal>— figueron, year 1 AC</p>
+  </div>
+</section>
+
+<section class="latest">
+  <div class="label" data-reveal><span>Latest</span><span>{{ len $items }} in total</span></div>
+  <ul class="rows" data-reveal>
+    {{ range $i, $p := first 5 $items }}{{ partial "row.html" (dict "p" $p "n" (add $i 1)) }}{{ end }}
+  </ul>
+
+  <div class="cards" data-reveal>
+    <a class="card" href="/projects/">
+      <div><strong>Projects</strong><span>Atlas, RaidNav and something still under wraps.</span></div>
+      <i aria-hidden="true">→</i>
+    </a>
+    <a class="card" href="/archive/">
+      <div><strong>Archive BC</strong><span>{{ len $bc }} write-ups and posts from before Claude. Made by hand.</span></div>
+      <i aria-hidden="true">→</i>
+    </a>
+  </div>
+</section>
+
+<div class="boot" aria-hidden="true"><div class="boot__ink"></div><span class="boot__word">figueron<span class="dot">.</span></span></div>
 {{ end }}

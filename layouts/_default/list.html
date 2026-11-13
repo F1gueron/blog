@@ -1,169 +1,39 @@
 {{ define "main" }}
+{{ $path := .RelPermalink }}
+{{ $items := slice }}
+{{ if eq .Kind "taxonomy" }}
+  {{ $items = .Data.Terms.ByCount }}
+{{ else if eq .Kind "term" }}
+  {{ $items = .Pages.ByDate.Reverse }}
+{{ else if eq $path "/machines/linux/" }}
+  {{ $items = where (where site.RegularPages "Section" "machines") "Params.os" "linux" }}
+{{ else if eq $path "/machines/windows/" }}
+  {{ $items = where (where site.RegularPages "Section" "machines") "Params.os" "windows" }}
+{{ else }}
+  {{ $items = .RegularPagesRecursive.ByDate.Reverse }}
+{{ end }}
 
-<section class="flex-1 flex flex-col gap-4 overflow-hidden">
-    
-    {{/* ================================================== */}}
-    {{/* CONFIGURACIÓN: RUTAS Y MODOS */}}
-    {{/* ================================================== */}}
-    
-    {{ $currentPath := .RelPermalink }}
-    
-    {{/* Quitamos posts y ctf de la lista de escaneo */}}
-    {{ $isScannerMode := or
-        (eq $currentPath "/challenges/")
-        (eq $currentPath "/challenges/pwn/")
-        (eq $currentPath "/challenges/web/")
-        (eq $currentPath "/machines/")
-        (eq $currentPath "/machines/linux/")
-        (eq $currentPath "/machines/windows/")
-        (eq $currentPath "/posts/")
-    }}
+<main class="page">
+  <header class="phead">
+    <p class="kicker">{{ if eq .Kind "term" }}Tag{{ else if eq .Kind "taxonomy" }}Index{{ else if .Parent }}{{ with .Parent }}{{ if .IsHome }}Section{{ else }}{{ .Title }}{{ end }}{{ end }}{{ end }}</p>
+    <h1 class="ptitle">{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+    {{ with .Content }}<div class="plead">{{ . }}</div>{{ end }}
+  </header>
 
-    {{/* ================================================== */}}
-    {{/* LÓGICA DE OBTENCIÓN DE ARCHIVOS ($items) */}}
-    {{/* ================================================== */}}
-    
-    {{ $items := slice }}
-
-    {{/* CASO 1: Subcarpeta PWN */}}
-    {{ if eq $currentPath "/challenges/pwn/" }}
-        {{ range (where .Site.RegularPages "Section" "challenges") }}
-            {{ if in .RelPermalink "/pwn/" }}{{ $items = $items | append . }}{{ end }}
-        {{ end }}
-
-    {{/* CASO 1b: Subcarpeta WEB */}}
-    {{ else if eq $currentPath "/challenges/web/" }}
-        {{ range (where .Site.RegularPages "Section" "challenges") }}
-            {{ if in .RelPermalink "/web/" }}{{ $items = $items | append . }}{{ end }}
-        {{ end }}
-
-    {{/* CASO 2: Subcarpeta LINUX (Machines) */}}
-    {{ else if eq $currentPath "/machines/linux/" }}
-        {{ range (where .Site.RegularPages "Section" "machines") }}
-            {{ if eq .Params.os "linux" }}{{ $items = $items | append . }}{{ end }}
-        {{ end }}
-
-    {{/* CASO 3: Subcarpeta WINDOWS (Machines) */}}
-    {{ else if eq $currentPath "/machines/windows/" }}
-        {{ range (where .Site.RegularPages "Section" "machines") }}
-            {{ if eq .Params.os "windows" }}{{ $items = $items | append . }}{{ end }}
-        {{ end }}
-
-    {{/* CASO 4: MODO ESCÁNER GENERAL (Raíz de machines, challenges, etc.) */}}
-    {{ else if $isScannerMode }}
-        {{ $items = where .Site.RegularPages "Section" .Section }}
-
-    {{/* CASO 5: MODO NORMAL (Carpetas) */}}
-    {{ else }}
-        {{ $items = union .Sections .RegularPages }}
+  {{ if eq .Kind "taxonomy" }}
+    <ul class="terms">
+      {{ range $items }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span>{{ .Count }}</span></a></li>{{ end }}
+    </ul>
+  {{ else }}
+    {{ with .Sections }}
+    <ul class="terms" style="margin-bottom: 36px">
+      {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }} <span>{{ len .RegularPagesRecursive }}</span></a></li>{{ end }}
+    </ul>
     {{ end }}
-
-    {{/* Algunas writeups viven en dos secciones a la vez (p.ej. rev/pwn */}}
-    {{/* comparten fichero), así que deduplicamos por nombre de fichero */}}
-    {{/* para que no aparezcan repetidos en los listados agregados. */}}
-    {{ $seenNames := slice }}
-    {{ $dedupedItems := slice }}
-    {{ range $items }}
-        {{ $key := .File.BaseFileName }}
-        {{ if not (in $seenNames $key) }}
-            {{ $seenNames = $seenNames | append $key }}
-            {{ $dedupedItems = $dedupedItems | append . }}
-        {{ end }}
-    {{ end }}
-    {{ $items = $dedupedItems }}
-
-    {{/* ================================================== */}}
-
-    <div class="flex items-center gap-2 p-3 bg-surface border border-border-subtle rounded font-mono text-sm">
-        <span class="text-primary">{{ .Site.Params.author }}@ctf-blog:</span>
-        <span class="text-white">~{{ .RelPermalink }}$</span>
-        <span class="text-white border-r-4 border-white animate-pulse ml-1"> </span>
-        
-        <div class="ml-auto flex gap-4 text-[10px] uppercase font-bold tracking-widest text-text-dim">
-            <span>Total: {{ len $items }} items</span>
-        </div>
-    </div>
-
-    <div class="flex-1 bg-surface border border-border-subtle rounded terminal-glow overflow-hidden flex flex-col">
-        <div class="overflow-x-auto custom-scrollbar flex-1">
-            <table class="w-full text-left border-collapse min-w-[800px]">
-                <thead>
-                    <tr class="bg-surface-highlight border-b border-border-subtle">
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-32">Permissions</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-24">OS / Cat</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-20">Size</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider w-40">Modified</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider">Name</th>
-                        <th class="px-6 py-4 text-text-dim text-[11px] font-bold uppercase tracking-wider text-right w-32">Actions</th>
-                    </tr>
-                </thead>
-                
-                <tbody class="divide-y divide-border-subtle">
-                    {{ range $items }}
-                    <tr class="hover:bg-white/[0.02] group transition-colors">
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ if .IsSection }}<span class="text-primary">d</span>rwxr-xr-x{{ else }}{{ with .Params.permissions }}{{ . }}{{ else }}-rw-r--r--{{ end }}{{ end }}
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ if $isScannerMode }}
-                                <span class="text-primary">{{ with .Params.os }}{{ . }}{{ else }}{{ .File.Dir | path.Base }}{{ end }}</span>
-                            {{ else }}
-                                {{ with .Params.owner }}{{ . }}{{ else }}root{{ end }}
-                            {{ end }}
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ if .IsSection }}<span class="text-text-dim">DIR</span>{{ else }}{{ with .Params.filesize }}{{ . }}{{ else }}4KB{{ end }}{{ end }}
-                        </td>
-                        
-                        <td class="px-6 py-4 font-mono text-xs text-text-muted">
-                            {{ .Date.Format "2006-01-02 15:04" }}
-                        </td>
-                        
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                {{ if .IsSection }}
-                                    <span class="material-symbols-outlined text-primary text-sm">folder</span>
-                                    <a href="{{ .Permalink }}" class="text-primary font-bold hover:underline hover:text-white transition-colors">
-                                        {{- if .Title -}}{{ .Title | lower }}{{- else -}}{{ .File.BaseFileName }}{{- end -}}
-                                    </a>
-                                {{ else }}
-                                    <span class="material-symbols-outlined text-text-muted text-sm">description</span>
-                                    <a href="{{ .Permalink }}" class="text-white font-medium hover:underline">
-                                        {{- if .Title -}}{{ .Title }}{{- else -}}{{ .File.BaseFileName }}{{- end -}}
-                                    </a>
-                                {{ end }}
-                            </div>
-                        </td>
-                        
-                        <td class="px-6 py-4 text-right whitespace-nowrap">
-                            {{ if .IsSection }}
-                                <a href="{{ .Permalink }}" class="whitespace-nowrap bg-primary/10 hover:bg-primary hover:text-black text-primary text-[10px] font-bold py-1 px-3 rounded border border-primary/30 transition-all">
-                                    cd ./{{ if .Title }}{{ .Title | lower }}{{ else }}dir{{ end }}
-                                </a>
-                            {{ else }}
-                                <a href="{{ .Permalink }}" class="whitespace-nowrap bg-black hover:bg-white hover:text-black text-white text-[10px] font-bold py-1 px-3 rounded border border-border-subtle transition-all">
-                                    ./open
-                                </a>
-                            {{ end }}
-                        </td>
-                    </tr>
-                    {{ else }}
-                    <tr>
-                        <td colspan="6" class="px-6 py-8 text-center text-text-muted font-mono text-xs">
-                            &gt; No systems detected in this sector.
-                        </td>
-                    </tr>
-                    {{ end }}
-                </tbody>
-            </table>
-        </div>
-        
-        <div class="px-6 py-3 bg-surface-highlight flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-text-muted border-t border-border-subtle">
-            <span class="text-white">Mode: {{ if $isScannerMode }}Recursive-Scan{{ else }}Read-Only{{ end }}</span>
-        </div>
-    </div>
-</section>
+    <div class="label"><span>{{ len $items }} {{ if eq (len $items) 1 }}entry{{ else }}entries{{ end }}</span><span>newest first</span></div>
+    <ul class="rows rows--small">
+      {{ range $i, $p := $items }}{{ partial "row.html" (dict "p" $p "n" (add $i 1)) }}{{ else }}<li style="padding: 20px 0; color: var(--mute)">Nothing filed here yet.</li>{{ end }}
+    </ul>
+  {{ end }}
+</main>
 {{ end }}

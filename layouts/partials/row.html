@@ -1,0 +1,7 @@
+{{/* ctx: dict "p" page "n" index */}}
+{{ $p := .p }}
+<li data-kind="{{ partial "kindkey.html" $p }}"><a href="{{ $p.RelPermalink }}">
+  <span class="rows__n">{{ printf "%02d" .n }}</span>
+  <h3 class="rows__t">{{ $p.Title }}</h3>
+  <span class="rows__m">{{ partial "kind.html" $p }} · {{ $p.Date.Format "Jan 2006" }}</span>
+</a></li>

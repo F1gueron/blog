@@ -1,3 +1,3 @@
 ---
-title: "Pwn Logs"
+title: "Pwn"
 ---

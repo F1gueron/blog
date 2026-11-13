@@ -1,3 +1,3 @@
 ---
-title: "Rev Logs"
+title: "Rev"
 ---

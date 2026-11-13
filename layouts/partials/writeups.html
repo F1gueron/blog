@@ -1,0 +1,12 @@
+{{/* Every write-up and post, newest first, deduplicated by file name. */}}
+{{ $all := where site.RegularPages "Section" "in" (slice "posts" "challenges" "machines") }}
+{{ $seen := slice }}
+{{ $out := slice }}
+{{ range $all.ByDate.Reverse }}
+  {{ $key := .File.BaseFileName }}
+  {{ if not (in $seen $key) }}
+    {{ $seen = $seen | append $key }}
+    {{ $out = $out | append . }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

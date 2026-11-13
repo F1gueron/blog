@@ -1,3 +1,3 @@
 ---
-title: "Ret2win Logs"
+title: "ret2win"
 ---

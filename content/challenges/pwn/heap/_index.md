@@ -1,3 +1,3 @@
 ---
-title: "Heap Logs"
+title: "Heap"
 ---

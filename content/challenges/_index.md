@@ -1,4 +1,4 @@
 ---
-title: "Challenges Logs"
+title: "Challenges"
 ---
 

@@ -1,3 +1,3 @@
 ---
-title: "Windows Logs"
+title: "Windows"
 ---

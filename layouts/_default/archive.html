@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{ $items := partial "writeups.html" . }}
+{{ $bc := slice }}
+{{ range $items }}{{ if partial "is-bc.html" . }}{{ $bc = $bc | append . }}{{ end }}{{ end }}
+{{ $n := dict "box" 0 "chal" 0 "post" 0 }}
+{{ range $bc }}{{ $k := partial "kindkey.html" . | string }}{{ $n = merge $n (dict $k (add (index $n $k) 1)) }}{{ end }}
+
+<main class="page">
+  <header class="phead">
+    <p class="kicker">Archive · {{ len $bc }} entries</p>
+    <h1 class="ptitle">Before <span class="dot">Claude</span></h1>
+    <div class="plead">{{ .Content }}</div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter the archive">
+    <button type="button" data-filter="all" aria-pressed="true">All {{ len $bc }}</button>
+    <button type="button" data-filter="box" aria-pressed="false">Machines {{ index $n "box" }}</button>
+    <button type="button" data-filter="chal" aria-pressed="false">Challenges {{ index $n "chal" }}</button>
+    <button type="button" data-filter="post" aria-pressed="false">Research {{ index $n "post" }}</button>
+  </div>
+
+  <ul class="rows rows--small">
+    {{ range $i, $p := $bc }}{{ partial "row.html" (dict "p" $p "n" (sub (len $bc) $i)) }}{{ end }}
+  </ul>
+</main>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('[data-filter]');
+    var rows = document.querySelectorAll('.rows li');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-filter');
+        btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        rows.forEach(function (r) { r.hidden = !(k === 'all' || r.getAttribute('data-kind') === k); });
+      });
+    });
+  })();
+</script>
+{{ end }}
