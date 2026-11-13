@@ -70,7 +70,7 @@ That's 212 reports in four months. The curve drops after August for two reasons:
 
 Today the workflow automates the whole bug bounty process, end to end, and I spend my time on what it can't do yet and on making it better. It's the reason this blog now has a BC and an AC: everything in the archive was done by hand, before Claude, and this post is the first one written from the other side.
 
-If you're interviewing me and want to see it working, ask. I'm happy to show it.
+It stays private, but I'm happy to show it working if asked.
 
 # If you're thinking about starting
 
