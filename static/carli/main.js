@@ -63,7 +63,10 @@
     document.querySelectorAll('.prueba').forEach((b) => {
       const ok = !!hechas[b.dataset.game];
       b.classList.toggle('hecha', ok);
-      b.querySelector('[data-estado]').textContent = ok ? 'Cheque conseguido' : 'Cheque bloqueado';
+      // la etiqueta solo aparece cuando la prueba está superada
+      const estado = b.querySelector('[data-estado]');
+      estado.textContent = ok ? 'Cheque conseguido' : '';
+      estado.hidden = !ok;
     });
     pintarBonos();
   }

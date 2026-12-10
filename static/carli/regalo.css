@@ -81,6 +81,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 14px;
   font-weight: 700;
 }
+.prueba__estado[hidden] { display: none; }
 .prueba.hecha .prueba__estado { background: var(--ink); color: var(--paper); }
 
 .hub__pie { margin-top: 44px; font-size: 14px; opacity: .6; }
