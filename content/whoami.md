@@ -6,7 +6,7 @@ name: "Jorge Figueras"
 handle: "figueron"
 role: "Cybersecurity Assistant at Management Solutions · Bug bounty hunter on HackerOne"
 photo: "/assets/img/web-app-manifest-512x512.png"
-email: "jfigueramarquez@gmail.com"
+email: "jfiguerasmarquez@gmail.com"
 
 experience:
   - when: "Sep 2026 – now"
