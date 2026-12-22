@@ -6,8 +6,7 @@ titleCaseStyle = 'none'
 
 [params]
   author = "figueron"
-  role = "Cybersecurity Assistant at Management Solutions · Bug bounty hunter"
-  description = "Write-ups, research notes and the occasional Ironman log by figueron, a cybersecurity engineer and bug bounty hunter from Madrid."
+  description = "Write-ups and research notes by figueron, a cybersecurity engineer and bug bounty hunter from Madrid."
   # Anything dated before this is "BC" (Before Claude): made by hand.
   bcBefore = "2026-11-01"
   github = "https://github.com/f1gueron"

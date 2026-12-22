@@ -32,7 +32,7 @@
     {{ end }}
     <div class="label"><span>{{ len $items }} {{ if eq (len $items) 1 }}entry{{ else }}entries{{ end }}</span><span>newest first</span></div>
     <ul class="rows rows--small">
-      {{ range $i, $p := $items }}{{ partial "row.html" (dict "p" $p "n" (add $i 1)) }}{{ else }}<li style="padding: 20px 0; color: var(--mute)">Nothing filed here yet.</li>{{ end }}
+      {{ range $i, $p := $items }}{{ if eq $path "/posts/" }}{{ partial "postrow.html" $p }}{{ else }}{{ partial "row.html" (dict "p" $p "n" (add $i 1)) }}{{ end }}{{ else }}<li style="padding: 20px 0; color: var(--mute)">Nothing filed here yet.</li>{{ end }}
     </ul>
   {{ end }}
 </main>

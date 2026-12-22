@@ -2,7 +2,7 @@
 {{ $t := .t }}{{ $href := .href }}{{ $meta := .meta }}{{ $kind := .kind }}
 {{ with .p }}
   {{ $t = .Title }}{{ $href = .RelPermalink }}
-  {{ $meta = printf "%s · %s" (partial "kind.html" .) (.Date.Format "Jan 2006") }}
+  {{ $meta = printf "%s, %s" (partial "kind.html" .) (.Date.Format "Jan 2006") }}
   {{ $kind = partial "kindkey.html" . }}
 {{ end }}
 <li data-kind="{{ $kind }}"><a href="{{ $href }}">

@@ -1,5 +1,5 @@
 {{- if eq .Section "machines" -}}Machine
-{{- else if eq .Section "challenges" -}}Challenge · {{ path.Base .File.Dir }}
-{{- else if eq .Section "posts" -}}Research
+{{- else if eq .Section "challenges" -}}Challenge, {{ path.Base .File.Dir }}
+{{- else if eq .Section "posts" -}}{{ .Params.thread | default "post" | humanize }}
 {{- else -}}{{ .Section | humanize }}
 {{- end -}}

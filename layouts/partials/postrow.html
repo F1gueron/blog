@@ -1,0 +1,8 @@
+{{/* A post in a list: title, one line about it, thread and date. ctx: page */}}
+<li data-kind="{{ .Params.thread }}"><a class="prow" href="{{ .RelPermalink }}">
+  <span class="prow__main">
+    <h3 class="rows__t">{{ .Title }}</h3>
+    {{ with .Params.line | default .Description }}<span class="prow__line">{{ . }}</span>{{ end }}
+  </span>
+  <span class="rows__m">{{ partial "kind.html" . }}, {{ .Date.Format "Jan 2006" }}</span>
+</a></li>

@@ -16,7 +16,7 @@
     <button type="button" data-filter="all" aria-pressed="true">All {{ len $bc }}</button>
     <button type="button" data-filter="box" aria-pressed="false">Machines {{ index $n "box" }}</button>
     <button type="button" data-filter="chal" aria-pressed="false">Challenges {{ index $n "chal" }}</button>
-    <button type="button" data-filter="post" aria-pressed="false">Research {{ index $n "post" }}</button>
+    <button type="button" data-filter="post" aria-pressed="false">Posts {{ index $n "post" }}</button>
   </div>
 
   <ul class="rows rows--small">
@@ -24,17 +24,5 @@
   </ul>
 </main>
 
-<script>
-  (function () {
-    var btns = document.querySelectorAll('[data-filter]');
-    var rows = document.querySelectorAll('.rows li');
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-filter');
-        btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        rows.forEach(function (r) { r.hidden = !(k === 'all' || r.getAttribute('data-kind') === k); });
-      });
-    });
-  })();
-</script>
+{{ partial "filter-script.html" . }}
 {{ end }}

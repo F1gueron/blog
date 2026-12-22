@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Link preview card, 1200x630. Rendered by scripts/cards.py with ?title=&cover=&pos= -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block" rel="stylesheet">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; background: #0b0b0a; color: #efe9dd; font-family: Archivo, sans-serif; }
+  h1 { position: relative; z-index: 1; margin: 0; padding: 52px 56px 0; font-weight: 700; font-stretch: 116%; font-size: 64px; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+  .name { position: absolute; left: 52px; bottom: 270px; margin: 0; font-weight: 820; font-stretch: 125%; text-transform: uppercase; font-size: 76px; line-height: .668; letter-spacing: -0.025em; }
+  .name b { color: #ff4a1c; font-weight: inherit; }
+  .cover { position: absolute; left: 0; bottom: 0; width: 1200px; height: 270px; object-fit: cover; }
+  .duck { display: none; position: absolute; right: 24px; bottom: 36px; width: 440px; height: 440px; opacity: .85; mix-blend-mode: screen; filter: grayscale(1) invert(1) contrast(1.6) brightness(.9); -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
+  body.bare .duck { display: block; }
+  body.bare .cover { display: none; }
+  body.bare h1 { box-sizing: border-box; max-width: 790px; font-size: 56px; }
+  body.bare .name { bottom: 56px; font-size: 104px; }
+</style>
+<h1></h1>
+<img class="duck" src="../static/assets/img/web-app-manifest-512x512.png" alt="">
+<p class="name">figueron<b>.</b></p>
+<img class="cover" alt="">
+<script>
+  const q = new URLSearchParams(location.search), img = document.querySelector('.cover');
+  document.querySelector('h1').textContent = q.get('title');
+  if (q.get('cover')) { img.src = '../static' + q.get('cover'); img.style.objectPosition = q.get('pos') || '50% 50%'; }
+  else { document.body.classList.add('bare'); }
+</script>
