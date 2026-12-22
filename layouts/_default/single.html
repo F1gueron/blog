@@ -2,7 +2,7 @@
 <main class="page">
   <article>
     <header class="ahead">
-      <p class="kicker">{{ partial "kind.html" . }}{{ if partial "is-bc.html" . }} · <span class="bc" title="Before Claude: made by hand">BC</span>{{ end }}</p>
+      <p class="kicker">{{ partial "kind.html" . }}{{ if partial "is-bc.html" . }} <span class="bc" title="Before Claude: made by hand">BC</span>{{ end }}</p>
       <h1 class="atitle">{{ .Title }}</h1>
       <div class="ameta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>

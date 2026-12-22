@@ -3,6 +3,8 @@ title: "How a Fresh Graduate Can Buy a Bike for His Ironman Using Bug Bounty"
 date: 2026-11-13T09:00:00
 draft: false
 description: "Fresh out of university, I started bug bounty in July 2026 to pay for an Ironman bike. What the first months looked like, and why you should start too."
+thread: "building"
+line: "Four months, 212 reports and a workflow that now does the whole process."
 tags: ["bug-bounty", "hackerone", "ai-agents", "career"]
 ---
 

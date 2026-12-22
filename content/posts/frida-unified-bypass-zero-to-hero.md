@@ -7,6 +7,8 @@ permissions: "-rwxr-xr-x"
 filesize: "25KB"
 icon: "terminal"
 type: "file"
+thread: "breaking"
+line: "SSL pinning, root detection and anti-instrumentation across 40+ libraries."
 tags: ["frida", "android", "ssl-pinning", "dynamic-instrumentation", "privacy-research"]
 ---
 

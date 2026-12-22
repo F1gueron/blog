@@ -3,6 +3,11 @@ title: "From a Reel to a Repo: Building the Bug Bounty Office"
 date: 2026-12-01T08:00:00
 draft: false
 description: "How I turned Oddboro's pixel office into a Bug Bounty Office, where every program sleeps until a Claude Code session hunts it."
+thread: "building"
+line: "Every program is a person asleep in a dormitory, until a Claude Code session hunts it."
+cover: "/assets/img/posts/bug-bounty-office-reel-to-repo/office-demo-poster.png"
+coverAlt: "Pixel-art office with people asleep in a dormitory and others working in its rooms"
+coverPos: "50% 29%"
 tags: ["bug-bounty", "claude-code", "ai-agents", "pixel-art", "open-source"]
 ---
 

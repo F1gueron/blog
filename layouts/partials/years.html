@@ -1,0 +1,50 @@
+{{/*
+  One square per thing published, one column per month, from the first entry to the newest.
+  Hollow = BC (before site.Params.bcBefore), solid = after. ctx: dict "items" (newest first)
+*/}}
+{{ $items := .items }}
+{{ $newest := index $items 0 }}
+{{ $oldest := index (last 1 $items) 0 }}
+{{ $start := add (mul $oldest.Date.Year 12) (int $oldest.Date.Month) }}
+{{ $months := add 1 (sub (add (mul $newest.Date.Year 12) (int $newest.Date.Month)) $start) }}
+{{ $bc := 0 }}{{ range $items }}{{ if partial "is-bc.html" . }}{{ $bc = add $bc 1 }}{{ end }}{{ end }}
+
+<section class="sec years" aria-labelledby="h-years">
+  <div class="years__head" data-reveal>
+    <h2 id="h-years">{{ $bc }} by hand,<br>{{ sub (len $items) $bc }} since <span class="dot">Claude</span>.</h2>
+    <p>Each square is something I published. The hollow ones are BC, before Claude: found, exploited and written up one typo at a time. I keep them as a record of how I learned.</p>
+  </div>
+  <div class="years__scroll" tabindex="0" role="region" aria-label="Everything published, by month" data-reveal>
+    <div class="years__plot" style="--n: {{ $months }}">
+      <div class="years__cols">
+        {{ range $m := seq 0 (sub $months 1) }}<div>
+          {{- range $items }}{{ if eq (sub (add (mul .Date.Year 12) (int .Date.Month)) $start) $m }}
+          {{- $isBC := partial "is-bc.html" . }}
+          {{- $meta := printf "%s, %s%s" (partial "kind.html" .) (.Date.Format "Jan 2006") (cond $isBC ", BC" "") }}
+          <a class="sq{{ if not $isBC }} sq--ac{{ end }}" href="{{ .RelPermalink }}" aria-label="{{ .Title }}. {{ $meta }}" data-title="{{ .Title }}" data-meta="{{ $meta }}"></a>
+          {{- end }}{{ end -}}
+        </div>{{ end }}
+      </div>
+      <div class="years__axis" aria-hidden="true">
+        {{ range $y := seq $oldest.Date.Year $newest.Date.Year }}{{ $col := add 1 (sub (add (mul $y 12) 1) $start) }}{{ if ge $col 1 }}<span style="grid-column: {{ $col }}">{{ $y }}</span>{{ end }}{{ end }}
+      </div>
+    </div>
+  </div>
+  <p class="years__cap" aria-hidden="true"><strong>{{ $newest.Title }}</strong><span>{{ partial "kind.html" $newest }}, {{ $newest.Date.Format "Jan 2006" }}</span></p>
+  <p class="years__more"><a href="/archive/">Open the Archive BC</a></p>
+</section>
+
+<script>
+  (function () {
+    var cols = document.querySelector('.years__cols');
+    var cap = document.querySelector('.years__cap');
+    function show(e) {
+      var sq = e.target.closest('.sq');
+      if (!sq) { return; }
+      cap.children[0].textContent = sq.dataset.title;
+      cap.children[1].textContent = sq.dataset.meta;
+    }
+    cols.addEventListener('mouseover', show);
+    cols.addEventListener('focusin', show);
+  })();
+</script>
